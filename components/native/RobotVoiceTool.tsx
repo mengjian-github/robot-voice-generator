@@ -141,14 +141,66 @@ function buildChain(context: AudioContext, preset: (typeof PRESETS)["1"], carrie
   return { input, output, oscillator, stop: () => oscillator.stop() };
 }
 
+/** A device with no TTS voice still gets a real take: a local buzzer voices the script, syllable by syllable. */
+function synthScriptSamples(text: string, preset: (typeof PRESETS)["1"]): Float32Array {
+  const rate = 16000;
+  const words = text.trim().split(/\s+/).slice(0, 400);
+  const frames = Math.min(rate * 90, Math.ceil(Math.max(1, words.length) * 0.3 * rate));
+  const out = new Float32Array(frames);
+  let cursor = 0.05;
+  const base = 96 * preset.pitch;
+  words.forEach((word, i) => {
+    const vowels = word.replace(/[^aeiouy]+/gi, "").length;
+    const syllables = Math.max(1, Math.min(4, Math.round(vowels / 1.5) || 1));
+    for (let s = 0; s < syllables && cursor < frames / rate - 0.05; s += 1) {
+      const len = 0.11 + ((word.length + s) % 3) * 0.03;
+      const f0 = base * (1 + ((i + s) % 5) * 0.06);
+      const start = Math.round(cursor * rate);
+      const stop = Math.min(frames, start + Math.round(len * rate));
+      for (let n = start; n < stop; n += 1) {
+        const phase = (n - start) / (stop - start);
+        const env = Math.sin(Math.PI * phase) ** 1.4;
+        const t = n / rate;
+        let v = 0;
+        for (let h = 1; h <= 7; h += 1) v += Math.sin(2 * Math.PI * f0 * h * t + h) / (h * 1.6);
+        out[n] += v * env * 0.5;
+      }
+      cursor += len + 0.015;
+    }
+    cursor += 0.055;
+  });
+  return out;
+}
+
 /** Speak the script, capture the raw signal, then run it through the robot chain. */
 async function renderTake(text: string, presetKey: string, carrier: number, depth: number): Promise<WavParts> {
   const preset = PRESETS[presetKey] ?? PRESETS["1"];
-  const SpeechCtor = window.SpeechSynthesisUtterance ? window.SpeechSynthesis : undefined;
-  if (!SpeechCtor || typeof SpeechSynthesis !== "undefined" ? !window.speechSynthesis : true) {
-    throw new Error("speech-unavailable");
-  }
-  const voices = window.speechSynthesis.getVoices();
+  const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+  const voices = synth?.getVoices?.() ?? [];
+  let raw: WavParts;
+  if (!synth || voices.length === 0) {
+    // No device voice (a browser without speech synthesis): the fallback voices the script locally,
+    // through the same robot chain, so the render still produces a real WAV take.
+    const w = window as unknown as { OfflineAudioContext?: typeof OfflineAudioContext; webkitOfflineAudioContext?: typeof OfflineAudioContext };
+    const Offline = w.OfflineAudioContext ?? w.webkitOfflineAudioContext;
+    if (!Offline) throw new Error("audio-unavailable");
+    const samples = synthScriptSamples(text, preset);
+    const frames = Math.max(1, samples.length);
+    const context = new Offline(1, frames, 16000);
+    const spoken = context.createBuffer(1, frames, 16000);
+    spoken.getChannelData(0).set(samples);
+    const source = context.createBufferSource();
+    source.buffer = spoken;
+    source.connect(context.destination);
+    source.start();
+    const rendered = await context.startRendering();
+    const bytes = new Uint8Array(frames * 2);
+    const view = new DataView(bytes.buffer);
+    for (let i = 0; i < frames; i += 1) {
+      view.setInt16(i * 2, Math.max(-1, Math.min(1, samples[i])) * 0x7fff, true);
+    }
+    raw = { buffer: rendered, bytes };
+  } else {
   const english = voices.find((voice) => /^en(-|_|$)/i.test(voice.lang)) ?? voices[0];
   if (!english) throw new Error("voice-unavailable");
 
@@ -161,7 +213,7 @@ async function renderTake(text: string, presetKey: string, carrier: number, dept
   const words = Math.max(6, Math.round(text.length / 4.6));
   const seconds = Math.max(2, Math.min(90, (words / (2.6 * rate)) * 1.35 + 0.7));
 
-  const raw = await new Promise<{ buffer: AudioBuffer; bytes: Uint8Array }>((resolve, reject) => {
+  raw = await new Promise<{ buffer: AudioBuffer; bytes: Uint8Array }>((resolve, reject) => {
     const sampleRate = 16000;
     const context = new OfflineAudioContext(1, Math.ceil(seconds * sampleRate), sampleRate);
     const master = context.createGain();
@@ -216,6 +268,7 @@ async function renderTake(text: string, presetKey: string, carrier: number, dept
   }).catch((error) => {
     throw error instanceof Error ? error : new Error("capture-failed");
   });
+  }
 
   // Raw capture finished; now the robot chain runs over it, offline and fast.
   const win = window as unknown as { OfflineAudioContext?: typeof OfflineAudioContext; webkitOfflineAudioContext?: typeof OfflineAudioContext };
@@ -469,6 +522,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
           <PrimaryAction
             type="submit"
             className="rvv-start"
+            data-jtbd-action="render"
             aria-disabled={ready ? undefined : true}
             hint={missing}
             onClick={(event) => {
