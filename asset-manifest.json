@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/preset-classic-metallic.svg",
+    "/images/entities/preset-retro-computer.svg",
+    "/images/entities/preset-sci-fi-radio.svg",
+    "/images/entities/characters-per-render.svg",
+    "/images/entities/character-use-per-month.svg",
+    "/images/entities/batch-scripts-per-session.svg",
+    "/images/entities/commercial-use-monetized-content.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Robot Voice Generator Terms of Service",
+  "description": "Read the terms governing Robot Voice Generator, including original-voice use, local speech synthesis, paid pass entitlements and acceptable conduct.",
+  "h1": "Terms of Service",
+  "heroText": "By using Robot Voice Generator, you agree to these terms. They cover the free in-browser voice tool, one-time paid passes and the rules for material you create and publish.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Robot Voice Generator is an independent browser-based voice-effects studio run by its owner. It combines local speech synthesis for typed scripts with digital modulation of spoken audio.",
+      "items": [
+        {
+          "title": "Text and voice inputs",
+          "body": "Text to speech creates original synthetic speech, while audio upload or recording lets you apply the same effects to your own spoken words."
+        },
+        {
+          "title": "Creative controls",
+          "body": "Numbered presets, carrier settings and modulation depth shape a sci-fi radio voice or metallic tone, and the downloaded WAV matches the processed preview."
+        },
+        {
+          "title": "Access",
+          "body": "Core generation and export work with no sign-up. Optional account sign-in supports paid-pass entitlements where applicable."
+        }
+      ]
+    },
+    {
+      "id": "material-and-conduct",
+      "title": "Your material and conduct",
+      "body": "You keep responsibility for the scripts, recordings and output you make. Use only text and voice material you have the right to use, and respect the commercial-use scope of your tier.",
+      "items": [
+        {
+          "title": "Original voices only",
+          "body": "Do not use the studio to clone a real person's identity, impersonate someone for fraud, or mislead listeners into believing a synthetic clip is a real statement."
+        },
+        {
+          "title": "Lawful publishing",
+          "body": "Do not use generated audio for unlawful threats, harassment, infringement or prohibited deceptive content. You are responsible for disclosing synthetic speech where a platform or law requires it."
+        },
+        {
+          "title": "Pass boundaries",
+          "body": "Character ceilings and batch allowances apply per pass as described on our [pricing page](/pricing/). Attempting to bypass limits, disrupt the service or resell access to the site itself is not permitted."
+        }
+      ]
+    },
+    {
+      "id": "liability-and-changes",
+      "title": "Availability, liability and changes",
+      "body": "We work to keep the browser studio reliable, but provide it without a guarantee of uninterrupted availability or fitness for a particular production deadline. Nothing here limits consumer rights that cannot legally be excluded.",
+      "items": [
+        {
+          "title": "Liability",
+          "body": "To the extent permitted by law, our liability connected with a paid pass is limited to the amount you paid for that pass, and we are not liable for indirect losses such as lost production revenue."
+        },
+        {
+          "title": "Updates and questions",
+          "body": "We may update these terms when features or law change and will post the revised text here. Continued use after an update means acceptance of the revised terms. Questions go through our [contact form](/contact/). Refund rights are set out separately in our [refund policy](/refund/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://robot-voice-generator.com/terms/",
+    "url": "https://robot-voice-generator.com/terms/",
+    "name": "Terms of Service"
+  }
+}

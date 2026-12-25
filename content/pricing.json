@@ -1,0 +1,170 @@
+{
+  "title": "Robot Voice Generator Pricing — Starter & Studio Passes",
+  "description": "Compare Robot Voice Generator's free core tool, Starter Pass and Studio Pass. See one-time prices, character limits, commercial use and refund terms.",
+  "h1": "Robot Voice Generator pricing",
+  "heroText": "Free local robot voices cover casual scenes and quick experiments; paid passes suit creators producing longer scripts or monetized work. Pick the tier that matches how you publish.",
+  "ctas": [
+    {
+      "label": "Get Starter Pass",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "starter_pass",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio Pass",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio_pass",
+      "provider": "stripe"
+    },
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your pass",
+      "body": "Every paid option below is a one-time purchase, not a renewing subscription. Start free, then upgrade only when your scripts or rights need more room.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0 for core robot text to speech, voice-effect presets and WAV download, with no sign-up."
+        },
+        {
+          "title": "Starter Pass",
+          "body": "$4.99 once. Up to 20,000 characters per render and 20,000 characters of use per month, plus commercial-use licensing for monetized content."
+        },
+        {
+          "title": "Studio Pass",
+          "body": "$19.99 once. Up to 100,000 characters per render and 100,000 characters of use per month, 10 batch scripts per session and commercial-use licensing."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare the passes",
+      "body": "These limits decide which tier fits a project. All tiers run the same local voice-effects engine and export downloadable WAV files.",
+      "table": {
+        "caption": "Pass limits and licensing",
+        "columns": [
+          "Feature",
+          "Starter Pass",
+          "Studio Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Characters per render",
+              "20,000",
+              "100,000"
+            ]
+          },
+          {
+            "cells": [
+              "Character use per month",
+              "20,000",
+              "100,000"
+            ]
+          },
+          {
+            "cells": [
+              "Batch scripts per session",
+              "Not included",
+              "10 batch scripts"
+            ]
+          },
+          {
+            "cells": [
+              "Commercial use (monetized content)",
+              "Included",
+              "Included"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "payment-trust",
+      "title": "Secure checkout",
+      "body": "Payments are handled through Stripe checkout, and your card number never reaches our servers."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on charges, allowances and refunds. For a specific order, send the purchase details through our support form."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do Starter Pass or Studio Pass renew automatically?",
+      "answer": "No. Each pass is a one-time purchase, so there is no recurring charge to cancel. The free core tool remains available with no sign-up."
+    },
+    {
+      "question": "What is the difference between one-time price and monthly character use?",
+      "answer": "You pay once for the pass, while its stated character-use allowance applies per month. Each individual render must also stay within that pass's maximum characters per render."
+    },
+    {
+      "question": "Can I get a refund on a pass?",
+      "answer": "Unused passes requested within 14 days of purchase qualify for a refund. A pass that fails to work for you may also qualify when our support team cannot resolve the fault. Read the [refund policy](/refund/) for the full process."
+    },
+    {
+      "question": "Where can I ask about a charge on my card?",
+      "answer": "Use the message form on our [contact page](/contact/) and include the purchase date, the plan name and the order reference from your receipt. Never send your full card number."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://robot-voice-generator.com/pricing/",
+        "url": "https://robot-voice-generator.com/pricing/",
+        "name": "Robot Voice Generator Pricing"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://robot-voice-generator.com/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do Starter Pass or Studio Pass renew automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each pass is a one-time purchase, so there is no recurring charge to cancel. The free core tool remains available with no sign-up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between one-time price and monthly character use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You pay once for the pass, while its stated character-use allowance applies per month. Each individual render must also stay within that pass's maximum characters per render."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund on a pass?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unused passes requested within 14 days of purchase qualify for a refund. A pass that fails to work for you may also qualify when our support team cannot resolve the fault. Read the refund policy on our site for the full process."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I ask about a charge on my card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the message form on our contact page and include the purchase date, the plan name and the order reference from your receipt. Never send your full card number."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

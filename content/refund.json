@@ -1,0 +1,55 @@
+{
+  "title": "Robot Voice Generator Refund Policy",
+  "description": "When Robot Voice Generator Starter and Studio Pass purchases qualify for a refund, how to request one and when money returns to your payment method.",
+  "h1": "Refund Policy",
+  "heroText": "You can request a refund for an unused pass within 14 days of purchase, or when a technical fault prevents the pass from working and we cannot fix it. Refunds go back to the original payment method.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "eligibility",
+      "title": "When a purchase qualifies",
+      "body": "These rules apply to one-time paid passes, which do not renew on their own. Free use of the core generator never creates a charge.",
+      "items": [
+        {
+          "title": "Unused pass within 14 days",
+          "body": "Contact us within 14 calendar days of the purchase date and ask for the pass to be refunded. Once character allowance from the pass has been consumed, that period no longer applies."
+        },
+        {
+          "title": "A fault we cannot resolve",
+          "body": "If a paid feature fails to work as described and support cannot restore it after a reasonable troubleshooting exchange, tell us and we will refund the affected pass."
+        },
+        {
+          "title": "Statutory rights",
+          "body": "Where local consumer law gives you stronger cancellation or refund rights, those legal rights still apply regardless of the conditions above."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "title": "How to request a refund",
+      "body": "Use the message form on our [contact page](/contact/) so the request reaches the site's backend and can be checked against the order. Send the details below together.",
+      "items": [
+        {
+          "title": "Order details",
+          "body": "Give the plan name (Starter Pass or Studio Pass), purchase date and the order or receipt reference, plus a return email address if yours differs."
+        },
+        {
+          "title": "Reason and safety",
+          "body": "Briefly explain whether the pass is unused or what stopped working. Never include your full card number, PIN or password."
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "title": "Review and repayment",
+      "body": "We review each request and confirm the outcome through the return address you supplied. Approved refunds are issued through Stripe to the original payment method; your bank or card issuer controls how quickly the credit appears after that. Cancelling is not needed for a one-time pass, and our [terms of service](/terms/) explain the licence attached to your purchase."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://robot-voice-generator.com/refund/",
+    "url": "https://robot-voice-generator.com/refund/",
+    "name": "Refund Policy"
+  }
+}

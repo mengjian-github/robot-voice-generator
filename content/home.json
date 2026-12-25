@@ -1,0 +1,333 @@
+{
+  "title": "Robot Voice Generator – Free Robot Text to Speech, No Sign-Up",
+  "description": "Robot Voice Generator is a free browser-based studio: type English text, shape it with numbered robot presets, and download a WAV that matches the preview.",
+  "h1": "Free Robot Voice Generator",
+  "heroText": "Type a line, pick a numbered preset, and download a WAV that matches what you just heard. This robot voice generator is browser-based and works with no sign-up: speech synthesis and the voice effect both run on your device, so your script is never uploaded. Personal-use renders are free, and the [privacy policy](/privacy/) explains what stays on your machine.",
+  "ctas": [
+    {
+      "label": "Generate robot speech",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See paid passes",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The studio console",
+      "body": "The console turns a typed English line into intelligible robotic text to speech, then lets you play, stop, compare, and download WAV output. Each free render accepts up to 1,000 characters under a personal-use license.",
+      "items": [
+        {
+          "title": "Visible character count",
+          "body": "A live counter shows how much of the free allowance your script uses before you render, so a long paste never fails silently."
+        },
+        {
+          "title": "Progress you can watch",
+          "body": "Synthesis reports its progress on screen. If a render stops on an error, the retry message tells you what to fix and keeps your typed text intact."
+        },
+        {
+          "title": "One processed file",
+          "body": "Your download is an uncompressed WAV exported from the exact audio buffer you previewed, ready to drop into a video editor, podcast project, or game engine."
+        },
+        {
+          "title": "No watermark, no queue ticket",
+          "body": "Free renders export at full quality. You do not need an account to hear a take again or save another copy of the same file."
+        },
+        {
+          "title": "Editable until it clicks",
+          "body": "Change one word, re-render, and compare takes side by side. Keeping punctuation and wording deliberate is the fastest way to shape delivery."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the local speech chain works",
+      "body": "Nothing travels to a rendering server. Your browser synthesizes the words into raw audio first, then passes that signal through the same robot DSP chain every time.",
+      "steps": [
+        {
+          "title": "Write for a machine mouth",
+          "body": "Start with short sentences and put punctuation where a speaker would pause. A comma gives the synthesizer a clean break, while an unbroken string of syllables tends to rush. Spell out abbreviations if you want them read as words: writing 'robot unit seven' instead of a cluster of letters usually gives steadier phrasing. Numbers, names with unusual spelling, and made-up sci-fi terms are worth testing in a short line before you commit to a full paragraph."
+        },
+        {
+          "title": "Synthesize speech on your device",
+          "body": "The bundled speech engine turns letters into vocal sounds locally rather than borrowing your operating system's built-in screen voice. The first render downloads the voice model and stores it in browser cache, which is why an early run shows loading progress; later runs reuse that cached copy. An [open-source browser speech demo](https://github.com/clowerweb/piper-tts-web-demo) documents this kind of local model execution. Because the source is real synthesized speech, two different prompts produce two different, intelligible takes rather than one looping clip."
+        },
+        {
+          "title": "Apply the numbered robot effect",
+          "body": "Once clean speech exists, the selected preset processes those samples. Ring modulation, bit reduction, or carrier filtering changes the timbre without rewriting the words, which is why consonants remain recognizable underneath the metal. Moving the carrier frequency or modulation depth changes the processed waveform itself. Press reset after experimenting if you want to hear the preset's original balance again before judging a line."
+        },
+        {
+          "title": "Preview, compare, and export",
+          "body": "Listen once without touching anything, then compare against the untreated speech to check that the robot processing added character instead of swallowing the words. Stop playback whenever you like; it never restarts a render. When the take sounds right, download WAV and import it wherever you edit. The saved file comes from the same processed samples you monitored, so there is no second, different render happening at export time."
+        }
+      ]
+    },
+    {
+      "id": "presets",
+      "title": "Presets, carrier frequency, and depth",
+      "body": "Three numbered starting points share one voice effect engine. Each preset sets its own balance of carrier frequency and modulation depth; after choosing one, tune by ear rather than chasing a magic number.",
+      "steps": [
+        {
+          "title": "Carrier frequency is the metallic pitch reference",
+          "body": "In ring-style robot processing, your voice signal is multiplied by a steady tone called the carrier. A lower carrier frequency pushes the buzz toward a gravelly, heavy machine; a higher carrier frequency adds a thin, bell-like edge. If a line sounds muddy around the vowels, nudge the carrier upward slightly and listen again. If sibilants hiss too sharply, bring it back down."
+        },
+        {
+          "title": "Modulation depth sets how far the effect goes",
+          "body": "Depth controls how strongly the carrier mixes into the original speech. Low depth keeps a mostly human voice with a metallic rim, useful when a character still needs to sound close to a person. High depth pushes the signal toward pure machine resonance. When intelligibility starts slipping, reduce depth first before changing the preset, because the words are usually still intact underneath."
+        },
+        {
+          "title": "1 Classic Metallic: ring-modulated punch",
+          "body": "Preset 1 uses ring modulation for the familiar talking-machine sound: steady, bright, and even across a phrase. It suits trailer-style one-liners, droid dialogue, and short video punchlines where a listener must catch every syllable on the first pass. Start with the default settings for dialogue, then lower depth slightly if a fast sentence blurs at the end."
+        },
+        {
+          "title": "2 Retro Computer and 3 Sci-Fi Radio",
+          "body": "Preset 2 leans on bit-crushed grain for a retro computer voice that recalls 8-bit and 16-bit machines announcing errors or prompts. Preset 3 shapes a higher, narrower transmission band for a sci-fi radio voice that belongs over a cockpit speaker. Choose 2 for game menus and nostalgic jokes; choose 3 when the fiction says the character is speaking through a comms link."
+        }
+      ],
+      "table": {
+        "caption": "Preset starting points and typical scenes",
+        "columns": [
+          "Preset",
+          "Signal character",
+          "Suggested use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1 Classic Metallic",
+              "Mid-band ring modulation, firm metallic tone",
+              "Droid dialogue, short video lines, clear narration"
+            ],
+            "status": "working",
+            "recordKey": "preset-classic-metallic",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://robot-voice-generator.com/"
+          },
+          {
+            "cells": [
+              "2 Retro Computer",
+              "Bit-reduced grain with a dry, boxy edge",
+              "Game characters, 1980s machine prompts, retro memes"
+            ],
+            "status": "working",
+            "recordKey": "preset-retro-computer",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://robot-voice-generator.com/"
+          },
+          {
+            "cells": [
+              "3 Sci-Fi Radio",
+              "Higher band focus and intercom-style modulation",
+              "Ship announcements, radio drama, transmission cues"
+            ],
+            "status": "working",
+            "recordKey": "preset-sci-fi-radio",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://robot-voice-generator.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked line you can steal",
+      "body": "Use this sample as a concrete starting point, or replace every word with your own script in the box above. Notice how punctuation and preset choice change the job the line does.",
+      "steps": [
+        {
+          "title": "Sample input A: ship warning",
+          "body": "Try the line: 'Attention, crew. The outer hatch is sealed. Pressure check begins in ten seconds.' Render it with preset 1 at its default balance first. The two full stops create three separate phrases, giving the listener room to register the warning. If 'pressure' blurs against 'check', insert a comma between them or shorten the last sentence. You can paste this directly into an empty input box and edit it freely."
+        },
+        {
+          "title": "Sample input B: retro prompt",
+          "body": "Now try a different sentence on the same preset: 'Insert cartridge two and press start to continue.' The words, syllable count, and rhythm differ from the hatch warning, so the resulting speech is a distinct utterance rather than the previous audio with new effects. Switch to preset 2 on this line and compare: the bit-reduced edge turns a calm sentence into something that sounds like an old console screen."
+        },
+        {
+          "title": "What a checked render confirms",
+          "body": "Before release, each build is checked so that two different prompts yield two different, intelligible speech outputs and changing the effect parameters changes the rendered samples. The export check compares the saved audio buffer with the playback source. You can repeat a version of that test yourself: render sample A and B, download both files, and confirm their durations and spoken words differ."
+        },
+        {
+          "title": "Matching delivery to the edit",
+          "body": "For a subtitle-style cut, keep the exported line slightly shorter than the shot so you can place a beat of silence before and after it. For a game trigger or table-top role-playing prompt, trim nothing from the consonants and avoid stacking extreme modulation on top of an already breathless sentence. If you need a dry version for later mixing, turn modulation depth down rather than trying to reverse the effect in your editor afterwards."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a take sounds off",
+      "body": "Most odd results come from input spelling, extreme parameter settings, or browser cache state rather than a broken download. Work through these checks in order.",
+      "items": [
+        {
+          "title": "Words sound garbled",
+          "body": "Reduce modulation depth and return the carrier toward the preset default. Very heavy processing hides unstressed vowels, and English function words suffer first."
+        },
+        {
+          "title": "A name is mispronounced",
+          "body": "Spell the name phonetically, using hyphens between syllables if needed. Test the respelling inside a short sentence so you hear it in natural context."
+        },
+        {
+          "title": "First render takes a while",
+          "body": "The browser is fetching and caching the speech model locally. Keep the tab open until progress finishes; subsequent renders on the same browser reuse that cache."
+        },
+        {
+          "title": "An error stops the render",
+          "body": "Read the on-screen message, check that your script is neither empty nor over the allowed length, and press retry. Your typed input is preserved for the next attempt."
+        },
+        {
+          "title": "Browser audio is silent",
+          "body": "Check tab mute, system output volume, and whether another tab paused audio. Re-press play on the finished take; playback is separate from synthesis and never re-renders the line."
+        }
+      ]
+    },
+    {
+      "id": "original-material",
+      "title": "Original voices and clean material",
+      "body": "The studio makes original robot performances from the words you write rather than replaying snippets of someone else's recording. The same care with source material should carry over into the dialogue you put into it.",
+      "items": [
+        {
+          "title": "Write your own dialogue",
+          "body": "Your own lines give you clean creative footing and avoid lifting a recognizable film quote or another performer's signature bit into a project you plan to publish."
+        },
+        {
+          "title": "No borrowed voice samples",
+          "body": "Nothing in the preset library is a chopped-up celebrity clip or a recording of a real actor. The metallic character comes from mathematics applied to freshly synthesized speech."
+        },
+        {
+          "title": "Skip imitation prompts",
+          "body": "Because the output is synthetic and preset-driven, write characters of your own instead of asking the page to pass a take off as a particular public figure or actor."
+        },
+        {
+          "title": "Keep track of permissions",
+          "body": "A script written for a client, game jam, or collaborative video belongs in the release terms that project agreed on; the tool never claims ownership of your words."
+        }
+      ]
+    },
+    {
+      "id": "project-limits",
+      "title": "Planning a multi-line project",
+      "body": "A single-page console works best as a line-by-line booth rather than a full audiobook production house. A small naming habit keeps a handful of takes from turning into a folder of mystery files.",
+      "steps": [
+        {
+          "title": "Break scenes into playable beats",
+          "body": "Render one dramatic beat at a time instead of pasting an entire monologue and hoping every sentence lands. Short beats are easier to reword when one phrase stumbles, and they give your video edit natural cut points. Save the version you liked before experimenting with a harsher carrier setting, so a bolder experiment never costs you the good take you already had."
+        },
+        {
+          "title": "Name exports with preset and take",
+          "body": "A filename pattern such as hatch-warning-p1-take2.wav tells you at a glance which script, which numbered preset, and which attempt produced the file. Keep a plain text note of any carrier or depth changes beside it. When you return to a project three weeks later, that tiny log saves you from guessing how you got a particular metallic color."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Make your next line metallic",
+      "body": "Scroll back to the console and render your first take.",
+      "items": [
+        {
+          "title": "Generate robot speech",
+          "body": "Jump to the working console at the top of this page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can this robot voice generator change my own recorded voice?",
+      "answer": "Not on this build. It synthesizes speech from typed text and applies the robot processing to that synthesized signal. It does not yet process a microphone recording or an uploaded audio file, and it is not a live voice changer for calls or games. If you came searching for a voice changer that alters your own voice, that recording-based input is planned separately rather than hidden inside this page."
+    },
+    {
+      "question": "Why download WAV instead of MP3?",
+      "answer": "WAV stores uncompressed audio samples, which keeps the exported file faithful to the preview with no extra lossy compression step. Video editors, audio workstations, and game engines all import it cleanly. MP3 can be convenient for sharing a small file, but encoding a compressed copy afterwards would add a second conversion between what you approved and what you publish."
+    },
+    {
+      "question": "Can I use free renders in monetized content?",
+      "answer": "The free tier is licensed for personal use. Commercial use in monetized videos, client work, paid campaigns, or sponsored streams is included with Starter Pass and Studio Pass instead. Both passes are one-time purchases with no subscription renewal, and you can review the license wording alongside current terms on the [pricing page](/pricing/) and in the [terms of service](/terms/)."
+    },
+    {
+      "question": "How do I render scripts longer than the free character allowance?",
+      "answer": "Either split a script at sentence boundaries and stitch the exports in your editor, or unlock a longer render limit. Starter Pass raises a single render to 20,000 characters for $4.99 once. Studio Pass raises it to 100,000 characters and renders 10 scripts per batch session for $19.99 once. By comparison, [SpeechGen.io's pricing page](https://speechgen.io/en/pricing/) (read 2 December 2026) sells credit packs with a 1,000-character free tier, whereas passes here are bought once."
+    },
+    {
+      "question": "Does the speech engine support languages other than English?",
+      "answer": "The bundled engine is set up for English text, so English scripts give the most reliable pronunciation and rhythm. Typing another language often produces English-style letter readings, skipped sounds, or awkward stress. For non-English names or invented sci-fi words inside an English line, write them the way an English speaker should sound them out."
+    },
+    {
+      "question": "How do I report a bad pronunciation or a technical problem?",
+      "answer": "Send a note through the [contact page](/contact/) using its message form. For a pronunciation issue, include the exact word or sentence and how you expected it to sound; for a render failure, include your browser and device type plus the preset you selected. Messages go to the site's owner, an independent operator with no affiliation to the brands mentioned on this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Robot Voice Generator",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://robot-voice-generator.com/",
+        "description": "Free browser-based robot voice generator: type English text, apply numbered robot presets with carrier and depth controls, and download a WAV identical to the preview. No sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can this robot voice generator change my own recorded voice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on this build. It synthesizes speech from typed text and applies the robot processing to that synthesized signal. It does not yet process a microphone recording or an uploaded audio file, and it is not a live voice changer for calls or games. If you came searching for a voice changer that alters your own voice, that recording-based input is planned separately rather than hidden inside this page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why download WAV instead of MP3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WAV stores uncompressed audio samples, which keeps the exported file faithful to the preview with no extra lossy compression step. Video editors, audio workstations, and game engines all import it cleanly. MP3 can be convenient for sharing a small file, but encoding a compressed copy afterwards would add a second conversion between what you approved and what you publish."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use free renders in monetized content?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tier is licensed for personal use. Commercial use in monetized videos, client work, paid campaigns, or sponsored streams is included with Starter Pass and Studio Pass instead. Both passes are one-time purchases with no subscription renewal, and you can review the license wording alongside current terms on the pricing page and in the terms of service."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I render scripts longer than the free character allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Either split a script at sentence boundaries and stitch the exports in your editor, or unlock a longer render limit. Starter Pass raises a single render to 20,000 characters for $4.99 once. Studio Pass raises it to 100,000 characters and renders 10 scripts per batch session for $19.99 once. Paid passes are bought once rather than sold as recurring subscriptions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the speech engine support languages other than English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The bundled engine is set up for English text, so English scripts give the most reliable pronunciation and rhythm. Typing another language often produces English-style letter readings, skipped sounds, or awkward stress. For non-English names or invented sci-fi words inside an English line, write them the way an English speaker should sound them out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a bad pronunciation or a technical problem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send a note through the contact page using its message form. For a pronunciation issue, include the exact word or sentence and how you expected it to sound; for a render failure, include your browser and device type plus the preset you selected. Messages go to the site's owner, an independent operator with no affiliation to the brands mentioned on this page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

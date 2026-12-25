@@ -1,0 +1,16 @@
+{
+  "name": "Robot Voice Generator",
+  "short_name": "Robot Voice Generator",
+  "description": "Type text or record your voice and turn it into a robot voice in your browser. Free, no sign-up, local processing, and a WAV download that matches the preview.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#13161b",
+  "theme_color": "#13161b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

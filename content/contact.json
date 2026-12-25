@@ -1,0 +1,53 @@
+{
+  "title": "Robot Voice Generator Contact & Support",
+  "description": "Contact Robot Voice Generator support through our message form for wrong-sounding results, feature requests, billing questions or privacy and deletion requests.",
+  "h1": "Contact & Support",
+  "heroText": "Send Robot Voice Generator a message through the form on this page. Tell us what you were making and what happened, and include enough detail for us to reproduce the problem without sharing sensitive private material.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "The right details turn a vague report into a fix we can test. Choose the topic closest to your message and include the items below.",
+      "items": [
+        {
+          "title": "A result that sounds wrong",
+          "body": "For robot text to speech issues, describe the text length, chosen preset, effect result and what you expected. You can test the free [robot voice generator](/) while you write."
+        },
+        {
+          "title": "Audio or microphone trouble",
+          "body": "Mention your browser, device, whether permission was allowed or denied, and whether upload worked as a fallback."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell us the scene or production step you are trying to finish, not just a button name."
+        },
+        {
+          "title": "Billing or a paid pass",
+          "body": "Include the pass name, purchase date and order reference. Never include full card numbers."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say which record or message you want accessed or deleted and the address you used to contact us."
+        }
+      ]
+    },
+    {
+      "id": "how-we-reply",
+      "title": "How messages reach us",
+      "body": "The form sends your message to this site's own backend, where the owner can read and keep it for support. Include a return email address if you want a direct reply."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot recover unsaved local renders after you close the page, because your voice audio is processed on your device rather than stored on our servers. We also cannot clear rights in third-party scripts or voices you do not own; check our [terms of service](/terms/) before publishing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://robot-voice-generator.com/contact/",
+    "url": "https://robot-voice-generator.com/contact/",
+    "name": "Contact & Support"
+  }
+}

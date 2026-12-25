@@ -1,0 +1,41 @@
+{
+  "title": "Robot Voice Generator Cookie Policy",
+  "description": "What cookies Robot Voice Generator uses for security and sign-in, what we never store in cookies, and how browser settings affect your visit.",
+  "h1": "Cookie Policy",
+  "heroText": "Robot Voice Generator uses a small set of functional cookies to keep sign-in sessions secure and remember essential site state. We do not use advertising cookies or cross-site tracking pixels.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookie-use",
+      "title": "How cookies are used",
+      "body": "Cookies are short pieces of text a website asks your browser to keep. On this site they serve account and security jobs rather than building a profile of what you make.",
+      "items": [
+        {
+          "title": "Session and sign-in cookies",
+          "body": "When you choose to sign in with Google, session cookies keep you signed in and protect requests against cross-site forgery. Signing out clears the active session."
+        },
+        {
+          "title": "Security and routing",
+          "body": "Essential infrastructure cookies may help Cloudflare deliver pages safely, prevent abuse and route requests correctly. They do not read your scripts or voice audio."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-store",
+      "title": "What stays out of cookies",
+      "body": "Your typed text, microphone recordings and processed WAV exports are not written into cookies. Voice processing happens locally on your device, as explained in our [privacy policy](/privacy/)."
+    },
+    {
+      "id": "browser-choices",
+      "title": "Managing cookies in your browser",
+      "body": "You can block or delete cookies in your browser settings, though blocking session cookies prevents optional sign-in and paid-pass account features from staying active. The free local generator still runs without signing in. If a cookie setting causes a problem, tell us the browser and message shown via our [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://robot-voice-generator.com/cookies/",
+    "url": "https://robot-voice-generator.com/cookies/",
+    "name": "Cookie Policy"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Robot Voice Generator Privacy Policy",
+  "description": "How Robot Voice Generator handles local voice processing, microphone permissions, contact messages, sign-in data, payments and your privacy choices.",
+  "h1": "Privacy Policy",
+  "heroText": "Robot Voice Generator processes your scripts and voice audio locally in your browser. Your text and audio are not uploaded for processing, and we do not track or build advertising profiles from them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "Audio and text on your device",
+      "body": "Both typed scripts and recorded or uploaded voice files stay in your browser while speech is synthesized and effects are applied. Closing the page clears the working session rather than saving your media to an account library.",
+      "items": [
+        {
+          "title": "Microphone access",
+          "body": "Recording starts only after your explicit action and browser permission. Leaving or stopping recording ends the microphone tracks, and file upload remains available if you deny permission."
+        },
+        {
+          "title": "Downloaded WAV files",
+          "body": "Exports are saved through your own browser's download action. The exported file is yours to store, move or delete."
+        }
+      ]
+    },
+    {
+      "id": "data-we-hold",
+      "title": "Information you send or authorize",
+      "body": "We hold only the limited account, support and order information needed to operate the site and its paid passes.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "When you use the form on our [contact page](/contact/), we receive your message and the return details you provide. The site's backend stores them so the owner can answer and keep support records."
+        },
+        {
+          "title": "Optional sign-in",
+          "body": "If you choose Google sign-in, we receive basic account identifiers needed to recognize your account and its pass entitlements, not your Google password."
+        },
+        {
+          "title": "Payments",
+          "body": "Stripe processes card details at checkout. We receive payment confirmation, order references and the pass purchased so we can grant the right entitlement; we never receive your full card number."
+        }
+      ]
+    },
+    {
+      "id": "cookies-rights",
+      "title": "Cookies and your choices",
+      "body": "We use functional cookies for security and sign-in state rather than advertising trackers; see the [cookie policy](/cookies/) for details. To ask for access, correction or deletion of support or account records we hold, use the contact form and specify the request. Legal retention duties may require us to keep basic transaction records for a limited period."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://robot-voice-generator.com/privacy/",
+    "url": "https://robot-voice-generator.com/privacy/",
+    "name": "Privacy Policy"
+  }
+}
