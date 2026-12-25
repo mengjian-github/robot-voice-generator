@@ -46,7 +46,7 @@ export default function ContactPage({ content, config }: Props) {
 
   return (
     <>
-      {cfg ? <SiteHeader config={cfg} current="/contact/" /> : null}
+      {cfg ? <SiteHeader config={cfg} currentPath="/contact/" /> : null}
       <main id="main" className="page-shell">
         <div className="page-narrow">
           <h1>{content.h1}</h1>

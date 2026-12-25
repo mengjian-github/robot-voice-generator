@@ -83,7 +83,7 @@ export default function PricingPage() {
   const cfg = config as unknown as SiteConfig;
   return (
     <>
-      <SiteHeader config={cfg} current="/pricing/" />
+      <SiteHeader config={cfg} currentPath="/pricing/" />
       <main id="main" className="page-shell">
         <div className="page-narrow">
           <h1>{content.h1}</h1>

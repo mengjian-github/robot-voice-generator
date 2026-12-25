@@ -87,7 +87,7 @@ export default function HomePage({ config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={cfg} current="/" />
+      <SiteHeader config={cfg} currentPath="/" />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText} id="tool">
           <RobotVoiceTool

@@ -21,7 +21,7 @@ export default function LegalPage({ content, config, current }: Props) {
   const here = current ?? "/";
   return (
     <>
-      {cfg ? <SiteHeader config={cfg} current={here} /> : null}
+      {cfg ? <SiteHeader config={cfg} currentPath={here} /> : null}
       <header className="page-head">
         <div className="shell">
           <h1 className="page-title">{content.h1 || content.title}</h1>

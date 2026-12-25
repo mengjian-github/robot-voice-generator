@@ -7,6 +7,7 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "@/components/AccountArea";
 
@@ -22,8 +23,17 @@ function pathOf(href: string): string {
   return href.split("#")[0].split("?")[0];
 }
 
-export function SiteHeader({ config, current }: { config: SiteConfig; current: string }) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  /** Optional override; usePathname is the source of truth. */
+  currentPath?: string;
+}) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const current = currentPath ?? (pathOf(pathname ?? "/") || "/");
   const nav = config.nav;
   const brand = typeof config.brandLogo === "string" && config.brandLogo ? (
     // eslint-disable-next-line @next/next/no-img-element
@@ -161,7 +171,7 @@ export function SiteChrome({ config, children, title }: SiteChromeProps) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <SiteHeader config={config} current={here} />
+      <SiteHeader config={config} currentPath={here} />
       <main id="main" className="site-main">
         {title ? <h1 className="visually-hidden">{title}</h1> : null}
         {children}
