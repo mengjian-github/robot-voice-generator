@@ -32,7 +32,7 @@ const tiers: Tier[] = [
     priceNote: "no sign-up",
     lead: "The core robot text-to-speech engine, free for every render.",
     points: [
-      "Unlimited robot voice renders",
+      "Free robot voice renders, up to 1,000 characters each",
       "All voice-effect presets",
       "WAV download",
     ],
@@ -40,7 +40,7 @@ const tiers: Tier[] = [
     href: "/#tool",
   },
   {
-    id: "starter_pass",
+    id: "starter-pass",
     name: "Starter Pass",
     price: "$4.99",
     priceNote: "once",
@@ -51,13 +51,13 @@ const tiers: Tier[] = [
       "Commercial-use licensing",
     ],
     cta: "Get Starter Pass",
-    href: "/api/pay/checkout?plan=starter_pass",
+    href: "/api/pay/checkout?plan=starter-pass",
     checkout: true,
-    product: "starter_pass",
+    product: "starter-pass",
     featured: true,
   },
   {
-    id: "studio_pass",
+    id: "studio-pass",
     name: "Studio Pass",
     price: "$19.99",
     priceNote: "once",
@@ -69,9 +69,9 @@ const tiers: Tier[] = [
       "Commercial-use licensing",
     ],
     cta: "Get Studio Pass",
-    href: "/api/pay/checkout?plan=studio_pass",
+    href: "/api/pay/checkout?plan=studio-pass",
     checkout: true,
-    product: "studio_pass",
+    product: "studio-pass",
   },
 ];
 

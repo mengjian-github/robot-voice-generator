@@ -6,583 +6,316 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Robot Voice Generator – Free Robot Text to Speech, No Sign-Up",
-    "description": "Robot Voice Generator is a free browser-based studio: type English text, shape it with numbered robot presets, and download a WAV that matches the preview.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "502a2111f2a6b07bd25b9b484a02c7eb7f949bfa2ce306196ddf9ee5eda23952",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:7bb7491f22889045eaa3a0ad423a7d0eea836b024ec10f8ec786d438aed675fe",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Robot Voice Generator Pricing — Starter & Studio Passes",
-    "description": "Compare Robot Voice Generator's free core tool, Starter Pass and Studio Pass. See one-time prices, character limits, commercial use and refund terms.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "db9d8ef9ac2feadda0b92cfd550bbb2449d6ee58e1acf056bdf3615c42f7b286",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:0811b5944996dc6035fe0d30fe4a1909abc622fbac4b406e9c270ba3a7850ede",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Robot Voice Generator Contact & Support",
-    "description": "Contact Robot Voice Generator support through our message form for wrong-sounding results, feature requests, billing questions or privacy and deletion requests.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "92bfb3b4f53cf6e2732bc744eb1654873650dfde9481df0ac7054be86137613f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:84bb6191c54bd0aa22286a4a9960e5e2ddce620b322e0d0013373274a10132d8",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Robot Voice Generator Privacy Policy",
-    "description": "How Robot Voice Generator handles local voice processing, microphone permissions, contact messages, sign-in data, payments and your privacy choices.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1da1b0fdaf0b969c705f8e789ebaf34d13af8ded4e0784f82116c3516990358c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9915182cef33c8e862e286115de961aae6d1b74b44ea802f1617cbd526f86413",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Robot Voice Generator Terms of Service",
-    "description": "Read the terms governing Robot Voice Generator, including original-voice use, local speech synthesis, paid pass entitlements and acceptable conduct.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "324d9dfe17865b65a798b6237f23fe2a5fd64573413edb36793a2b80ff524b8f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:db9b5727651b4ab283dc504cc3461f94ca462f5accafdc0f32958c9493cc1548",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Robot Voice Generator Cookie Policy",
-    "description": "What cookies Robot Voice Generator uses for security and sign-in, what we never store in cookies, and how browser settings affect your visit.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Robot Voice Generator Cookie Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "78f0907a52db03f081a64a73cf4a9163f72d7f9c4973c32ab4feb03b248b7536",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:58f9db98f48a56981effc62855de0abbd4c152fa8fffcc1b380c3b9020def3a5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Robot Voice Generator Refund Policy",
-    "description": "When Robot Voice Generator Starter and Studio Pass purchases qualify for a refund, how to request one and when money returns to your payment method.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Robot Voice Generator Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a5d3a19ec817084ea939c944370fe6f003d35d389ce6dafea3b752bb32ad1022",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ffd8bbec8c313d8ab5ba5a4111847cd8e5b581daf6a1532786a78e16a91cb139",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Robot Voice Generator – Free Robot Text to Speech, No Sign-Up",
+      "description": "Robot Voice Generator is a free browser-based studio: type English text, shape it with numbered robot presets, and download a WAV that matches the preview.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "502a2111f2a6b07bd25b9b484a02c7eb7f949bfa2ce306196ddf9ee5eda23952",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:7bb7491f22889045eaa3a0ad423a7d0eea836b024ec10f8ec786d438aed675fe",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Robot Voice Generator Pricing — Starter & Studio Passes",
+      "description": "Compare Robot Voice Generator's free core tool, Starter Pass and Studio Pass. See one-time prices, character limits, commercial use and refund terms.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "db9d8ef9ac2feadda0b92cfd550bbb2449d6ee58e1acf056bdf3615c42f7b286",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:0811b5944996dc6035fe0d30fe4a1909abc622fbac4b406e9c270ba3a7850ede",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Robot Voice Generator Contact & Support",
+      "description": "Contact Robot Voice Generator support through our message form for wrong-sounding results, feature requests, billing questions or privacy and deletion requests.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "92bfb3b4f53cf6e2732bc744eb1654873650dfde9481df0ac7054be86137613f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84bb6191c54bd0aa22286a4a9960e5e2ddce620b322e0d0013373274a10132d8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Robot Voice Generator Privacy Policy",
+      "description": "How Robot Voice Generator handles local voice processing, microphone permissions, contact messages, sign-in data, payments and your privacy choices.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1da1b0fdaf0b969c705f8e789ebaf34d13af8ded4e0784f82116c3516990358c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9915182cef33c8e862e286115de961aae6d1b74b44ea802f1617cbd526f86413",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Robot Voice Generator Terms of Service",
+      "description": "Read the terms governing Robot Voice Generator, including original-voice use, local speech synthesis, paid pass entitlements and acceptable conduct.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "324d9dfe17865b65a798b6237f23fe2a5fd64573413edb36793a2b80ff524b8f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:db9b5727651b4ab283dc504cc3461f94ca462f5accafdc0f32958c9493cc1548",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Robot Voice Generator Cookie Policy",
+      "description": "What cookies Robot Voice Generator uses for security and sign-in, what we never store in cookies, and how browser settings affect your visit.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Robot Voice Generator Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "78f0907a52db03f081a64a73cf4a9163f72d7f9c4973c32ab4feb03b248b7536",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:58f9db98f48a56981effc62855de0abbd4c152fa8fffcc1b380c3b9020def3a5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Robot Voice Generator Refund Policy",
+      "description": "When Robot Voice Generator Starter and Studio Pass purchases qualify for a refund, how to request one and when money returns to your payment method.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Robot Voice Generator Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a5d3a19ec817084ea939c944370fe6f003d35d389ce6dafea3b752bb32ad1022",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ffd8bbec8c313d8ab5ba5a4111847cd8e5b581daf6a1532786a78e16a91cb139",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#13161b",
-  "surface": "#1b1f26",
-  "text": "#e6e9ee",
-  "accent": "#f0a128",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "presets",
-    "worked-example",
-    "troubleshooting",
-    "original-material",
-    "project-limits",
-    "start"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#13161b",
     "surface": "#1b1f26",
     "text": "#e6e9ee",
     "accent": "#f0a128",
-    "secondary": "#a6adb8",
-    "gradient": {
-      "angle": 195,
-      "from": "#2e271d",
-      "to": "#55401f"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "presets",
+      "worked-example",
+      "troubleshooting",
+      "original-material",
+      "project-limits",
+      "start"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#13161b",
+      "surface": "#1b1f26",
+      "text": "#e6e9ee",
+      "accent": "#f0a128",
+      "secondary": "#a6adb8",
+      "gradient": {
+        "angle": 195,
+        "from": "#2e271d",
+        "to": "#55401f"
+      },
+      "font": "'Source Serif 4',Georgia,serif",
+      "headingFont": "'Archivo','Helvetica Neue',sans-serif"
     },
-    "font": "'Source Serif 4',Georgia,serif",
-    "headingFont": "'Archivo','Helvetica Neue',sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "actions": "",
-    "cards": "",
-    "faq": "",
-    "primary": "Primary button: 52px filled amber #F0A128 with ink #13161B l",
-    "secondary": "",
-    "input": "",
-    "select": "",
-    "slider": "",
-    "upload": "",
-    "status": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "actions": "",
+      "cards": "",
+      "faq": "",
+      "primary": "Primary button: 52px filled amber #F0A128 with ink #13161B l",
+      "secondary": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "upload": "",
+      "status": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "One take, from text to WAV.",
-    "lede": "Type a line, shape it with numbered presets, and download a robot voice that matches exactly what you heard."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.15
       },
-      {
-        "type": "stack",
-        "variant": "graphite carrier-desk stage running from the header down aro",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "one compact white Chivo H1 at the left content edge, no lede",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "one bounded dark console spanning the content width: script",
-            "capability": "robot-voice-render"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "one live role=status line flush with the console's bottom ed",
-            "source": "tool"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "the page's short answer, one paragraph directly under the co",
-        "source": "tool",
-        "emphasis": "lead"
-      },
-      {
-        "type": "steps",
-        "variant": "four numbered beats, numbers at text size",
-        "source": "how-it-works"
-      },
-      {
-        "type": "table",
-        "variant": "preset table, one 2px amber rule under the header, even rows",
-        "source": "presets"
-      },
-      {
-        "type": "cards",
-        "variant": "two sample-line rows plus a checked-render note, heading abo",
-        "source": "worked-example"
-      },
-      {
-        "type": "cards",
-        "variant": "frameless definition rows",
-        "source": "troubleshooting"
-      },
-      {
-        "type": "cards",
-        "variant": "frameless definition rows",
-        "source": "original-material"
-      },
-      {
-        "type": "cards",
-        "variant": "honest-limit rows",
-        "source": "project-limits"
-      },
-      {
-        "type": "actions",
-        "variant": "one deep-ink closing band carrying a single underlined amber",
-        "source": "start"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact page H1 at the left content edge",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three pass cards side by side on one desktop screen — Free,",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "comparison table, header under a 2px amber rule, even rows t",
-          "source": "comparison"
-        },
-        {
-          "type": "prose",
-          "variant": "one quiet sentence under the cards",
-          "source": "payment-trust"
-        },
-        {
-          "type": "faq",
-          "variant": "single-column collapsed questions",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One take, from text to WAV.",
+      "lede": "Type a line, shape it with numbered presets, and download a robot voice that matches exactly what you heard."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "frameless definition rows",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "variant": "one short paragraph",
-          "source": "how-we-reply"
-        },
-        {
-          "type": "cards",
-          "variant": "frameless definition rows",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "local-processing"
-        },
-        {
-          "type": "cards",
-          "variant": "frameless definition rows",
-          "source": "data-we-hold"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "service"
-        },
-        {
-          "type": "cards",
-          "variant": "frameless definition rows",
-          "source": "material-and-conduct"
-        },
-        {
-          "type": "prose",
-          "source": "liability-and-changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "frameless definition rows",
-          "source": "cookie-use"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-do-not-store"
-        },
-        {
-          "type": "prose",
-          "source": "browser-choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "frameless definition rows",
-          "source": "eligibility"
-        },
-        {
-          "type": "cards",
-          "variant": "frameless definition rows",
-          "source": "request"
-        },
-        {
-          "type": "prose",
-          "source": "processing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -656,373 +389,661 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact page H1 at the left content edge",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three pass cards side by side on one desktop screen — Free,",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "comparison table, header under a 2px amber rule, even rows t",
+            "source": "comparison"
+          },
+          {
+            "type": "prose",
+            "variant": "one quiet sentence under the cards",
+            "source": "payment-trust"
+          },
+          {
+            "type": "faq",
+            "variant": "single-column collapsed questions",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "variant": "one short paragraph",
+            "source": "how-we-reply"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "local-processing"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "data-we-hold"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "material-and-conduct"
+          },
+          {
+            "type": "prose",
+            "source": "liability-and-changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "cookie-use"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-do-not-store"
+          },
+          {
+            "type": "prose",
+            "source": "browser-choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "eligibility"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "processing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "graphite carrier-desk stage running from the header down aro",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact white Chivo H1 at the left content edge, no lede",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one bounded dark console spanning the content width: script",
+                "capability": "robot-voice-render"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "one live role=status line flush with the console's bottom ed",
+                "source": "tool"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "the page's short answer, one paragraph directly under the co",
+            "source": "tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "steps",
+            "variant": "four numbered beats, numbers at text size",
+            "source": "how-it-works"
+          },
+          {
+            "type": "table",
+            "variant": "preset table, one 2px amber rule under the header, even rows",
+            "source": "presets"
+          },
+          {
+            "type": "cards",
+            "variant": "two sample-line rows plus a checked-render note, heading abo",
+            "source": "worked-example"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless definition rows",
+            "source": "original-material"
+          },
+          {
+            "type": "cards",
+            "variant": "honest-limit rows",
+            "source": "project-limits"
+          },
+          {
+            "type": "actions",
+            "variant": "one deep-ink closing band carrying a single underlined amber",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Message form",
-    "summary": "The contact page's working message form: it validates the fields and reports whether the message was sent to the site owner's inbox.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "count"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message goes to the site owner's support inbox; scripts and voice audio are never attached or stored with it.",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Delivery status"
-      }
-    ],
-    "states": {
-      "idle": "Empty fields with a visible Send button",
-      "working": "Sending… on the status line",
-      "success": "Message sent — we reply by email",
-      "error": "The status line names the missing or invalid field and keeps what was typed",
-      "empty": "No result yet"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email looks like name@host",
-        "message": "Add a reply address so we can answer"
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "Messages are plain text only; never send card numbers"
-    },
-    "telemetry": [
-      "contact-message-run"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "robot-voice-render",
-    "title": "Robot Voice Console",
-    "jtbd": "Type text and the page synthesizes it locally into intelligible speech with the bundled TTS engine, applies the selected numbered robot preset with carrier and depth controls, and renders a downloadable WAV identical to the preview.",
-    "inputs": [
-      {
-        "id": "script",
-        "kind": "text",
-        "label": "Script",
-        "placeholder": "Type the line your robot should say",
-        "required": true,
-        "multiline": true,
-        "typical": {
-          "kind": "text",
-          "profile": "one to three English sentences, under 1,000 characters"
-        }
-      },
-      {
-        "id": "preset",
-        "kind": "select",
-        "label": "Robot preset",
-        "required": true,
-        "options": [
-          {
-            "value": "1",
-            "label": "1 — Classic Metallic"
-          },
-          {
-            "value": "2",
-            "label": "2 — Retro Computer"
-          },
-          {
-            "value": "3",
-            "label": "3 — Sci-Fi Radio"
-          }
-        ]
-      },
-      {
-        "id": "carrier",
-        "kind": "number",
-        "label": "Carrier (Hz)"
-      },
-      {
-        "id": "depth",
-        "kind": "number",
-        "label": "Depth"
-      }
-    ],
-    "output": {
-      "label": "Rendered take",
-      "description": "A result strip on the console's bottom edge naming the preset and take length, with Play/Stop, an untreated-speech compare control and a Download WAV button; the WAV is encoded from the exact previewe"
-    },
-    "acceptance": [
-      {
-        "id": "render-classic",
-        "given": {
-          "script": "Attention, crew. The outer hatch is sealed.",
-          "preset": "1",
-          "carrier": "120",
-          "depth": "40"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Classic Metallic"
-          },
-          {
-            "kind": "contains",
-            "value": "WAV"
-          },
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ]
-      },
-      {
-        "id": "preset-changes-output",
-        "given": {
-          "script": "Insert cartridge two and press start to continue.",
-          "preset": "2",
-          "carrier": "180",
-          "depth": "60"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Retro Computer"
-          },
-          {
-            "kind": "not-contains",
-            "value": "Classic Metallic"
-          }
-        ]
-      },
-      {
-        "id": "empty-script-error",
-        "given": {
-          "script": "",
-          "preset": "1"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Type a line first"
-          }
+    {
+      "id": "contact-message",
+      "title": "Message form",
+      "summary": "The contact page's working message form: it validates the fields and reports whether the message was sent to the site owner's inbox.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "count"
         ],
-        "expectedState": "error"
-      }
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site owner's support inbox; scripts and voice audio are never attached or stored with it.",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Delivery status"
+        }
+      ],
+      "states": {
+        "idle": "Empty fields with a visible Send button",
+        "working": "Sending… on the status line",
+        "success": "Message sent — we reply by email",
+        "error": "The status line names the missing or invalid field and keeps what was typed",
+        "empty": "No result yet"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email looks like name@host",
+          "message": "Add a reply address so we can answer"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "Messages are plain text only; never send card numbers"
+      },
+      "telemetry": [
+        "contact-message-run"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "robot-voice-render",
+      "title": "Robot Voice Console",
+      "jtbd": "Type text and the page synthesizes it locally into intelligible speech with the bundled TTS engine, applies the selected numbered robot preset with carrier and depth controls, and renders a downloadable WAV identical to the preview.",
+      "inputs": [
+        {
+          "id": "script",
+          "kind": "text",
+          "label": "Script",
+          "placeholder": "Type the line your robot should say",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "one to three English sentences, under 1,000 characters"
+          }
+        },
+        {
+          "id": "preset",
+          "kind": "select",
+          "label": "Robot preset",
+          "required": true,
+          "options": [
+            {
+              "value": "1",
+              "label": "1 — Classic Metallic"
+            },
+            {
+              "value": "2",
+              "label": "2 — Retro Computer"
+            },
+            {
+              "value": "3",
+              "label": "3 — Sci-Fi Radio"
+            }
+          ]
+        },
+        {
+          "id": "carrier",
+          "kind": "number",
+          "label": "Carrier (Hz)"
+        },
+        {
+          "id": "depth",
+          "kind": "number",
+          "label": "Depth"
+        }
+      ],
+      "output": {
+        "label": "Rendered take",
+        "description": "A result strip on the console's bottom edge naming the preset and take length, with Play/Stop, an untreated-speech compare control and a Download WAV button; the WAV is encoded from the exact previewe"
+      },
+      "acceptance": [
+        {
+          "id": "render-classic",
+          "given": {
+            "script": "Attention, crew. The outer hatch is sealed.",
+            "preset": "1",
+            "carrier": "120",
+            "depth": "40"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Classic Metallic"
+            },
+            {
+              "kind": "contains",
+              "value": "WAV"
+            },
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ]
+        },
+        {
+          "id": "preset-changes-output",
+          "given": {
+            "script": "Insert cartridge two and press start to continue.",
+            "preset": "2",
+            "carrier": "180",
+            "depth": "60"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Retro Computer"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Classic Metallic"
+            }
+          ]
+        },
+        {
+          "id": "empty-script-error",
+          "given": {
+            "script": "",
+            "preset": "1"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Type a line first"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Synthesis and the robot DSP run entirely in the visitor's browser; the script and audio never leave the device and no paid API is called."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Type text and the page synthesizes it locally into intelligible speech with the bundled TTS engine, applies the selected numbered robot preset with carrier and depth controls, and renders a downloadable WAV identical to the preview."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Synthesis and the robot DSP run entirely in the visitor's browser; the script and audio never leave the device and no paid API is called."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Type text and the page synthesizes it locally into intelligible speech with the bundled TTS engine, applies the selected numbered robot preset with carrier and depth controls, and renders a downloadable WAV identical to the preview."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "c9380055e413bfef90fe9eaf9265b4550a7dbf5419b6d0eb1a90378fceb606f4",
   "assetPlan": [
-  {
-    "path": "/images/entities/preset-classic-metallic.svg",
-    "subject": "1 Classic Metallic",
-    "purpose": "",
-    "alt": "1 Classic Metallic",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "preset-classic-metallic",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/preset-retro-computer.svg",
-    "subject": "2 Retro Computer",
-    "purpose": "",
-    "alt": "2 Retro Computer",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "preset-retro-computer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/preset-sci-fi-radio.svg",
-    "subject": "3 Sci-Fi Radio",
-    "purpose": "",
-    "alt": "3 Sci-Fi Radio",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "preset-sci-fi-radio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/characters-per-render.svg",
-    "subject": "Characters per render",
-    "purpose": "",
-    "alt": "Characters per render",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Characters per render",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/character-use-per-month.svg",
-    "subject": "Character use per month",
-    "purpose": "",
-    "alt": "Character use per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Character use per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-scripts-per-session.svg",
-    "subject": "Batch scripts per session",
-    "purpose": "",
-    "alt": "Batch scripts per session",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Batch scripts per session",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/commercial-use-monetized-content.svg",
-    "subject": "Commercial use (monetized content)",
-    "purpose": "",
-    "alt": "Commercial use (monetized content)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Commercial use (monetized content)",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/preset-classic-metallic.svg",
+      "subject": "1 Classic Metallic",
+      "purpose": "",
+      "alt": "1 Classic Metallic",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "preset-classic-metallic",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/preset-retro-computer.svg",
+      "subject": "2 Retro Computer",
+      "purpose": "",
+      "alt": "2 Retro Computer",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "preset-retro-computer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/preset-sci-fi-radio.svg",
+      "subject": "3 Sci-Fi Radio",
+      "purpose": "",
+      "alt": "3 Sci-Fi Radio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "preset-sci-fi-radio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/characters-per-render.svg",
+      "subject": "Characters per render",
+      "purpose": "",
+      "alt": "Characters per render",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Characters per render",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/character-use-per-month.svg",
+      "subject": "Character use per month",
+      "purpose": "",
+      "alt": "Character use per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Character use per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-scripts-per-session.svg",
+      "subject": "Batch scripts per session",
+      "purpose": "",
+      "alt": "Batch scripts per session",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch scripts per session",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/commercial-use-monetized-content.svg",
+      "subject": "Commercial use (monetized content)",
+      "purpose": "",
+      "alt": "Commercial use (monetized content)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Commercial use (monetized content)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#13161B;--surface:#1B1F26;--surface-alt:#232833;--text:#E6E9EE;--text-dim:#A6ADB8;--accent:#F0A128;--on-accent:#13161B;--line:#2C3240;--radius:10px;--radius-lg:14px}body{background:var(--background);color:var(--text);font-family:'Source Serif 4',Georgia,serif;line-height:1.65}h1,h2,h3,h4,.ss-primary,.ss-secondary{font-family:'Chivo','Segoe UI',sans-serif}h1,h2,h3{font-weight:600;letter-spacing:-0.01em}a{color:var(--accent)}a:hover{color:#F5BE5C}.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:9px;min-height:52px;font-weight:600}.ss-primary:hover{background:#D68F1F;border-color:#D68F1F}.ss-primary:active{background:#B87A16}.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}.ss-secondary{background:var(--surface);color:var(--text);border:2px solid #4A5262;border-radius:9px;min-height:44px;font-weight:600}.ss-secondary:hover{border-color:var(--text)}input,textarea,select{background:var(--background);color:var(--text);border:2px solid #4A5262;border-radius:9px}input:hover,textarea:hover,select:hover{border-color:#8A93A3}input[type='range']{accent-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.level-meter{display:flex;gap:4px;align-items:flex-end}.level-meter i{width:13px;height:20px;background:#2C3240;border-radius:2px}.level-meter i.on{background:var(--accent)}th{border-bottom:2px solid var(--accent)}tbody tr:nth-child(even){background:var(--surface)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "robot-voice-render"
+    "executableCapabilityIds": [
+      "contact-message",
+      "robot-voice-render"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Robot Voice Generator",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Robot Voice Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Robot Voice Generator is an independent site run by its owner, with no affiliation to any voice or TTS platform named on these pages. Voice processing runs in your browser; your scripts and audio are never uploaded.",
+  "analyticsTags": {
+    "clarity": "zy339zv8je",
+    "gtm": "GTM-PTSZHW44",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "robot-voice-generator.com"
+    }
   }
-],
-  "footerNote": "Robot Voice Generator is an independent site run by its owner, with no affiliation to any voice or TTS platform named on these pages. Voice processing runs in your browser; your scripts and audio are never uploaded."
 }

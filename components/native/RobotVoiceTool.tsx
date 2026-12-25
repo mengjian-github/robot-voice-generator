@@ -439,7 +439,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
               <span className="ss-field-label">{t.scriptLabel}</span>
               <textarea
                 id={scriptId}
-                data-tool-input
+                data-tool-input="script"
                 name="script"
                 rows={4}
                 maxLength={MAX_CHARS + 200}
@@ -539,7 +539,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
             <span className="ss-field-control">
               <select
                 id={presetId}
-                data-tool-input
+                data-tool-input="preset"
                 value={preset}
                 onChange={(event) => applyPreset(event.target.value)}
               >
@@ -558,7 +558,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
             <span className="ss-field-control">
               <input
                 id={carrierId}
-                data-tool-input
+                data-tool-input="carrier"
                 type="range"
                 min={CARRIER_MIN}
                 max={CARRIER_MAX}
@@ -578,7 +578,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
             <span className="ss-field-control">
               <input
                 id={depthId}
-                data-tool-input
+                data-tool-input="depth"
                 type="range"
                 min={DEPTH_MIN}
                 max={DEPTH_MAX}

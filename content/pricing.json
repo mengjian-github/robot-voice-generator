@@ -9,7 +9,7 @@
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "starter_pass",
+      "product": "starter-pass",
       "provider": "stripe"
     },
     {
@@ -17,7 +17,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "studio_pass",
+      "product": "studio-pass",
       "provider": "stripe"
     },
     {
