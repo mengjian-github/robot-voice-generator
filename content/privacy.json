@@ -21,6 +21,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its duration and outcome) to keep the service reliable, and never the script, the audio you typed or recorded, or any voice file you picked."
+    },
+    {
       "id": "data-we-hold",
       "title": "Information you send or authorize",
       "body": "We hold only the limited account, support and order information needed to operate the site and its paid passes.",

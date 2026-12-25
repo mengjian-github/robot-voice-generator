@@ -1,0 +1,131 @@
+import type { ReactNode } from "react";
+import type { NativeRouteProps } from "./registry";
+import content from "../../content/home.json";
+import { Section, Points, Closing, Faq, HeroTool } from "../Layout";
+import { RobotVoiceTool } from "./RobotVoiceTool";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { Copy } from "../../lib/copy";
+import type { SiteConfig } from "@/lib/site-config";
+
+/** The home page: the working console first, then the plan's sections in order. */
+
+function SectionBody({ section }: { section: (typeof content.sections)[number] }) {
+
+  const parts: ReactNode[] = [];
+  if (section.body) parts.push(<p key="body"><Copy text={section.body} /></p>);
+  if (section.items?.length) {
+    parts.push(
+      <Points
+        key="items"
+        items={section.items.map((item) => ({ title: item.title, text: item.body }))}
+      />,
+    );
+  }
+  if (section.steps?.length) {
+    parts.push(
+      <ol key="steps" className="ss-steps">
+        {section.steps.map((step) => (
+          <li key={step.title}>
+            <strong>{step.title}</strong>
+            <span><Copy text={step.body} /></span>
+          </li>
+        ))}
+      </ol>,
+    );
+  }
+  if (section.table) {
+    const table = section.table as {
+      caption?: string;
+      columns: string[];
+      rows: Array<string | { cells: string[] }>;
+      lastCheckedAt?: string;
+    };
+    const cellsOf = (row: string | { cells: string[] }): string[] =>
+      typeof row === "string" ? [row] : row.cells;
+    parts.push(
+      <div className="ss-scroll" key="table">
+        <table>
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, index) => (
+              <tr key={index}>
+                {cellsOf(row).map((cell, cellIndex) => (
+                  <th key={cellIndex} scope={cellIndex === 0 ? "row" : undefined}>
+                    <Copy text={cell} />
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {table.lastCheckedAt ? (
+          <p className="ss-table-note">
+            Last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
+          </p>
+        ) : null}
+      </div>,
+    );
+  }
+  return <>{parts}</>;
+}
+
+export default function HomePage({ config }: NativeRouteProps) {
+  const strings = uiStringsFor("en");
+  const cfg = config as SiteConfig;
+  const closing = content.sections[content.sections.length - 1];
+  const sections = content.sections.slice(0, -1);
+
+  return (
+    <>
+      <SiteHeader config={cfg} current="/" />
+      <main id="main">
+        <HeroTool title={content.h1} intro={content.heroText} id="tool">
+          <RobotVoiceTool
+            strings={strings}
+            scriptId="rvv-script"
+            presetId="rvv-preset"
+            carrierId="rvv-carrier"
+            depthId="rvv-depth"
+            submitId="rvv-submit"
+            outputId="rvv-output"
+          />
+        </HeroTool>
+
+        {sections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title}>
+            <SectionBody section={section} />
+          </Section>
+        ))}
+
+        {content.faq?.length ? (
+          <Faq
+            items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))}
+          />
+        ) : null}
+
+        <Closing
+          id={closing.id}
+          title={closing.title}
+          line={closing.body}
+          action={
+            <a className="ss-button ss-primary" href="#tool">
+              {closing.items?.[0]?.title ?? "Render robot voice"}
+            </a>
+          }
+        />
+      </main>
+      <SiteFooter config={cfg} />
+    </>
+  );
+}
+
