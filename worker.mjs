@@ -21,6 +21,7 @@
 // observable.
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/relay-fulfill.mjs";
 import { handleApi } from "./backend/site-backend.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -207,7 +208,10 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     if (new URL(request.url).pathname.startsWith("/api/")) {
-      const relay = await handleShipsiteRelay(request, env);
+      // The owner's shared Stripe relay delivers this site's live events to
+      // /api/pay/relay. Without a fulfill handler the relay answers 503
+      // relay_fulfillment_unconfigured and a paid checkout is never granted.
+      const relay = await handleShipsiteRelay(request, env, { fulfill: fulfillStripeEvent });
       if (relay) return relay;
       const auth = await handleShipsiteAuth(request, env);
       if (auth) return auth;
