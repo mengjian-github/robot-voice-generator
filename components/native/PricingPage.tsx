@@ -7,6 +7,7 @@ import content from "@/content/pricing.json";
 import config from "@/lib/site-config.json";
 
 import { Copy } from "@/lib/copy";
+import AccountActions from "./AccountActions";
 
 export const metadata: Metadata = metaFrom(content, "/pricing/");
 
@@ -134,6 +135,7 @@ export default function PricingPage() {
             ))}
           </div>
           <p className="pricing-once"><Copy text={plans?.body ?? ""} /></p>
+          <AccountActions />
           </section>
 
           {comparison?.table ? (

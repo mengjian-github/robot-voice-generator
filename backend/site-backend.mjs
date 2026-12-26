@@ -3,6 +3,8 @@
 // Mounted from worker.mjs before the static asset layer; /api/* never reaches
 // the static export.
 import { handleShipsiteAuth } from "../lib/shipsite-auth.mjs";
+import { handleRestore } from "./restore.mjs";
+import { buildCheckoutRequest, stripeCheckout } from "./checkout.mjs";
 
 const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (data, status = 200, extra = {}) =>
@@ -136,6 +138,10 @@ async function handlePay(request, env, url) {
     return json({ error: "portal_not_available", detail: "Passes are one-off purchases; there is no subscription to manage." }, 501);
   }
 
+  if (path === "/api/pay/restore") {
+    return handleRestore(request, env);
+  }
+
   if (path === "/api/pay/checkout") {
     if (!stripeInfo) return json({ error: "payments_not_connected" }, 503);
     if (!env.DB) return json({ error: "store_unavailable" }, 503);
@@ -179,6 +185,10 @@ async function handlePay(request, env, url) {
     const orderId = data.client_reference_id || data.metadata?.order_id;
     const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=? LIMIT 1").bind(orderId).first();
     if (!order || order.tier_id !== data.metadata?.tier) return Response.redirect(`${url.origin}/pricing/?error=1`, 303);
+    // Remember the buyer email on the order so a later sign-in on any device can
+    // match the verified identity to this purchase server-side (restore).
+    const paidEmail = data.customer_details?.email ?? data.customer_email ?? null;
+    if (paidEmail) await env.DB.prepare("UPDATE shipsite_orders SET email=? WHERE id=? AND (email IS NULL OR email='')").bind(paidEmail, order.id).run();
     await grantOrder(env, order, `cs:${data.id}`);
     return Response.redirect(`${url.origin}/?paid=1#tool`, 303);
   }
@@ -208,7 +218,11 @@ async function handlePay(request, env, url) {
       if (session.payment_status === "paid" && (session.metadata?.project ?? "") === (env.SHIPSITE_PROJECT_ID ?? "")) {
         const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=? LIMIT 1")
           .bind(session.client_reference_id || session.metadata?.order_id).first();
-        if (order && order.tier_id === session.metadata?.tier) await grantOrder(env, order, `cs:${session.id}`);
+        if (order && order.tier_id === session.metadata?.tier) {
+          const paidEmail = session.customer_details?.email ?? session.customer_email ?? null;
+          if (paidEmail) await env.DB.prepare("UPDATE shipsite_orders SET email=? WHERE id=? AND (email IS NULL OR email='')").bind(paidEmail, order.id).run();
+          await grantOrder(env, order, `cs:${session.id}`);
+        }
       }
     } else if (event.type === "charge.refunded") {
       const charge = event.data?.object ?? {};
@@ -231,13 +245,21 @@ async function handleContact(request, env) {
   try { body = await request.json(); } catch { return json({ error: "invalid_body" }, 400); }
   const email = String(body?.email ?? "").trim();
   const message = String(body?.message ?? "").trim();
+  const name = String(body?.name ?? "").trim().slice(0, 200);
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Please leave a valid email so we can reply." }, 400);
   if (!message) return json({ error: "Please write your message." }, 400);
   if (message.length > 20000) return json({ error: "Message is too long." }, 400);
   if (!env.DB) return json({ error: "Message storage is not connected yet." }, 503);
+  // The owner's inbox receives the message as its own JSON payload
+  // (name, email, message) beside the raw columns, so a name typed on the
+  // form arrives with the message it belongs to; the id is generated here
+  // and in every schema-shaped table, so the value is the row's key.
+  const id = `msg_${randomHex(16)}`;
+  const payload = JSON.stringify({ name, email, message });
+  const path = new URL(request.url).pathname;
   await env.DB.prepare(
-    "INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)"
-  ).bind(`msg-${crypto.randomUUID()}`, email.slice(0, 320), message, new Date().toISOString()).run();
+    "INSERT INTO shipsite_contact_messages (id, name, email, message, path, payload, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  ).bind(id, name, email.slice(0, 320), message, path.slice(0, 200), payload, new Date().toISOString()).run();
   return json({ ok: true });
 }
 
@@ -250,6 +272,10 @@ async function handleEvents(request, env) {
   if (env.DB) {
     try {
       await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
+        .bind(name, String(body?.path ?? "/").slice(0, 200), JSON.stringify(body?.props ?? {}).slice(0, 4000), new Date().toISOString()).run();
+      // The platform's event record reads shipsite_e; the same row goes there so
+      // every visit, task_start/task_complete, export and cta_click is recorded.
+      await env.DB.prepare("INSERT INTO shipsite_e (name, path, props, created_at) VALUES (?, ?, ?, ?)")
         .bind(name, String(body?.path ?? "/").slice(0, 200), JSON.stringify(body?.props ?? {}).slice(0, 4000), new Date().toISOString()).run();
     } catch { /* events never block the page */ }
   }

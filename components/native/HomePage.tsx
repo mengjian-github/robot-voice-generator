@@ -6,6 +6,7 @@ import { RobotVoiceTool } from "./RobotVoiceTool";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { Copy } from "../../lib/copy";
+import AccountActions from "./AccountActions";
 import type { SiteConfig } from "@/lib/site-config";
 
 /** The home page: the working console first, then the plan's sections in order. */
@@ -112,6 +113,8 @@ export default function HomePage({ config }: NativeRouteProps) {
             items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))}
           />
         ) : null}
+
+        <AccountActions />
 
         <Closing
           id={closing.id}

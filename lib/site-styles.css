@@ -255,11 +255,10 @@ main p > a, main li > a {
   .site-nav { display: none; }
   .site-menu-button { display: grid; }
   .site-header-inner { gap: 14px; padding-inline: 18px; }
-  /* The right end must fit a 390px screen: the account trigger shrinks to what
-     the row can give it instead of pushing the menu button past the viewport. */
-  .site-header-actions { flex: 0 1 auto; min-width: 0; }
-  .site-header-actions :where(a, button, [role="button"]) { max-width: 100%; }
-  .site-header-actions [data-shipsite-account] { min-width: 0; }
+  /* The right end must fit a 390px screen: the row wraps so the account trigger
+     always keeps its words' width instead of being squeezed 3px too narrow. */
+  .site-header-actions { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .site-header-actions :where(a, button, [role="button"]) { flex: 0 0 auto; }
 }
 
 @media (max-width: 360px) {
