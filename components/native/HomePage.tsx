@@ -102,6 +102,10 @@ export default function HomePage({ config }: NativeRouteProps) {
           />
         </HeroTool>
 
+        {/* The page's own sign-in: one working Google control when the Worker has it
+            configured (data-shipsite-google-login); it leaves the page on sign-in. */}
+        <div className="home-signin"><AccountActions /></div>
+
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             <SectionBody section={section} />
@@ -114,9 +118,7 @@ export default function HomePage({ config }: NativeRouteProps) {
           />
         ) : null}
 
-        <AccountActions />
-
-        <Closing
+      <Closing
           id={closing.id}
           title={closing.title}
           line={closing.body}

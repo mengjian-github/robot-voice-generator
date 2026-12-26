@@ -7,7 +7,7 @@ import content from "@/content/pricing.json";
 import config from "@/lib/site-config.json";
 
 import { Copy } from "@/lib/copy";
-import AccountActions from "./AccountActions";
+import AccountActions, { PageSignIn } from "./AccountActions";
 
 export const metadata: Metadata = metaFrom(content, "/pricing/");
 
@@ -87,7 +87,10 @@ export default function PricingPage() {
       <SiteHeader config={cfg} currentPath="/pricing/" />
       <main id="main" className="page-shell">
         <div className="page-narrow">
-          <h1>{content.h1}</h1>
+          <div className="page-head">
+            <h1>{content.h1}</h1>
+            <PageSignIn />
+          </div>
           <p className="page-lede"><Copy text={content.heroText} /></p>
           {(content as { show_last_updated?: boolean; lastChecked?: string }).show_last_updated === true
             && (content as { lastChecked?: string }).lastChecked ? (

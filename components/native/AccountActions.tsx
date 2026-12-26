@@ -9,6 +9,19 @@
 
 import { useEffect, useState } from "react";
 
+import { AccountArea, useAccount } from "@/components/AccountArea";
+
+// The page's own sign-in: when the Worker's Google sign-in is configured the
+// page shows one working control (data-shipsite-google-login); while the config
+// is being read it shows that same control disabled, never a broken one. It is
+// replaced by the header avatar the moment the visitor signs in, so the page
+// never shows a second account control.
+export function PageSignIn({ className, layout = "menu" }: { className?: string; layout?: "menu" | "list" }) {
+  const account = useAccount();
+  if (account.status === "signed-in") return null;
+  return <AccountArea className={className} layout={layout} />;
+}
+
 type State =
   | { kind: "loading" }
   | { kind: "hidden" }
@@ -66,7 +79,10 @@ export default function AccountActions() {
   }
 
   if (state.kind !== "ready") return null;
-  if (!state.signIn) return null;
+  // Restore stays visible once sign-in is configured, including while signed
+  // in: that is the cross-device path (a guest purchase, then the same email
+  // signed in on another device). The Google control itself only shows when
+  // the visitor is signed out.
   const returnTo = typeof window === "undefined" ? "/" : window.location.pathname + window.location.search;
 
   return (
