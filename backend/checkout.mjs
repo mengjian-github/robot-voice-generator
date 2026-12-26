@@ -6,7 +6,17 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const here = dirname(fileURLToPath(import.meta.url));
+// `import.meta.url` is undefined in the bundled Workers runtime, so resolve the
+// plan file defensively: the offline contract is a build/test-time input, and the
+// Worker falls back to an empty contract (sales stay closed) rather than
+// crashing the runtime at startup.
+const here = (() => {
+  try {
+    return dirname(fileURLToPath(import.meta.url));
+  } catch {
+    return ".";
+  }
+})();
 
 // tiers: { "<tier id>": { amount_usd, period, label } } — the pricing contract.
 // An empty or missing file rejects every plan (rejection tests only).
