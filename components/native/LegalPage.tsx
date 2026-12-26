@@ -8,6 +8,7 @@
  */
 
 import Link from "next/link";
+import type { ContentSection } from "@/lib/content-types";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { ContentPage } from "@/lib/content-types";
@@ -19,6 +20,12 @@ export default function LegalPage({ content, config, current }: Props) {
   const cfg = config as SiteConfig | undefined;
   const sections = content.sections;
   const here = current ?? "/";
+  // A content page that sets show_last_updated (e.g. /pricing/) surfaces its last-checked
+  // date as a visible marker; other pages without it render no marker (unchanged).
+  const showLastUpdated = (content as { show_last_updated?: boolean }).show_last_updated === true;
+  const lastUpdated = showLastUpdated && content.lastChecked
+    ? `Last checked ${content.lastChecked}.`
+    : "";
   return (
     <>
       {cfg ? <SiteHeader config={cfg} currentPath={here} /> : null}
@@ -26,6 +33,12 @@ export default function LegalPage({ content, config, current }: Props) {
         <div className="shell">
           <h1 className="page-title">{content.h1 || content.title}</h1>
           {content.heroText ? <p className="lede"><Copy text={content.heroText} /></p> : null}
+
+  {lastUpdated ? (
+          <p className="page-updated">
+            <time dateTime={content.lastChecked ?? undefined}>{lastUpdated}</time>
+          </p>
+        ) : null}
         </div>
       </header>
 
@@ -52,13 +65,13 @@ export default function LegalPage({ content, config, current }: Props) {
               {s.items?.map((it: { title: string; body: string }) => (
                 <div key={it.title} className="doc-item">
                   <h3>{it.title}</h3>
-                  <p>{it.body}</p>
+                  <p><Copy text={it.body} /></p>
                 </div>
               ))}
               {s.steps?.map((it: { title: string; body: string }) => (
                 <div key={it.title} className="doc-item">
                   <h3>{it.title}</h3>
-                  <p>{it.body}</p>
+                  <p><Copy text={it.body} /></p>
                 </div>
               ))}
               {s.table ? (

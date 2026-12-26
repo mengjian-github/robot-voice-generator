@@ -88,6 +88,14 @@ export default function PricingPage() {
         <div className="page-narrow">
           <h1>{content.h1}</h1>
           <p className="page-lede"><Copy text={content.heroText} /></p>
+          {(content as { show_last_updated?: boolean; lastChecked?: string }).show_last_updated === true
+            && (content as { lastChecked?: string }).lastChecked ? (
+            <p className="page-updated">
+              <time dateTime={(content as { lastChecked?: string }).lastChecked}>
+                {`Last checked ${(content as { lastChecked?: string }).lastChecked}.`}
+              </time>
+            </p>
+          ) : null}
 
           <section id={plans?.id ?? "plans"}>
           {plans?.title ? <h2>{plans.title}</h2> : null}

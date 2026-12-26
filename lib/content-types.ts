@@ -27,5 +27,9 @@ export type ContentPage = {
   ctas?: { label: string; href?: string; action?: string; product?: string; primary?: boolean }[];
   sections: ContentSection[];
   faq?: { question: string; answer: string }[];
+  /** Owner-approved copy flag: show the page's last-updated marker. */
+  show_last_updated?: boolean;
+  /** The date the marker prints (YYYY-MM-DD). */
+  lastChecked?: string;
   schema?: unknown;
 };

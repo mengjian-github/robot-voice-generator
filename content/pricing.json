@@ -1,6 +1,8 @@
 {
   "title": "Robot Voice Generator Pricing — Starter & Studio Passes",
   "description": "Compare Robot Voice Generator's free core tool, Starter Pass and Studio Pass. See one-time prices, character limits, commercial use and refund terms.",
+  "show_last_updated": true,
+  "lastChecked": "2026-12-24",
   "h1": "Robot Voice Generator pricing",
   "heroText": "Free local robot voices cover casual scenes and quick experiments; paid passes suit creators producing longer scripts or monetized work. Pick the tier that matches how you publish.",
   "ctas": [
@@ -26,6 +28,7 @@
       "primary": false
     }
   ],
+"lastChecked": "2026-12-24",
   "sections": [
     {
       "id": "plans",

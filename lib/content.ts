@@ -74,6 +74,10 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** Copy's approved flag: render the page's last-updated marker. */
+  show_last_updated?: boolean;
+  /** The date that marker prints (YYYY-MM-DD). */
+  lastChecked?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

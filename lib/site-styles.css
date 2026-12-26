@@ -96,6 +96,35 @@ main p > a, main li > a {
   font-weight: 600;
 }
 
+/* The tool's own text actions ("Clear", the secondary run button): read as
+   buttons, not bare text — fill, border and a 40px target (post-launch: the
+   .ss-text-action buttons had no rule of their own). */
+.ss-text-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ss-text-action:hover { border-color: var(--color-accent); }
+.ss-text-action:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.page-updated {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--color-muted, #8a919c);
+}
+
 /* Prose links: amber underline so links read as links inside text blocks */
 .copy-link,
 .page-section a, .doc-layout a, .page-narrow p a, .lede a, .page-lede a,
@@ -226,6 +255,17 @@ main p > a, main li > a {
   .site-nav { display: none; }
   .site-menu-button { display: grid; }
   .site-header-inner { gap: 14px; padding-inline: 18px; }
+  /* The right end must fit a 390px screen: the account trigger shrinks to what
+     the row can give it instead of pushing the menu button past the viewport. */
+  .site-header-actions { flex: 0 1 auto; min-width: 0; }
+  .site-header-actions :where(a, button, [role="button"]) { max-width: 100%; }
+  .site-header-actions [data-shipsite-account] { min-width: 0; }
+}
+
+@media (max-width: 360px) {
+  .site-header-inner { gap: 8px; padding-inline: 12px; }
+  .site-brand { font-size: 15px; }
+  .site-header-actions { gap: 6px; }
 }
 
 .site-footer-inner {

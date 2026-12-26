@@ -40,7 +40,7 @@
     {
       "id": "cannot-help",
       "title": "What we cannot help with",
-      "body": "We cannot recover unsaved local renders after you close the page, because your voice audio is processed on your device rather than stored on our servers. We also cannot clear rights in third-party scripts or voices you do not own; check our [terms of service](/terms/) before publishing."
+      "body": "We cannot recover unsaved local renders after you close the page, because your voice audio never leaves your device — no audio is uploaded to us. We also cannot clear rights in third-party scripts or voices you do not own; check our [terms of service](/terms/) before publishing."
     }
   ],
   "schema": {
