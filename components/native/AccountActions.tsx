@@ -14,14 +14,6 @@ type State =
   | { kind: "hidden" }
   | { kind: "ready"; signIn: boolean; signedIn: boolean };
 
-function sessionHint(): boolean {
-  try {
-    return document.cookie.split(";").some((p) => p.trim().startsWith("shipsite_session_hint="));
-  } catch {
-    return false;
-  }
-}
-
 export default function AccountActions() {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
@@ -36,13 +28,11 @@ export default function AccountActions() {
         const signInReady = body?.sign_in_ready === true;
         if (!signInReady) return setState({ kind: "hidden" });
         let signedIn = false;
-        if (sessionHint()) {
-          try {
-            const me = await fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" });
-            signedIn = me.ok;
-          } catch {
-            signedIn = false;
-          }
+        try {
+          const me = await fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" });
+          signedIn = me.ok;
+        } catch {
+          signedIn = false;
         }
         if (live) setState({ kind: "ready", signIn: !signedIn, signedIn });
       })
