@@ -296,7 +296,7 @@ async function renderTake(text: string, presetKey: string, carrier: number, dept
 
 export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId, submitId, outputId }: RobotVoiceToolProps) {
   const t = strings;
-  const [script, setScript] = useState("");
+  const [script, setScript] = useState(SAMPLE_SCRIPT);
   const [preset, setPreset] = useState("1");
   const [carrier, setCarrier] = useState(PRESETS["1"].carrier);
   const [depth, setDepth] = useState(PRESETS["1"].depth);
@@ -371,10 +371,17 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
   }, [t.cleared]);
 
   const start = useCallback(async () => {
-    if (busyRef.current || !ready) {
-      if (!ready) setNotice(trimmed.length === 0 ? t.primaryNotReady : t.errorTooLong);
+    if (!ready) {
+      if (trimmed.length === 0) {
+        setStatus("error");
+        setError(t.primaryNotReady);
+        setNotice(null);
+        return;
+      }
+      setNotice(t.errorTooLong);
       return;
     }
+    if (busyRef.current) return;
     busyRef.current = true;
     setStatus("rendering");
     setError(null);
@@ -523,14 +530,6 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
             type="submit"
             className="rvv-start"
             data-jtbd-action="render"
-            aria-disabled={ready ? undefined : true}
-            hint={missing}
-            onClick={(event) => {
-              if (!ready) {
-                event.preventDefault();
-                setNotice(missing);
-              }
-            }}
           >
             {status === "rendering" ? t.renderingLabel : t.primaryLabel}
           </PrimaryAction>
@@ -538,6 +537,13 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
           {status === "rendering" ? (
             <p className="ss-hint rvv-working" role="status" aria-live="polite">
               {t.workingLabel}
+            </p>
+          ) : status === "error" && error ? (
+            <p className="rvv-error" role="alert" data-tool-error>
+              {error}{" "}
+              <button type="button" className="ss-text-action" onClick={() => void start()}>
+                {t.retryAction}
+              </button>
             </p>
           ) : notice ? (
             <p className="ss-hint rvv-notice" role="status" aria-live="polite">
@@ -651,18 +657,5 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
     </form>
   );
 
-  if (status === "error" && error) {
-    return (
-      <>
-        {tool}
-        <p className="rvv-error" role="alert">
-          {error}{" "}
-          <button type="button" className="ss-text-action" onClick={() => void start()}>
-            {t.retryAction}
-          </button>
-        </p>
-      </>
-    );
-  }
   return tool;
 }
