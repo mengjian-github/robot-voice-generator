@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "@/components/AccountArea";
+import { SiteEvents } from "../SiteEvents";
 
 export type SiteChromeProps = {
   /** What each page passes: site_config.json. */
@@ -45,7 +46,9 @@ export function SiteHeader({
   );
 
   return (
-    <header className="site-header" data-site-header>
+    <>
+      <SiteEvents />
+      <header className="site-header" data-site-header>
       <div className="site-header-inner">
         <a className="site-brand" href="/" aria-label={`${config.brandName} home`}>
           <span className="site-brand-mark">{brand}</span>
@@ -114,13 +117,16 @@ export function SiteHeader({
           </ul>
         </div>
       ) : null}
-    </header>
+      </header>
+    </>
   );
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <footer className="site-footer" data-site-footer>
+    <>
+      <SiteEvents />
+      <footer className="site-footer" data-site-footer>
       <div className="site-footer-inner">
         <div className="site-footer-brand">
           <span className="site-brand-mark" aria-hidden="true">
@@ -152,7 +158,8 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </nav>
       </div>
       <div className="site-footer-small">© {new Date().getFullYear()} {config.brandName}</div>
-    </footer>
+      </footer>
+    </>
   );
 }
 
