@@ -481,7 +481,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
 
   const tool = (
     <form
-      id="tool"
+      id="tool-workbench"
       className="ss-tool rvv-tool"
       data-capability="robot-voice-render"
       data-operation="tool-spec"

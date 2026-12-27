@@ -191,9 +191,14 @@ export default function PricingPage() {
             </dl>
           </section>
 
-          <p className="doc-back">
-            <Link href="/#tool">Make a robot voice now</Link>
-          </p>
+          <div className="doc-back-links">
+            <p className="doc-back">
+              <Link href="/#tool">Make a robot voice now</Link>
+            </p>
+            <p className="doc-back">
+              Step-by-step method: <Link href="/guides/how-to-make-a-robot-voice/">How to Make a Robot Voice</Link>
+            </p>
+          </div>
         </div>
       </main>
       <SiteFooter config={cfg} />

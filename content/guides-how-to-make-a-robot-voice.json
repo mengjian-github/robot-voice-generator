@@ -1,0 +1,103 @@
+{
+  "title": "How to Make a Robot Voice: Steps You Can Try Right Now",
+  "description": "Make a robot voice in your browser: write a clear line, pick a preset, tune carrier and depth, and download a WAV that matches the preview. Steps inside.",
+  "h1": "How to Make a Robot Voice",
+  "heroText": "To make a robot voice, type an English line into the home tool, pick a numbered preset, adjust carrier frequency and modulation depth, play it back, and download a WAV that matches what you heard. The method is simple, but the wording and two tone controls decide whether the result sounds like a character or a blur of metal. This guide takes you through a clean first take, a worked example you can edit, and fixes for the most common clarity problems. No recording studio, audio software, or account is needed for the text route.",
+  "ctas": [
+    {
+      "label": "Open the robot voice generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Use a recording instead",
+      "href": "/robot-voice-changer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-a-clear-line",
+      "title": "1. Write a line a machine can say clearly",
+      "body": "Before you touch a preset, give the speech synthesizer a sentence it does not have to guess at. Robot voices already add a metallic layer over speech. If the underlying words are ambiguous, overloaded with abbreviations, or packed into one long breath, the effect makes the problem more obvious.\n\nUse short sentences with one main idea each. Full stops and commas are useful because they become pauses you can hear. Prefer ordinary words to dense technical shorthand, and spell out anything you would not want read in an unexpected way. Deliberate wording matters more than fancy wording: a line written to be spoken aloud will usually survive robot processing better than a line written to look impressive on a page.\n\nHere is a difficult input and a rewrite with the same basic instruction. The first version forces the synthesizer to interpret a title, a clock time, a dash, an invented product name, symbols, an abbreviated unit, and a slash inside one continuous statement. The second gives it clear words, boundaries, and pauses.",
+      "items": [
+        {
+          "title": "Hard to synthesize",
+          "body": "“Dr. Chen's 07:40 re-entry sequence isn't syncing—recalibrate QUANTA-9's subharmonic array @ 3.5 kHz ASAP, then init B-12/Δ.” The line contains several kinds of non-word text, and the dashes and symbols do not reliably communicate where a listener should pause. Even if a particular reading sounds acceptable, the listener has to work hard to recover the instruction."
+        },
+        {
+          "title": "Fixed rewrite",
+          "body": "“Doctor Chen. Re-entry sequence. The array is not syncing. Recalibrate the subharmonic array now. Then start check B twelve.” This version drops details that are not essential to the spoken line, expands abbreviations, and turns punctuation into audible structure. It also gives you short clauses you can rearrange without rewriting the whole script."
+        },
+        {
+          "title": "A quick editing pass",
+          "body": "Read your line once at normal speaking pace. Put a full stop where you naturally breathe, replace an abbreviation with the words you want spoken, and remove any detail a listener cannot hear clearly. If the line is dialogue, keep its character voice in the choice of words rather than in unusual spelling. Phonetic respelling often creates a new pronunciation problem instead of fixing the old one."
+        }
+      ]
+    },
+    {
+      "id": "presets-and-controls",
+      "title": "2. Pick a preset and adjust the sound",
+      "body": "The home tool offers three numbered presets. Treat them as three starting points to audition, not as three rigid voice types you have to memorize. Start with one, listen to the whole line, and only then change a control. Changing the preset, carrier frequency, and modulation depth all at once makes it hard to tell which adjustment helped.\n\nThe two controls change different parts of the sound. Carrier frequency controls the pitch of the tone used in ring modulation. In plain listening terms, moving it changes the metallic pitch and color around the speech: a lower setting tends to feel heavier and darker, while a higher setting can feel thinner, brighter, or more electric. It is not a simple bass or treble control, because the interaction with the original voice also matters.\n\nModulation depth controls how strongly the modulation affects the voice. Increasing depth makes the robot effect more dominant; reducing it leaves more untreated speech character in the result. A deeper setting is not automatically a better robot voice. Past the point where the effect is obvious, extra depth can cover the consonants that make words intelligible.\n\nA reliable order is: choose a numbered preset, make sure you understand every word, adjust depth only if the effect is too weak or too strong, and move carrier frequency if the metallic pitch does not suit the character. Re-render after changes and compare the new take with the previous one rather than judging a single slider position in isolation."
+    },
+    {
+      "id": "worked-example",
+      "title": "3. A worked example you can edit and render",
+      "body": "Use this take as a controlled experiment. The input is short, the punctuation creates two natural pauses, and the vocabulary does not depend on abbreviations.\n\nLine: “Docking bay four. Pressure seal engaged. All crew, clear the airlock.”\n\nSettings: choose Preset 2. Leave carrier frequency and modulation depth at the values Preset 2 supplies; do not type a new number or nudge either slider for the first render. The important setting is therefore not an invented universal number, but the preset's visible defaults on your screen. Keeping both unchanged gives you a reference take to which later adjustments can be compared.\n\nListen for a clearly machine-treated version of the speech rather than a new human voice: the line should retain its three-part rhythm, with a metallic tone and modulation around the spoken words. The final sentence should remain recognizable as an instruction, not merely as a burst of buzz. If your ears cannot separate “pressure” from “seal,” do not immediately abandon the wording. First check whether your environment or playback volume is hiding it, then reduce modulation depth slightly and render again.\n\nFor the listen comparison, use the tool's A/B comparison against the untreated speech. The untreated take lets you check what the synthesizer did with pronunciation before the robot effect is judged. The processed take lets you decide whether the added metal is strong enough for your scene. A useful robot voice does not have to sound identical to either extreme: you are looking for a clear spoken line with an unmistakably synthetic character.\n\nThis comparison also exposes a limitation of presets. A preset cannot know whether your line is a quiet command, a warning, or a comic announcement, and it cannot repair an awkward source sentence. Two lines rendered with identical settings can still have different clarity because their phonetics and punctuation differ.\n\nTo make the example your own, edit one part at a time. Try changing “Docking bay four” to “Reactor room” while keeping Preset 2 and both defaults unchanged. That tests the words. Next, restore the original line and make one small reduction in modulation depth. That tests the effect. Keeping a short reference line beside your experimental line is an easy way to hear whether an edit actually improved intelligibility."
+    },
+    {
+      "id": "clarity-fixes",
+      "title": "4. Why a robot voice sounds unclear, and how to fix it",
+      "body": "Most clarity problems come from the interaction between speech sounds and ring modulation. Speech is not a single steady tone: it is a changing pattern of vowels, consonants, and pauses. Ring modulation adds frequency components related to the speech and the carrier. That creates the metallic sound, but heavy modulation can also mask the quiet noise and shape changes that distinguish consonants. The fix is to reduce the cause rather than to add more effect.",
+      "items": [
+        {
+          "title": "Depth set too deep",
+          "body": "When modulation dominates the take, consonants and word endings can disappear into the buzz. Reduce modulation depth, render again, and listen specifically to short words and final consonants. Keep enough effect for the result to sound robotic, but do not use maximum audibility of the effect as your success test. If the line becomes clear only when you turn depth far down, shorten the sentence as well."
+        },
+        {
+          "title": "Carrier mismatched to the voice",
+          "body": "A carrier pitch that does not sit well with the synthesized speech can make the metallic layer feel thin, harsh, or disconnected, even when depth is not extreme. Move carrier frequency in small steps and judge whole words, not just the tone in isolation. A lower carrier and a higher carrier produce different spectral coloration; neither direction is universally clearer. Return to the preset value if your experiments drift away from a good reference."
+        },
+        {
+          "title": "Unbroken strings of syllables",
+          "body": "Long, unpunctuated clauses give the listener no dependable landmarks. Once several syllables are blurred together, a strong metallic effect makes the whole phrase harder to segment. Add a full stop or comma where a real speaker would pause, split one sentence into two, or remove a non-essential detail. Do not add punctuation mechanically after every few words; use places where the meaning genuinely turns."
+        }
+      ]
+    },
+    {
+      "id": "render-your-own-line",
+      "title": "5. Render your own line in the tool",
+      "body": "When you are ready to make a file, follow this flow on the [Robot Voice Generator home page](/). It keeps the preview check and the download check together so you do not approve one take and save another.\n\n1. Paste your edited English line into the text input. Read it once for punctuation and spoken abbreviations before choosing a preset.\n2. Pick one of the three numbered presets. For a first pass, leave its carrier frequency and modulation depth at their displayed values.\n3. Watch the visible character counter as you paste and edit. The counter is there to make the input length visible before you render, so check it if you add more lines later.\n4. Start the render and follow the visible progress. The tool is completing a local processing job; let that progress finish instead of repeatedly starting the same render.\n5. Play the preview from beginning to end. Check pronunciation first, intelligibility second, and metallic character third. If something fails, return to the relevant fix above and render a new take.\n6. Use the A/B comparison if you want to confirm how much the robot processing changes the untreated speech.\n7. Download the WAV. After the file is saved, open the downloaded file itself in your audio player, not merely the still-playing preview in the browser.\n8. Listen to the opening words, the pauses, and the final word in that downloaded file. It should play the same take you previewed, including its timing and ending. If you edit or adjust settings, preview again and download a fresh file so you do not confuse two versions.\n\nBefore relying on this workflow for an important scene, repeat the complete flow with the worked example above. Use its exact line, Preset 2, and unchanged preset defaults. Preview it, compare it with the untreated speech, download the WAV, and play the saved file outside the preview state. This checks the whole path from text input to file playback, including the practical detail that the file you saved is the version you meant to keep.\n\nThe exported file is a WAV rather than a live voice stream. It suits an edited video, a game scene, a tabletop character cue, or a music passage where you place a rendered line on a timeline. It is not built for real-time voice changing during a call. All of the text processing described here runs locally in the browser, and the core tool does not require sign-up."
+    },
+    {
+      "id": "other-routes",
+      "title": "Other routes, in brief",
+      "body": "You can also make a robot voice with an installed audio editor. The familiar Audacity recipe is to record or import a clean spoken line, select the audio, and apply ring modulation with a chosen carrier frequency. You then adjust the effect, undo and retry if necessary, and export the result. A separate text-to-speech step is needed if you are starting from written words rather than your own recording.\n\nThat route has real advantages. An audio editor gives you detailed control over the signal chain, lets you automate changes across a passage, and fits naturally into a project where you are already cutting, mixing, and applying other effects. If you want to combine robot processing with noise shaping, equalization, or manual clip arrangement, doing it inside the editor can be the most flexible option.\n\nThe trade-off is workflow. You need the software installed, you have to create or import the source audio yourself, and each attempt involves effect settings and manual export steps. A recipe that works well in a tutorial can also sound different with another voice recording, because your microphone, room, and speaking style become part of the input.\n\nThe browser route is narrower and more direct. For this text workflow, you write or paste an English line, choose a preset, adjust the two effect controls, preview the result, and download a WAV. There is no audio-editor installation and no separate step for generating the base speech. It is the better fit when the job is to produce a short rendered line quickly and keep the previewed take, while an audio editor remains the better fit when detailed post-production is the actual task.\n\nIf you want to start from your own spoken recording rather than synthesized text, that is a different job from the steps above. Use the site's [robot voice changer](/robot-voice-changer/) route for recording-based processing instead of trying to force a microphone recording through a text box."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a robot voice?",
+      "answer": "Here it means synthesized speech processed to sound deliberately metallic and machine-like, not a human voice impersonation or a clone of a real person. The recognizable speech remains underneath the effect, which is why wording and effect strength both matter."
+    },
+    {
+      "question": "Why do words blur in a robot voice?",
+      "answer": "Blurring usually means the effect is masking speech cues or the input gives the synthesizer too few clear boundaries. Check an untreated A/B take first to separate a pronunciation problem from an effect problem."
+    },
+    {
+      "question": "Which preset should I start from?",
+      "answer": "Use Preset 2 with its displayed defaults for the worked example, or simply audition the three numbered presets on the same short line. Judge them on your own words rather than assuming a preset number guarantees a particular character."
+    },
+    {
+      "question": "How can I process my own recording?",
+      "answer": "This guide covers the text route only. For a recording-based route, use the site's recording or upload option through the [robot voice changer](/robot-voice-changer/) and listen to its preview before downloading."
+    },
+    {
+      "question": "How do I get a downloadable WAV?",
+      "answer": "Finish a render on the home tool, play the preview, and use its download control. Then play the saved WAV separately to confirm that it is the same take, including the ending."
+    },
+    {
+      "question": "Can I use a non-English script?",
+      "answer": "Write English for this workflow. The tool is built around English text-to-speech, so other scripts are outside what this guide can promise or troubleshoot."
+    }
+  ]
+}

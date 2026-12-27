@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import ContactRoute from "./ContactRoute";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
+import RobotVoiceGuidePage from "./RobotVoiceGuidePage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactRoute,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
+  "/guides/how-to-make-a-robot-voice/": RobotVoiceGuidePage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,

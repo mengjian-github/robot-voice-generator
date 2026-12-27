@@ -210,6 +210,17 @@
       "copyContractRef": "copy:ffd8bbec8c313d8ab5ba5a4111847cd8e5b581daf6a1532786a78e16a91cb139",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/guides/how-to-make-a-robot-voice/",
+      "contentKey": "guides-how-to-make-a-robot-voice",
+      "role": "guide",
+      "title": "How to Make a Robot Voice: Steps You Can Try Right Now",
+      "description": "Make a robot voice in your browser: write a clear line, pick a preset, tune carrier and depth, and download a WAV that matches the preview. Steps inside.",
+      "index": true,
+      "navLabel": "Make a robot voice",
+      "lastModified": "2026-12-27",
+      "canonical": "/guides/how-to-make-a-robot-voice/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Make a robot voice",
+      "href": "/guides/how-to-make-a-robot-voice/"
     }
   ],
   "navGroups": [],
@@ -1003,6 +1018,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "How to Make a Robot Voice",
+          "href": "/guides/how-to-make-a-robot-voice/"
         }
       ]
     },

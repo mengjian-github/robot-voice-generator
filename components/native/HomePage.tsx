@@ -107,10 +107,12 @@ export default function HomePage({ config }: NativeRouteProps) {
         <div className="home-signin"><AccountActions /></div>
 
         {sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
+          <Section key={section.id} id={section.id === "tool" ? "studio-console" : section.id} title={section.title}>
             <SectionBody section={section} />
           </Section>
         ))}
+
+        <p className="guide-crosslink">Learn the full method step by step: <a href="/guides/how-to-make-a-robot-voice/">How to Make a Robot Voice</a>.</p>
 
         {content.faq?.length ? (
           <Faq
