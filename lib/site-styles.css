@@ -1380,3 +1380,168 @@ main p > a, main li > a {
   .result__actions .btn { min-width: 100%; }
   .price-figure { font-size: 40px; }
 }
+
+
+/* ---------- guide page (/guides/how-to-make-a-robot-voice/) ---------- */
+.guide-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+.guide-hero {
+  padding-block: 48px 24px;
+}
+.guide-hero h1 {
+  margin: 0 0 18px;
+  max-width: 20ch;
+}
+.guide-lead {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+.guide-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+.guide-hero-actions .ss-button,
+.guide-inline-cta .ss-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.guide-button-secondary {
+  border: 1px solid var(--color-line, #c8cdd5);
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding-top: 16px;
+  padding-bottom: 64px;
+}
+.guide-toc {
+  position: sticky;
+  top: 24px;
+  padding: 18px 18px 14px;
+  border: 1px solid var(--color-line, #d8dce2);
+  border-radius: 14px;
+}
+.guide-toc-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.guide-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide-toc li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: inherit;
+  text-decoration: none;
+  padding-block: 6px;
+}
+.guide-toc li a:hover {
+  color: var(--color-accent, #d88c12);
+  text-decoration: underline;
+}
+.guide-section {
+  scroll-margin-top: 28px;
+}
+.guide-section h2 {
+  margin: 0 0 20px;
+  font-size: var(--step-3, 28px);
+  line-height: 1.25;
+}
+.guide-prose p {
+  margin: 0 0 20px;
+  line-height: 1.72;
+  max-width: 74ch;
+}
+.guide-steps {
+  margin: 20px 0 24px;
+  padding-left: 24px;
+  display: grid;
+  gap: 14px;
+}
+.guide-steps li {
+  line-height: 1.7;
+  padding-left: 4px;
+}
+.guide-cards {
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+.guide-card {
+  background: var(--color-panel, #fff);
+  border: 1px solid var(--color-line, #d8dce2);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.guide-card h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.guide-card p {
+  margin: 0;
+  line-height: 1.65;
+}
+.guide-inline-cta {
+  margin-top: 24px;
+}
+.doc-back-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  align-items: baseline;
+}
+.guide-crosslink {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.guide-crosslink a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+@media (max-width: 960px) {
+  .guide-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .guide-toc {
+    position: static;
+  }
+  .guide-toc ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 20px;
+  }
+}
+@media (max-width: 640px) {
+  .guide-container {
+    padding-inline: 18px;
+  }
+  .guide-hero {
+    padding-block: 32px 16px;
+  }
+  .guide-card {
+    padding: 20px;
+  }
+}

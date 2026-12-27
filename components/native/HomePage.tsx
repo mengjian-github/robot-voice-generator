@@ -112,6 +112,8 @@ export default function HomePage({ config }: NativeRouteProps) {
           </Section>
         ))}
 
+        <p className="guide-crosslink">Learn the full method step by step: <a href="/guides/how-to-make-a-robot-voice/">How to Make a Robot Voice</a>.</p>
+
         {content.faq?.length ? (
           <Faq
             items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))}
