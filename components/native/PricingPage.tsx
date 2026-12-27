@@ -49,9 +49,7 @@ const tiers: Tier[] = [
     lead: "For scripts and monetized videos that outgrow the free tier.",
     points: [
       "Render long scripts in one go instead of splitting them",
-      "Commercial-use licensing for monetized videos, client work and campaigns",
     ],
-    specs: "20,000 characters per render and per month · WAV download",
     cta: "Get Starter Pass",
     href: "/api/pay/checkout?plan=starter-pass",
     checkout: true,
@@ -66,9 +64,7 @@ const tiers: Tier[] = [
     lead: "Long scripts, batch work and full commercial licensing.",
     points: [
       "Render whole episodes in one go — ten batch scripts per session",
-      "Commercial-use licensing for monetized videos, client work and campaigns",
     ],
-    specs: "100,000 characters per render and per month · WAV download",
     cta: "Get Studio Pass",
     href: "/api/pay/checkout?plan=studio-pass",
     checkout: true,
