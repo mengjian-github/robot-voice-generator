@@ -18,6 +18,7 @@ type Tier = {
   priceNote: string;
   lead: string;
   points: string[];
+  specs?: string;
   cta: string;
   href: string;
   checkout?: boolean;
@@ -47,10 +48,10 @@ const tiers: Tier[] = [
     priceNote: "once",
     lead: "For scripts and monetized videos that outgrow the free tier.",
     points: [
-      "Up to 20,000 characters per render",
-      "20,000 characters of use per month",
-      "Commercial-use licensing",
+      "Render long scripts in one go instead of splitting them",
+      "Commercial-use licensing for monetized videos, client work and campaigns",
     ],
+    specs: "20,000 characters per render and per month · WAV download",
     cta: "Get Starter Pass",
     href: "/api/pay/checkout?plan=starter-pass",
     checkout: true,
@@ -64,11 +65,10 @@ const tiers: Tier[] = [
     priceNote: "once",
     lead: "Long scripts, batch work and full commercial licensing.",
     points: [
-      "Up to 100,000 characters per render",
-      "100,000 characters of use per month",
-      "10 batch scripts per session",
-      "Commercial-use licensing",
+      "Render whole episodes in one go — ten batch scripts per session",
+      "Commercial-use licensing for monetized videos, client work and campaigns",
     ],
+    specs: "100,000 characters per render and per month · WAV download",
     cta: "Get Studio Pass",
     href: "/api/pay/checkout?plan=studio-pass",
     checkout: true,
@@ -117,9 +117,10 @@ export default function PricingPage() {
                     <li key={p}><Copy text={p} /></li>
                   ))}
                 </ul>
+                {t.specs ? <p className="tier-specs">{t.specs}</p> : null}
                 {t.checkout ? (
                   <a
-                    className="btn btn-primary tier-btn"
+                    className="btn btn--primary tier-btn"
                     href={t.href}
                     data-shipsite-checkout
                     data-product={t.product}
@@ -130,7 +131,7 @@ export default function PricingPage() {
                     {t.cta}
                   </a>
                 ) : (
-                  <Link className="btn btn-secondary tier-btn" href={t.href}>
+                  <Link className="btn btn--secondary tier-btn" href={t.href}>
                     {t.cta}
                   </Link>
                 )}

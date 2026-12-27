@@ -98,7 +98,7 @@ export default function RobotVoiceGuidePage({ config }: NativeRouteProps) {
             <div className="guide-hero-actions">
               <Link href={primaryCta.href} className="ss-button ss-primary">{primaryCta.label}</Link>
               {secondaryCta ? (
-                <Link href="#other-routes" className="ss-button guide-button-secondary">{secondaryCta.label}</Link>
+                <Link href="#other-routes" className="ss-button ss-secondary">{secondaryCta.label}</Link>
               ) : null}
             </div>
           </div>
