@@ -21,6 +21,13 @@ const LIMITS = {
   "studio-pass": { max_characters_per_render: 100000, max_characters_per_month: 100000, batch_scripts_per_session: 10, commercial_use: true },
 };
 
+// Shared id helper: crypto random bytes as hex (contact messages, orders).
+function randomHex(bytes) {
+  const a = new Uint8Array(bytes);
+  crypto.getRandomValues(a);
+  return [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function stripeKey(env) {
   const key = env.STRIPE_SECRET_KEY || "";
   if (!key) return null;
