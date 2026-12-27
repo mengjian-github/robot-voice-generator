@@ -50,6 +50,7 @@ export const primary: UiStrings = {
   errorTooLong: "This line is over the 1,000-character limit. Trim it, then render.",
   errorNoVoice: "No speech voice is available in this browser. Try Chrome, Edge or Safari.",
   errorUnsupported: "This browser cannot render audio. Try Chrome, Edge or Safari.",
+  errorNoAudioEngine: "This browser has no offline audio engine, so the take cannot be rendered here. Try Chrome, Edge or Safari.",
   errorGeneric: "Rendering failed. Your text is still here — try again.",
   retryAction: "Try again",
 
