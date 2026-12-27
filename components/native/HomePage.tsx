@@ -26,11 +26,11 @@ function SectionBody({ section }: { section: (typeof content.sections)[number] }
   const steps = (section as { steps?: { title: string; body: string }[] }).steps;
   if (steps?.length) {
     parts.push(
-      <ol key="steps" className="ss-steps">
+      <ol key="steps" className="ss-points">
         {steps.map((step) => (
           <li key={step.title}>
-            <strong>{step.title}</strong>
-            <span><Copy text={step.body} /></span>
+            <h3 className="ss-point-title">{step.title}</h3>
+            <p><Copy text={step.body} /></p>
           </li>
         ))}
       </ol>,
@@ -70,11 +70,6 @@ function SectionBody({ section }: { section: (typeof content.sections)[number] }
             ))}
           </tbody>
         </table>
-        {table.lastCheckedAt ? (
-          <p className="ss-table-note">
-            Last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-          </p>
-        ) : null}
       </div>,
     );
   }

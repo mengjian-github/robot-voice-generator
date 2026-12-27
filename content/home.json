@@ -32,6 +32,29 @@
       ]
     },
     {
+      "id": "how-it-works",
+      "title": "How the local speech chain works",
+      "body": "Nothing travels to a rendering server. Your browser synthesizes the words into raw audio first, then passes that signal through the same robot DSP chain every time.",
+      "steps": [
+        {
+          "title": "Write for a machine mouth",
+          "body": "Start with short sentences and put punctuation where a speaker would pause. A comma gives the synthesizer a clean break, while an unbroken string of syllables tends to rush. Spell out abbreviations if you want them read as words: writing 'robot unit seven' instead of a cluster of letters usually gives steadier phrasing. Numbers, names with unusual spelling, and made-up sci-fi terms are worth testing in a short line before you commit to a full paragraph."
+        },
+        {
+          "title": "Synthesize speech on your device",
+          "body": "The bundled speech engine turns letters into vocal sounds locally rather than borrowing your operating system's built-in screen voice. The first render downloads the voice model and stores it in browser cache, which is why an early run shows loading progress; later runs reuse that cached copy. An [open-source browser speech demo](https://github.com/clowerweb/piper-tts-web-demo) documents this kind of local model execution. Because the source is real synthesized speech, two different prompts produce two different, intelligible takes rather than one looping clip."
+        },
+        {
+          "title": "Apply the numbered robot effect",
+          "body": "Once clean speech exists, the selected preset processes those samples. Ring modulation, bit reduction, or carrier filtering changes the timbre without rewriting the words, which is why consonants remain recognizable underneath the metal. Moving the carrier frequency or modulation depth changes the processed waveform itself. Press reset after experimenting if you want to hear the preset's original balance again before judging a line."
+        },
+        {
+          "title": "Preview, compare, and export",
+          "body": "Listen once without touching anything, then compare against the untreated speech to check that the robot processing added character instead of swallowing the words. Stop playback whenever you like; it never restarts a render. When the take sounds right, download WAV and import it wherever you edit. The saved file comes from the same processed samples you monitored, so there is no second, different render happening at export time."
+        }
+      ]
+    },
+    {
       "id": "presets",
       "title": "Presets, carrier frequency, and depth",
       "body": "Three numbered starting points share one voice effect engine. Each preset sets its own balance of carrier frequency and modulation depth; after choosing one, tune by ear rather than chasing a magic number — the [full method guide](/guides/how-to-make-a-robot-voice/#presets-and-controls) explains carrier and depth tuning in depth.",
@@ -76,9 +99,96 @@
             "observedAt": "2026-12-24",
             "sourceUrl": "https://robot-voice-generator.com/"
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked line you can steal",
+      "body": "Use this sample as a concrete starting point, or replace every word with your own script in the box above. Notice how punctuation and preset choice change the job the line does.",
+      "steps": [
+        {
+          "title": "Sample input A: ship warning",
+          "body": "Try the line: 'Attention, crew. The outer hatch is sealed. Pressure check begins in ten seconds.' Render it with preset 1 at its default balance first. The two full stops create three separate phrases, giving the listener room to register the warning. If 'pressure' blurs against 'check', insert a comma between them or shorten the last sentence. You can paste this directly into an empty input box and edit it freely."
+        },
+        {
+          "title": "Sample input B: retro prompt",
+          "body": "Now try a different sentence on the same preset: 'Insert cartridge two and press start to continue.' The words, syllable count, and rhythm differ from the hatch warning, so the resulting speech is a distinct utterance rather than the previous audio with new effects. Switch to preset 2 on this line and compare: the bit-reduced edge turns a calm sentence into something that sounds like an old console screen."
+        },
+        {
+          "title": "What a checked render confirms",
+          "body": "Before release, each build is checked so that two different prompts yield two different, intelligible speech outputs and changing the effect parameters changes the rendered samples. The export check compares the saved audio buffer with the playback source. You can repeat a version of that test yourself: render sample A and B, download both files, and confirm their durations and spoken words differ."
+        },
+        {
+          "title": "Matching delivery to the edit",
+          "body": "For a subtitle-style cut, keep the exported line slightly shorter than the shot so you can place a beat of silence before and after it. For a game trigger or table-top role-playing prompt, trim nothing from the consonants and avoid stacking extreme modulation on top of an already breathless sentence. If you need a dry version for later mixing, turn modulation depth down rather than trying to reverse the effect in your editor afterwards."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a take sounds off",
+      "body": "Most odd results come from input spelling, extreme parameter settings, or browser cache state rather than a broken download. Work through these checks in order.",
+      "items": [
+        {
+          "title": "Words sound garbled",
+          "body": "Reduce modulation depth and return the carrier toward the preset default. Very heavy processing hides unstressed vowels, and English function words suffer first."
+        },
+        {
+          "title": "A name is mispronounced",
+          "body": "Spell the name phonetically, using hyphens between syllables if needed. Test the respelling inside a short sentence so you hear it in natural context."
+        },
+        {
+          "title": "First render takes a while",
+          "body": "The browser is fetching and caching the speech model locally. Keep the tab open until progress finishes; subsequent renders on the same browser reuse that cache."
+        },
+        {
+          "title": "An error stops the render",
+          "body": "Read the on-screen message, check that your script is neither empty nor over the allowed length, and press retry. Your typed input is preserved for the next attempt."
+        },
+        {
+          "title": "Browser audio is silent",
+          "body": "Check tab mute, system output volume, and whether another tab paused audio. Re-press play on the finished take; playback is separate from synthesis and never re-renders the line."
+        }
+      ]
+    },
+    {
+      "id": "original-material",
+      "title": "Original voices and clean material",
+      "body": "The studio makes original robot performances from the words you write rather than replaying snippets of someone else's recording. The same care with source material should carry over into the dialogue you put into it.",
+      "items": [
+        {
+          "title": "Write your own dialogue",
+          "body": "Your own lines give you clean creative footing and avoid lifting a recognizable film quote or another performer's signature bit into a project you plan to publish."
+        },
+        {
+          "title": "No borrowed voice samples",
+          "body": "Nothing in the preset library is a chopped-up celebrity clip or a recording of a real actor. The metallic character comes from mathematics applied to freshly synthesized speech."
+        },
+        {
+          "title": "Skip imitation prompts",
+          "body": "Because the output is synthetic and preset-driven, write characters of your own instead of asking the page to pass a take off as a particular public figure or actor."
+        },
+        {
+          "title": "Keep track of permissions",
+          "body": "A script written for a client, game jam, or collaborative video belongs in the release terms that project agreed on; the tool never claims ownership of your words."
+        }
+      ]
+    },
+    {
+      "id": "project-limits",
+      "title": "Planning a multi-line project",
+      "body": "A single-page console works best as a line-by-line booth rather than a full audiobook production house. A small naming habit keeps a handful of takes from turning into a folder of mystery files.",
+      "steps": [
+        {
+          "title": "Break scenes into playable beats",
+          "body": "Render one dramatic beat at a time instead of pasting an entire monologue and hoping every sentence lands. Short beats are easier to reword when one phrase stumbles, and they give your video edit natural cut points. Save the version you liked before experimenting with a harsher carrier setting, so a bolder experiment never costs you the good take you already had."
+        },
+        {
+          "title": "Name exports with preset and take",
+          "body": "A filename pattern such as hatch-warning-p1-take2.wav tells you at a glance which script, which numbered preset, and which attempt produced the file. Keep a plain text note of any carrier or depth changes beside it. When you return to a project three weeks later, that tiny log saves you from guessing how you got a particular metallic color."
+        }
+      ]
     },
     {
       "id": "start",

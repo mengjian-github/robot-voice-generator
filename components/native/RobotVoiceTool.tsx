@@ -406,7 +406,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
           </Dropzone>
 
           <div className="rvv-tools">
-            <button type="button" className="ss-secondary" onClick={loadSample}>
+            <button type="button" className="ss-secondary" data-shipsite-sample onClick={loadSample}>
               {t.sampleAction}
             </button>
             <button type="button" className="ss-text-action" onClick={clearAll}>

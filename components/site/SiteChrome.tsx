@@ -58,6 +58,9 @@ export function SiteHeader({
 
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <SiteEvents />
       <header className="site-header" data-site-header>
       <div className="site-header-inner">
@@ -186,9 +189,6 @@ export function SiteChrome({ config, children, title }: SiteChromeProps) {
 
   return (
     <div className="site-chrome">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
       <SiteHeader config={config} currentPath={here} />
       <main id="main" className="site-main">
         {title ? <h1 className="visually-hidden">{title}</h1> : null}

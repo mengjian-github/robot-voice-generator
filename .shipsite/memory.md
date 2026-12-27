@@ -8,7 +8,10 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-27 · 修复本地机器人语音合成在无设备语音时的渲染失败和不同文案同音问题，只改语音准备脚本的目录解析和摘要调用，保留本地英语合成引擎、锁定依赖与许可文件，构建仅复制核对过的本机资源，编辑后清旧试听与下载，结果与 WAV 一致，保留站内统计、现有锚点、登录支付与免费使用，保留正常预览、质检与自动上线。 — owner's words: "承接本次构建错误，只纠正语音准备脚本的目录解析和摘要调用，校验值和原始许可保留。" — examples, not rules: Cold rain fell at noon.; Warm sand rose at dusk. — why: 承接本次构建错误做针对性修复，同时保持站点既有功能与资源不变。 (from owner)
+- 2026-12-27 · 此站保留本地英语合成引擎、锁定的依赖与许可文件，构建只复制核对过的本机资源，不引入云端或其他合成方式。 — owner's words: "保留本地英语合成引擎、锁定依赖及许可文件，构建仅复制核对过的本机资源" — why: 无设备语音渲染失败需在本地引擎内修复，同时保持依赖锁定与许可合规、构建产物可控。 (from owner)
+- 2026-12-27 · 保留站内统计、现有锚点、登录支付与免费使用不动，只修复语音渲染相关缺陷。 — owner's words: "保留站内统计、现有锚点、登录支付与免费使用" — why: 本轮只处理渲染与音频问题，站点其他既有功能保持原样。 (from owner)
+- 2026-12-27 · 用两句不同文案验证试听和下载各自可辨且不同，并检查手机登录失败态下菜单仍可用。 — owner's words: "验 Cold rain fell at noon. 和 Warm sand rose at dusk. 的试听和下载，各自可辨且不同，手机登录失败态仍可使用菜单。" — examples, not rules: Cold rain fell at noon.; Warm sand rose at dusk. — why: 确认修复后的输出真实区分文案且移动端降级状态不破坏导航。 (from owner)
 
 ## Never do
 _(none yet)_

@@ -50,6 +50,7 @@ export default function LegalPage({ content, config, current }: Props) {
               <li key={String(s.id)}>
                 <a href={`#${String(s.id)}`}>
                   <span className="doc-rail-num">{i + 1}</span>
+                  {" "}
                   <span>{s.title}</span>
                 </a>
               </li>
