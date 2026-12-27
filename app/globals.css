@@ -1,3 +1,101 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 @import "../lib/site-styles.css";
+
+.site-header-inner .site-brand { min-inline-size:0; max-inline-size:100%; white-space:normal; line-height:1.15; }
+.site-brand-name { min-inline-size:0; overflow-wrap:anywhere; text-wrap:balance }
+.site-brand-mark,.site-header-actions,.site-menu-button {flex-shrink:0}
+@media(max-width:530px){
+  .site-header-inner{padding-inline:14px; gap:10px; height:auto; min-height:68px; padding-block:8px}
+  .site-header-inner .site-brand {gap:8px; font-size:15px}
+  .site-header-inner .site-header-actions {gap:8px; margin-left:auto}
+  .site-header-actions [data-shipsite-account] :is(a,button){font-size:14px; padding-inline:10px; min-height:44px; max-width:96px; white-space:normal;line-height:1.2}
+}
+@media(max-width:365px){
+  .site-header-inner .site-brand-mark{display:none}
+}
+.ss-hero-tool>.rvv-tool{min-height:0}
+.rvv-tool .ss-drop{flex:none}
+.rvv-tool .ss-tool-part:has(.rvv-transport){padding-top:12px;border-top:1px solid var(--line)}
+.rvv-tool .ss-tool-part:has(.rvv-transport)>audio{width:100%}
+.page-shell .page-narrow{grid-column:feature;min-width:0;width:100%;box-sizing:border-box}
+.page-shell .tier h3{margin:0}
+.tier .tier-points {display:grid; gap:10px;list-style:disc;padding-left:1.1em}
+.tier .tier-btn {border:1px solid var(--accent);border-radius:9px;text-align:center;white-space:normal}
+.tier-featured .tier-btn {background:var(--accent);color:var(--on-accent)}
+.page-shell .contact-form button[type=submit]{min-height:46px;padding-inline:20px; background:var(--accent);color:var(--on-accent);border-radius:9px}
+.rvv-tool{font-family:system-ui,sans-serif;max-inline-size:960px;margin-inline:auto;}
+.rvv-tool .ss-drop{min-height:0;display:flex;align-items:stretch;flex-flow:column; gap:6px; padding:0; border:0; background:none; text-align:start}
+.rvv-tool .rvv-script{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0;cursor:auto}
+.rvv-tool .rvv-script textarea{display:block; width:100%;padding:16px 18px; font:400 18px/1.55 system-ui,sans-serif; resize:vertical; min-height:174px}
+.rvv-tool .ss-file:has(.ss-file-name){min-height:0;cursor:auto;min-width:0;align-self:flex-end;font:500 14px/1.5 system-ui,sans-serif; padding:0;border:0;background:none;color:var(--text-dim)}
+.rvv-tool .ss-hint{font:400 14px/1.55 system-ui,sans-serif;color:var(--text-dim)}
+.rvv-tool .ss-field-label{font:650 16px/1.4 system-ui,sans-serif;}
+.rvv-tool .ss-tool-part:first-child{gap:16px}
+.rvv-tool .rvv-tools,.rvv-transport{display:flex; flex-wrap:wrap;align-items:center;gap:12px}
+.rvv-tool .rvv-tools button{min-height:44px;padding-inline:14px;}
+.rvv-tool .ss-text-action{color:var(--accent); text-decoration:underline; text-underline-offset:.25em}
+.rvv-tool .rvv-start{padding-inline:32px}
+.rvv-take-head,.rvv-seek{display:grid; gap:8px}
+.rvv-take-head{margin-bottom:14px}
+.rvv-take-meta,.rvv-time{font-size:14px; color:var(--text-dim)}
+.rvv-transport button{padding-inline:14px}
+.rvv-transport .rvv-seek{flex:1 1 180px;min-width:0}
+.rvv-seek input{width:100%;min-width:0}
+@media (max-width:500px){
+ .rvv-tool .rvv-script textarea{font-size:16px;padding:12px; min-height:160px}
+ .rvv-tool .rvv-start{padding-inline:12px;width:100%}
+ .rvv-tool .rvv-tools button{padding-inline:9px;font-size:15px}
+ .rvv-tool .ss-fields{grid-template-columns:minmax(0,1fr)}
+}
+.page-shell .page-narrow,.page-head .shell,.shell.doc-layout{max-inline-size:1080px;margin-inline:auto; padding-inline:clamp(18px,5vw,52px)}
+.page-shell .page-narrow:has(.contact-form){max-inline-size:784px}
+.page-shell .page-narrow,.page-head{padding-block:clamp(32px,5vw,64px)}
+.page-head .lede,.page-lede{max-width:65ch; margin-top:14px;color:var(--text-dim)}
+.doc-layout{display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,3fr);gap:40px;padding-bottom:48px}
+.doc-rail a,.doc-back a{display:inline-flex;gap:8px;align-items:baseline;padding-block:6px;min-height:38px}
+.doc-rail-label,.doc-faq dt{font-weight:650}
+.doc-layout .doc-section{margin-bottom:36px}
+.doc-layout h2,.doc-layout h3{line-height:1.34; margin-bottom:14px}
+.doc-layout .doc-item,.doc-faq dt{margin-top:18px}
+.doc-layout p,.contact-form,.doc-faq dd{margin-top:8px}
+.page-shell .page-narrow .contact-form{max-width:none; margin-top:30px}
+.contact-form label,.contact-form :is(input,textarea){display:block;width:100%}
+.contact-form :is(input,textarea){margin-top:6px; min-height:46px; padding:10px}
+.contact-form .field{margin-bottom:18px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:28px}
+.pricing-grid .tier{display:flex;flex-direction:column;min-width:0;gap:14px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.pricing-grid .tier-featured{border-color:var(--accent)}
+.tier .tier-btn{margin-top:auto;min-height:44px}
+.tier-amount{font:650 30px/1.2 system-ui,sans-serif}
+@media(max-width:860px){.doc-layout,.pricing-grid{grid-template-columns:minmax(0,1fr);gap:22px}.doc-rail{padding-bottom:14px;border-bottom:1px solid var(--line)}}
+
+@media (max-width: 530px) {
+  .site-header-inner .site-header-actions [data-shipsite-account="signed-out"] :is(a,button) {
+    max-inline-size: none;
+    min-block-size: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 430px) {
+  .site-header-inner:has(.site-header-actions [data-shipsite-account="signed-out"] button) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+  .site-header-inner:has(.site-header-actions [data-shipsite-account="signed-out"] button) .site-header-actions {
+    display: contents;
+  }
+  .site-header-inner .site-header-actions [data-shipsite-account="signed-out"]:has(button) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .site-header-inner .site-header-actions [data-shipsite-account="signed-out"] button {
+    width: 100%;
+  }
+  .site-header-inner .site-header-actions .site-menu-button {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

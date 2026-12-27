@@ -6,7 +6,7 @@
 // Every published page is reachable from the footer.
 
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "@/components/AccountArea";
@@ -33,6 +33,17 @@ export function SiteHeader({
   currentPath?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.key !== "Escape") return;
+      setOpen(false);
+      menuTrigger.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   const pathname = usePathname();
   const current = currentPath ?? (pathOf(pathname ?? "/") || "/");
   const nav = config.nav;
@@ -78,7 +89,7 @@ export function SiteHeader({
           <AccountArea />
           <button
             type="button"
-            className="site-menu-button"
+            ref={menuTrigger} className="site-menu-button"
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}

@@ -21,7 +21,7 @@ export const primary: UiStrings = {
   // ── Robot voice tool (robot-voice-render) ────────────────────────────
   scriptLabel: "Your line",
   scriptPlaceholder: "Type the line you want a machine to say…",
-  scriptHint: "Up to 1,000 characters. Punctuation marks where the voice pauses.",
+  scriptHint: "English, up to 1,000 characters. The first render loads a 21.5 MB voice on this device. Your text stays here.",
   fileEmpty: "0 / 1000",
   sampleAction: "Try a sample line",
   sampleLoaded: "Sample line loaded. Press Render robot voice.",
@@ -48,9 +48,9 @@ export const primary: UiStrings = {
   downloadLabel: "Download WAV",
   audioFallback: "Your browser cannot play this take. Download the WAV instead.",
   errorTooLong: "This line is over the 1,000-character limit. Trim it, then render.",
-  errorNoVoice: "No speech voice is available in this browser. Try Chrome, Edge or Safari.",
-  errorUnsupported: "This browser cannot render audio. Try Chrome, Edge or Safari.",
+  errorNoVoice: "The local English voice could not load. Check your connection and retry.",
   errorNoAudioEngine: "This browser has no offline audio engine, so the take cannot be rendered here. Try Chrome, Edge or Safari.",
+  errorUnsupported: "This browser cannot render audio. Try Chrome, Edge or Safari.",
   errorGeneric: "Rendering failed. Your text is still here — try again.",
   retryAction: "Try again",
 

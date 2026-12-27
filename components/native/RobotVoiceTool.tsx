@@ -4,15 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
 
-/**
- * robot-voice-render — the browser speech engine and the robot DSP chain.
- *
- * Speech synthesis runs through the Web Speech API; every utterance is captured
- * as raw PCM, then pushed through a ring-modulator / bit-crusher / low-pass chain
- * whose carrier frequency and depth the visitor sets. Nothing is uploaded: both
- * stages run on the device, which is what the privacy policy promises.
- */
-
+// Local Flite speech PCM feeds the same robot effects, preview and download.
 export type RobotVoiceToolProps = {
   strings: UiStrings;
   scriptId: string;
@@ -27,9 +19,9 @@ const SAMPLE_SCRIPT =
   "Diagnostic channel open. All systems are nominal, and the next transmission will follow in order.";
 
 const PRESETS: Record<string, { carrier: number; depth: number; filter: number; rate: number; pitch: number; grit: number }> = {
-  "1": { carrier: 58, depth: 0.55, filter: 2600, rate: 0.98, pitch: 0.82, grit: 4 },
+  "1": { carrier: 58, depth: 0.55, filter: 2600, rate: 0.98, pitch: 0.94, grit: 4 },
   "2": { carrier: 92, depth: 0.38, filter: 3400, rate: 1.0, pitch: 1.06, grit: 6 },
-  "3": { carrier: 132, depth: 0.7, filter: 1900, rate: 0.94, pitch: 0.7, grit: 3 },
+  "3": { carrier: 132, depth: 0.7, filter: 1900, rate: 0.94, pitch: 0.86, grit: 3 },
 };
 
 const CARRIER_MIN = 20;
@@ -98,7 +90,7 @@ function buildChain(context: AudioContext, preset: (typeof PRESETS)["1"], carrie
 
   const shaper = context.createWaveShaper();
   const curve = new Float32Array(1024);
-  const amount = preset.grit;
+  const amount = preset.grit * 0.65;
   for (let i = 0; i < curve.length; i += 1) {
     const x = (i * 2) / curve.length - 1;
     curve[i] = ((1 + amount) * x) / (1 + amount * Math.abs(x));
@@ -134,197 +126,53 @@ function buildChain(context: AudioContext, preset: (typeof PRESETS)["1"], carrie
   highpass.frequency.value = 120;
 
   const output = context.createGain();
-  output.gain.value = 0.9;
+  // Mix the carrier with the undistorted consonants to keep short words intelligible.
+  output.gain.value = 0.93;
+  const processed = context.createGain();
+  processed.gain.value = 0.43;
+  const clean = context.createGain();
+  clean.gain.value = 0.57;
+  input.connect(clean).connect(output);
 
-  input.connect(shaper).connect(crusher).connect(modGain).connect(lowpass).connect(highpass).connect(output);
+  input.connect(shaper).connect(crusher).connect(modGain).connect(lowpass).connect(highpass).connect(processed).connect(output);
   oscillator.start();
   return { input, output, oscillator, stop: () => oscillator.stop() };
 }
 
-/** A deterministic per-word hash (FNV-1a), 0..1, so different copy always voices differently. */
-function wordJitter(word: string, salt: number): number {
-  let h = 2166136261 ^ salt;
-  for (let i = 0; i < word.length; i += 1) {
-    h ^= word.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0) / 4294967295;
-}
-
-/** A device with no TTS voice still gets a real take: a local buzzer voices the script, syllable by syllable.
- * Every timing and pitch value derives from the word's own characters, so two different lines
- * always render as two clearly different takes. */
-function synthScriptSamples(text: string, preset: (typeof PRESETS)["1"]): Float32Array {
-  const rate = 16000;
-  const words = text.trim().split(/\s+/).filter(Boolean).slice(0, 400);
-  const frames = Math.min(rate * 90, Math.ceil(Math.max(1, words.length) * 0.32 * rate) + rate);
-  const out = new Float32Array(frames);
-  let cursor = 0.05;
-  const base = 96 * preset.pitch;
-  words.forEach((word, i) => {
-    const vowels = word.replace(/[^aeiouy]+/gi, "").length;
-    const jitter = wordJitter(word, i * 2654435761);
-    const syllables = Math.max(1, Math.min(5, (Math.round(vowels / 1.5) || 1) + (jitter > 0.72 ? 1 : 0)));
-    for (let s = 0; s < syllables && cursor < frames / rate - 0.05; s += 1) {
-      const sJitter = wordJitter(word, (i * 7 + s) * 40503);
-      const len = 0.1 + sJitter * 0.09;
-      const f0 = base * (0.88 + sJitter * 0.34);
-      const start = Math.round(cursor * rate);
-      const stop = Math.min(frames, start + Math.round(len * rate));
-      for (let n = start; n < stop; n += 1) {
-        const phase = (n - start) / (stop - start);
-        const env = Math.sin(Math.PI * phase) ** 1.4;
-        const t = n / rate;
-        let v = 0;
-        for (let h = 1; h <= 7; h += 1) v += Math.sin(2 * Math.PI * f0 * h * t + h) / (h * 1.6);
-        out[n] += v * env * 0.5;
-      }
-      cursor += len + 0.015;
-    }
-    cursor += 0.055;
-  });
-  return out;
-}
-
-/** The one place that hands back the device's offline audio engine, or a clear error. */
-function offlineCtor(): typeof OfflineAudioContext {
-  const w = window as unknown as { OfflineAudioContext?: typeof OfflineAudioContext; webkitOfflineAudioContext?: typeof OfflineAudioContext };
-  const Offline = w.OfflineAudioContext ?? w.webkitOfflineAudioContext;
-  if (!Offline) throw new Error("audio-unavailable");
-  return Offline;
-}
-
-/** The local buzzer fallback: with no device voice the script is voiced here, syllable by syllable,
- * through the same robot chain, so the render always produces a real, playable WAV take. */
-async function renderBuzzer(text: string, preset: (typeof PRESETS)["1"]): Promise<WavParts> {
-  const Offline = offlineCtor();
-  const samples = synthScriptSamples(text, preset);
-  const frames = Math.max(1, samples.length);
-  const context = new Offline(1, frames, 16000);
-  const spoken = context.createBuffer(1, frames, 16000);
-  spoken.getChannelData(0).set(samples);
-  const source = context.createBufferSource();
-  source.buffer = spoken;
-  source.connect(context.destination);
-  source.start();
-  const rendered = await context.startRendering();
-  const bytes = new Uint8Array(frames * 2);
-  const view = new DataView(bytes.buffer);
-  for (let i = 0; i < frames; i += 1) {
-    view.setInt16(i * 2, Math.max(-1, Math.min(1, samples[i])) * 0x7fff, true);
-  }
-  return { buffer: rendered, bytes };
-}
-
-/** Speak the script through the device voice and capture the raw signal. */
-async function captureSpoken(text: string, preset: (typeof PRESETS)["1"], english: SpeechSynthesisVoice): Promise<WavParts> {
-  const Offscreen = offlineCtor();
-  const synth = window.speechSynthesis;
-  const rate = preset.rate;
-  const pitch = preset.pitch;
-  const words = Math.max(6, Math.round(text.length / 4.6));
-  const seconds = Math.max(2, Math.min(90, (words / (2.6 * rate)) * 1.35 + 0.7));
-
-  return await new Promise<WavParts>((resolve, reject) => {
-    const sampleRate = 16000;
-    const context = new OfflineAudioContext(1, Math.ceil(seconds * sampleRate), sampleRate);
-    const master = context.createGain();
-    master.gain.value = 1;
-    const capture = context.createScriptProcessor(4096, 1, 1);
-    const chunks: Uint8Array[] = [];
-    let captured = 0;
-    capture.onaudioprocess = (event) => {
-      const data = event.inputBuffer.getChannelData(0);
-      const pcm = new Int16Array(data.length);
-      let peak = 0;
-      for (let i = 0; i < data.length; i += 1) {
-        peak = Math.max(peak, Math.abs(data[i]));
-        const s = Math.max(-1, Math.min(1, data[i]));
-        pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
-      }
-      captured += data.length;
-      if (peak > 0.0001) chunks.push(new Uint8Array(pcm.buffer.slice(0)));
-    };
-    master.connect(capture);
-    capture.connect(context.destination);
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = english;
-    utterance.lang = english.lang;
-    utterance.rate = rate;
-    utterance.pitch = pitch;
-    utterance.volume = 1;
-    let finished = false;
-    const settle = () => {
-      if (finished) return;
-      finished = true;
-      window.speechSynthesis.cancel();
-      context
-        .startRendering()
-        .then((rendered) => {
-          const bytes = new Uint8Array(captured * 2);
-          let offset = 0;
-          for (const chunk of chunks) {
-            bytes.set(chunk, offset);
-            offset += chunk.length;
-          }
-          resolve({ buffer: rendered, bytes: bytes.subarray(0, offset) });
-        })
-        .catch(reject);
-    };
-    utterance.onend = () => window.setTimeout(settle, 180);
-    utterance.onerror = () => window.setTimeout(settle, 180);
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-    window.setTimeout(settle, (seconds + 4) * 1000);
-  }).catch((error) => {
-    throw error instanceof Error ? error : new Error("capture-failed");
-  });
-}
-
-/** Speak the script, capture the raw signal, then run it through the robot chain.
- * A device voice that fails or stays silent falls back to the local buzzer, so a
- * real, playable WAV take comes out every time. */
-async function renderTake(text: string, presetKey: string, carrier: number, depth: number): Promise<WavParts> {
+async function renderTake(text: string, presetKey: string, carrier: number, depth: number, signal: AbortSignal): Promise<WavParts> {
   const preset = PRESETS[presetKey] ?? PRESETS["1"];
-  const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
-  const voices = synth?.getVoices?.() ?? [];
-  let raw: WavParts | null = null;
-  if (synth && voices.length > 0) {
-    const english = voices.find((voice) => /^en(-|_|$)/i.test(voice.lang)) ?? voices[0];
-    if (english) {
-      try {
-        raw = await captureSpoken(text, preset, english);
-        // A capture with no signal is no take: fall back to the local buzzer.
-        if (raw.bytes.length < 1600) raw = null;
-      } catch {
-        raw = null;
-      }
-    }
+  if (typeof Worker === "undefined" || typeof OfflineAudioContext === "undefined") throw new Error("audio-unavailable");
+  const engine = new Worker(new URL("../../lib/english-v1.js", import.meta.url), { type: "module" });
+  let deadline = 0;
+  try {
+    const wav = await new Promise<ArrayBuffer>((resolve, reject) => {
+      deadline = window.setTimeout(() => reject(new Error("speech-unavailable")), 45000);
+      engine.onerror = () => reject(new Error("speech-unavailable"));
+      engine.onmessage = ({data}) => data instanceof ArrayBuffer && data.byteLength > 44
+        ? resolve(data) : reject(new Error("speech-unavailable"));
+      signal.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")), { once: true });
+      engine.postMessage(text);
+    });
+    const decoded = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(wav);
+    signal.throwIfAborted();
+    const speed = preset.pitch * preset.rate;
+    const context = new OfflineAudioContext(1, Math.ceil(decoded.length / speed), decoded.sampleRate);
+    const chain = buildChain(context as unknown as AudioContext, preset, carrier, depth);
+    const voice = context.createBufferSource();
+    voice.buffer = decoded;
+    voice.playbackRate.value = speed;
+    voice.connect(chain.input);
+    chain.output.connect(context.destination);
+    voice.start();
+    const buffer = await context.startRendering();
+    chain.stop();
+    if (!buffer.getChannelData(0).some(x => Math.abs(x) > 0.0001)) throw new Error("speech-unavailable");
+    return { buffer, bytes: encodeWav(buffer) };
+  } finally {
+    window.clearTimeout(deadline);
+    engine.terminate();
   }
-  if (!raw) raw = await renderBuzzer(text, preset);
-
-  // Raw capture finished; now the robot chain runs over it, offline and fast.
-  const Offline = offlineCtor();
-  const source = new Offline(1, Math.max(1, raw.buffer.length), raw.buffer.sampleRate);
-  const chain = buildChain(source as unknown as AudioContext, preset, carrier, depth);
-  const voice = source.createBufferSource();
-  const capturedBuffer = source.createBuffer(1, Math.max(1, raw.bytes.length / 2), raw.buffer.sampleRate);
-  const samples = capturedBuffer.getChannelData(0);
-  const view = new DataView(raw.bytes.buffer, raw.bytes.byteOffset, raw.bytes.byteLength);
-  for (let i = 0; i < samples.length; i += 1) samples[i] = view.getInt16(i * 2, true) / 0x8000;
-  voice.buffer = capturedBuffer;
-  voice.connect(chain.input);
-  chain.output.connect(source.destination);
-  voice.start();
-  const rendered = await source.startRendering();
-  chain.stop();
-
-  const bytes = encodeWav(rendered);
-  return { buffer: rendered, bytes };
 }
-
-/* ── The component ───────────────────────────────────────────────────────────── */
 
 export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId, submitId, outputId }: RobotVoiceToolProps) {
   const t = strings;
@@ -337,43 +185,54 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
   const [error, setError] = useState<string | null>(null);
   const [take, setTake] = useState<RenderedTake | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const urlRef = useRef<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const busyRef = useRef(false);
+  const job = useRef<AbortController | null>(null);
 
   const chars = script.length;
   const trimmed = script.trim();
   const ready = trimmed.length > 0 && chars <= MAX_CHARS && status !== "rendering";
-  const missing =
-    trimmed.length === 0
-      ? t.primaryNotReady
-      : chars > MAX_CHARS
-        ? t.errorTooLong
-        : t.primaryNotReady;
+  const discardTake = useCallback(() => {
+    job.current?.abort();
+    job.current = null;
+    audioRef.current?.pause();
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = null;
+    setTake(null);
+    setPlaying(false);
+    setPosition(0);
+    setDuration(0);
+    setError(null);
+    setNotice(null);
+    setStatus("idle");
+  }, []);
 
   const applyPreset = useCallback((key: string) => {
     const presetValues = PRESETS[key] ?? PRESETS["1"];
+    discardTake();
     setPreset(key);
     if (!tuned) {
       setCarrier(presetValues.carrier);
       setDepth(presetValues.depth);
     }
-  }, [tuned]);
+  }, [tuned, discardTake]);
 
   const onCarrier = (value: number) => {
+    discardTake();
     setTuned(true);
     setCarrier(Math.min(CARRIER_MAX, Math.max(CARRIER_MIN, value)));
   };
   const onDepth = (value: number) => {
+    discardTake();
     setTuned(true);
     setDepth(Math.min(DEPTH_MAX, Math.max(DEPTH_MIN, value)));
   };
 
   const loadSample = useCallback(() => {
+    discardTake();
     setScript(SAMPLE_SCRIPT);
     setPreset("2");
     setTuned(false);
@@ -381,13 +240,11 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
     setDepth(PRESETS["2"].depth);
     setError(null);
     setNotice(t.sampleLoaded);
-  }, [t.sampleLoaded]);
+  }, [t.sampleLoaded, discardTake]);
 
   const clearAll = useCallback(() => {
-    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-    urlRef.current = null;
+    discardTake();
     audioRef.current = null;
-    setAudio(null);
     setTake(null);
     setScript("");
     setPreset("1");
@@ -400,7 +257,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
     setPlaying(false);
     setPosition(0);
     setDuration(0);
-  }, [t.cleared]);
+  }, [t.cleared, discardTake]);
 
   const start = useCallback(async () => {
     if (!ready) {
@@ -410,32 +267,26 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
         setNotice(null);
         return;
       }
-      setNotice(t.errorTooLong);
+      setStatus("error");
+      setError(t.errorTooLong);
       return;
     }
-    if (busyRef.current) return;
-    busyRef.current = true;
+    if (job.current) return;
+    discardTake();
+    const controller = new AbortController();
+    job.current = controller;
     setStatus("rendering");
     setError(null);
     setNotice(null);
     setPlaying(false);
     setPosition(0);
     try {
-      const parts = await renderTake(trimmed, preset, carrier, depth);
+      const parts = await renderTake(trimmed, preset, carrier, depth, controller.signal);
+      if (job.current !== controller) return;
       const blob = new Blob([parts.bytes.slice().buffer as ArrayBuffer], { type: "audio/wav" });
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
-      const element = new Audio(url);
-      element.preload = "metadata";
-      element.addEventListener("loadedmetadata", () => setDuration(element.duration || 0));
-      element.addEventListener("timeupdate", () => setPosition(element.currentTime));
-      element.addEventListener("ended", () => {
-        setPlaying(false);
-        setPosition(0);
-      });
-      audioRef.current = element;
-      setAudio(element);
       setTake({
         url,
         blob,
@@ -446,11 +297,13 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
         chars: trimmed.length,
         at: Date.now(),
       });
+      setDuration(parts.buffer.duration);
       setStatus("ready");
       window.setTimeout(() => {
-        document.getElementById(outputId)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        if (urlRef.current === url) document.getElementById(outputId)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }, 60);
     } catch (reason) {
+      if (job.current !== controller) return;
       const code = reason instanceof Error ? reason.message : "render-failed";
       setStatus("error");
       setError(
@@ -461,12 +314,14 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
             : t.errorGeneric,
       );
     } finally {
-      busyRef.current = false;
+      if (job.current === controller) job.current = null;
     }
-  }, [carrier, depth, preset, ready, outputId, t, trimmed]);
+  }, [carrier, depth, preset, ready, outputId, t, trimmed, discardTake]);
 
   useEffect(() => {
     return () => {
+      job.current?.abort();
+      job.current = null;
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       audioRef.current?.pause();
     };
@@ -476,7 +331,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
     const element = audioRef.current;
     if (!element) return;
     if (element.paused) {
-      void element.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      void element.play().catch(() => { if (element === audioRef.current) setPlaying(false); });
     } else {
       element.pause();
       setPlaying(false);
@@ -538,6 +393,7 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
                 placeholder={t.scriptPlaceholder}
                 value={script}
                 onChange={(event) => {
+                  discardTake();
                   setScript(event.target.value);
                   if (notice) setNotice(null);
                 }}
@@ -593,7 +449,11 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
                   {presetName} · {take.carrier} Hz · {take.chars} chars
                 </span>
               </p>
-              <audio ref={audioRef} src={take.url} controls preload="metadata" data-tool-output>
+              <audio key={take.url} ref={audioRef} src={take.url} controls preload="metadata" data-tool-output
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                onTimeUpdate={e => setPosition(e.currentTarget.currentTime)}
+                onEnded={() => { setPlaying(false); setPosition(0); }}>
                 {t.audioFallback}
               </audio>
               <div className="rvv-transport">
@@ -665,22 +525,22 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
           </div>
           <div className="ss-field">
             <label className="ss-field-label" htmlFor={depthId}>
-              {t.depthLabel}
+              {t.depthLabel} (%)
             </label>
             <span className="ss-field-control">
               <input
                 id={depthId}
                 data-tool-input="depth"
                 type="range"
-                min={DEPTH_MIN}
-                max={DEPTH_MAX}
-                step={0.05}
-                value={depth}
-                onChange={(event) => onDepth(Number(event.target.value))}
+                min={0}
+                max={100}
+                step={1}
+                value={Math.round(depth * 100)}
+                onChange={(event) => onDepth(Number(event.target.value) / 100)}
               />
             </span>
             <output className="ss-field-value" htmlFor={depthId}>
-              {depth.toFixed(2)}
+              {Math.round(depth * 100)}%
             </output>
           </div>
         </div>
