@@ -107,7 +107,7 @@ main p > a, main li > a {
   min-height: 40px;
   padding: 8px 16px;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
+  border-radius: 9px;
   background: var(--color-surface-2);
   color: var(--color-text);
   font-family: inherit;
@@ -118,6 +118,15 @@ main p > a, main li > a {
 }
 .ss-text-action:hover { border-color: var(--color-accent); }
 .ss-text-action:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Paid plan cards: the character counts and formats sit in small print
+   under the visitor-facing benefits. */
+.tier-specs {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-muted, #5c6672);
+}
 
 .page-updated {
   margin: 12px 0 0;
@@ -489,7 +498,7 @@ main p > a, main li > a {
   line-height: 1.2;
   padding: 0 20px;
   min-height: 44px;
-  border-radius: var(--radius-sm);
+  border-radius: 9px;
   border: 1px solid transparent;
   text-decoration: none;
   cursor: pointer;
@@ -506,19 +515,22 @@ main p > a, main li > a {
 .btn--primary:active { background: #d98d1c; border-color: #d98d1c; }
 
 .btn--secondary {
-  background: transparent;
+  background: #1b1f26;
   color: var(--color-text);
-  border-color: var(--color-line);
+  border-color: #4a5262;
 }
-.btn--secondary:hover { border-color: var(--color-text-mute); background: var(--color-surface); }
+.btn--secondary:hover { border-color: var(--color-text-mute); background: #212733; }
 
 .btn--ghost {
   background: transparent;
   color: var(--color-text-dim);
-  border-color: transparent;
-  padding-inline: 10px;
+  border-color: var(--color-line);
 }
 .btn--ghost:hover { color: var(--color-text); background: var(--color-surface); }
+
+/* Small print under a pricing card's benefit list: the counts and formats,
+   stated once (post-launch: lead with the benefit, keep specs small). */
+.tier-specs { font-size: 13px; color: var(--color-text-dim); margin-top: 12px; }
 
 .btn--sm { min-height: 38px; font-size: 14px; padding-inline: 14px; }
 .btn--lg { min-height: 52px; font-size: 16px; padding-inline: 26px; }
@@ -1414,8 +1426,8 @@ main p > a, main li > a {
   align-items: center;
   justify-content: center;
 }
-.guide-button-secondary {
-  border: 1px solid var(--color-line, #c8cdd5);
+.guide-hero-actions .ss-button {
+  flex: 1 1 calc(50% - 7px);
 }
 .guide-layout {
   display: grid;

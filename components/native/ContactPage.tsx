@@ -74,7 +74,7 @@ export default function ContactPage({ content, config }: Props) {
                 placeholder="What you were making, what happened, and how we can reproduce it."
               />
             </div>
-            <button type="submit" className="btn btn-primary" disabled={sending} aria-busy={sending}>
+            <button type="submit" className="btn btn--primary" disabled={sending} aria-busy={sending}>
               {sending ? "Sending…" : "Send message"}
             </button>
             <p data-shipsite-status role="status" aria-live="polite" className="contact-status">
