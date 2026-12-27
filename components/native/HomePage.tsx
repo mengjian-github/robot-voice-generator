@@ -23,10 +23,11 @@ function SectionBody({ section }: { section: (typeof content.sections)[number] }
       />,
     );
   }
-  if (section.steps?.length) {
+  const steps = (section as { steps?: { title: string; body: string }[] }).steps;
+  if (steps?.length) {
     parts.push(
       <ol key="steps" className="ss-steps">
-        {section.steps.map((step) => (
+        {steps.map((step) => (
           <li key={step.title}>
             <strong>{step.title}</strong>
             <span><Copy text={step.body} /></span>
