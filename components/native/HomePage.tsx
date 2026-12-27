@@ -107,7 +107,7 @@ export default function HomePage({ config }: NativeRouteProps) {
         <div className="home-signin"><AccountActions /></div>
 
         {sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
+          <Section key={section.id} id={section.id === "tool" ? "studio-console" : section.id} title={section.title}>
             <SectionBody section={section} />
           </Section>
         ))}

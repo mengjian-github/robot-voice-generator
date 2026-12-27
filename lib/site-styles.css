@@ -1484,7 +1484,8 @@ main p > a, main li > a {
   margin-bottom: 8px;
 }
 .guide-card {
-  background: var(--color-panel, #fff);
+  background: var(--color-pop, #fff);
+  color: var(--color-pop-text, #14181f);
   border: 1px solid var(--color-line, #d8dce2);
   border-radius: 14px;
   padding: 24px;
@@ -1496,13 +1497,19 @@ main p > a, main li > a {
   margin: 0;
   font-size: 18px;
   line-height: 1.35;
+  color: var(--color-pop-text, #14181f);
 }
 .guide-card p {
   margin: 0;
   line-height: 1.65;
+  color: var(--color-pop-text, #14181f);
 }
 .guide-inline-cta {
   margin-top: 24px;
+}
+.guide-inline-cta .ss-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 .doc-back-links {
   display: flex;
