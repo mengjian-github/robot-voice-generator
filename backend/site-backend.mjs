@@ -6,6 +6,19 @@ import { handleShipsiteAuth } from "../lib/shipsite-auth.mjs";
 import { handleRestore } from "./restore.mjs";
 import { buildCheckoutRequest, stripeCheckout } from "./checkout.mjs";
 
+// Price lookup: the exact catalog price this tier charges with, found by the
+// project and tier tags the catalog is registered with. Rejects (returns null)
+// when no active one-time USD price at the contract amount exists — sales for
+// that tier stay closed rather than charging an ad-hoc price.
+export async function lookupCatalogPrice(env, tier) {
+  const cents = Math.round(TIERS[tier].amount_usd * 100);
+  const query = `metadata['shipsite_project_id']:'${env.SHIPSITE_PROJECT_ID}' AND metadata['shipsite_tier_id']:'${tier}' AND active:'true'`;
+  const { ok, data } = await stripe(env, `prices/search?query=${encodeURIComponent(query)}&limit=10`, { method: "GET" });
+  if (!ok || !Array.isArray(data?.data)) return null;
+  const price = data.data.find((p) => p.type === "one_time" && p.currency === "usd" && p.unit_amount === cents);
+  return price?.id ?? null;
+}
+
 const jsonHeaders = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), { status, headers: { ...jsonHeaders, ...extra } });
@@ -160,6 +173,8 @@ async function handlePay(request, env, url) {
     if (!tier || !TIERS[tier]) return json({ error: "unknown_plan" }, 400);
     const origin = url.origin;
     const orderId = `rvv-${crypto.randomUUID()}`;
+    const priceId = await lookupCatalogPrice(env, tier);
+    if (!priceId) return json({ error: "catalog_missing", detail: "No active catalog price for this plan." }, 503);
     const buyer = await buyerRef(request, env);
     await env.DB.prepare(
       "INSERT INTO shipsite_orders (id, session_id, email, tier_id, amount_usd, provider, provider_order_id, mode, status, created_at) VALUES (?, ?, NULL, ?, ?, 'stripe', NULL, ?, 'pending', ?)"
@@ -167,9 +182,7 @@ async function handlePay(request, env, url) {
     const form = new URLSearchParams({
       mode: "payment",
       "line_items[0][quantity]": "1",
-      "line_items[0][price_data][currency]": "usd",
-      "line_items[0][price_data][unit_amount]": String(Math.round(TIERS[tier].amount_usd * 100)),
-      "line_items[0][price_data][product_data][name]": `Robot Voice Generator — ${TIERS[tier].label}`,
+      "line_items[0][price]": priceId,
       client_reference_id: orderId,
       success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/pricing/?canceled=1`,
