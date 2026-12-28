@@ -136,8 +136,7 @@ main p > a, main li > a {
 
 /* Prose links: amber underline so links read as links inside text blocks */
 .copy-link,
-.page-section a, .doc-layout a, .page-narrow p a, .lede a, .page-lede a,
-.faq dd a, .ss-table-note a {
+:is(.page-section, .doc-layout, .page-narrow p, .lede, .page-lede, .faq dd, .ss-table-note) a:not(.btn, .ss-primary, .ss-secondary) {
   color: var(--color-accent, #f0a128);
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -527,6 +526,12 @@ main p > a, main li > a {
   border-color: var(--color-line);
 }
 .btn--ghost:hover { color: var(--color-text); background: var(--color-surface); }
+
+/* Keep button labels on the button's own ink against unlayered `a` / `a:hover`
+   rules from prose or recipe stylesheets loaded after this one. */
+a.btn--primary, a.btn--primary:hover { color: var(--color-accent-ink); text-decoration: none; }
+a.btn--secondary, a.btn--secondary:hover { color: var(--color-text); text-decoration: none; }
+a.btn--ghost, a.btn--ghost:hover { text-decoration: none; }
 
 /* Small print under a pricing card's benefit list: the counts and formats,
    stated once (post-launch: lead with the benefit, keep specs small). */
