@@ -66,9 +66,9 @@ export function buildCheckoutRequest({ plan, tiers, origin, orderId, projectId }
     client_reference_id: orderId,
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?canceled=1`,
-    "metadata[project]": projectId ?? "",
-    "metadata[tier]": plan,
-    "metadata[order_id]": orderId,
+    "metadata[shipsite_project_id]": projectId ?? "",
+    "metadata[shipsite_tier_id]": plan,
+    "metadata[shipsite_order_id]": orderId,
   });
   if (tier.period !== "one_time") {
     // A recurring period the contract lists would be a subscription checkout.

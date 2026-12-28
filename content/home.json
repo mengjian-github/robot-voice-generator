@@ -2,7 +2,7 @@
   "title": "Robot Voice Generator – Free Robot Text to Speech, No Sign-Up",
   "description": "Robot Voice Generator is a free browser-based studio: type English text, shape it with numbered robot presets, and download a WAV that matches the preview.",
   "h1": "Free Robot Voice Generator",
-  "heroText": "Type a line, pick a numbered preset, and download a WAV that matches what you just heard. This robot voice generator is browser-based and works with no sign-up: speech synthesis and the voice effect both run on your device, so your script is never uploaded. Personal-use renders are free, and the [privacy policy](/privacy/) explains what stays on your machine.",
+  "heroText": "A robot voice generator turns typed English text into synthetic speech on your device, applies metallic, ring-modulation-style robot processing with selectable numbered presets, and exports a WAV that matches the preview — no sign-up required. Type a line, pick a preset, and download a WAV that matches what you just heard. This robot voice generator is browser-based: speech synthesis and the voice effect both run on your device, so your script is never uploaded. Personal-use renders are free, and the [privacy policy](/privacy/) explains what stays on your machine.",
   "ctas": [
     {
       "label": "Generate robot speech",
@@ -114,6 +114,10 @@
         {
           "title": "Sample input B: retro prompt",
           "body": "Now try a different sentence on the same preset: 'Insert cartridge two and press start to continue.' The words, syllable count, and rhythm differ from the hatch warning, so the resulting speech is a distinct utterance rather than the previous audio with new effects. Switch to preset 2 on this line and compare: the bit-reduced edge turns a calm sentence into something that sounds like an old console screen."
+        },
+        {
+          "title": "A fresh line to try: docking call",
+          "body": "Render this original exchange: 'Docking clamps engaged. Request permission to open the airlock.' It does not appear anywhere else on this page, so nothing in it is borrowed. Start with preset 1, carrier at its default and modulation depth lowered slightly toward the mid position, then listen for three things you can verify: the two spoken sentences are each distinct and intelligible compared with sample A's hatch warning, no word of this line appears in the earlier samples' audio, and the exported WAV sounds identical to the preview you just heard."
         },
         {
           "title": "What a checked render confirms",

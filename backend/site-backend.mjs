@@ -79,18 +79,21 @@ async function buyerRef(request, env) {
 const GUEST_COOKIE = (ref, maxAge) =>
   `rvv_pass=${ref}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 
-// Grants are atomic and idempotent: the applied-event row is the lock.
+// Grants are atomic and idempotent: the receipt row and the order/access
+// writes commit in one D1 batch, so a failed grant never burns the receipt —
+// the retry of the same signed event replays the whole grant.
 async function grantOrder(env, order, eventId) {
-  const applied = await env.DB.prepare(
-    "INSERT INTO shipsite_applied_events (event_id, kind, created_at) VALUES (?, 'grant', ?)"
-  ).bind(eventId, new Date().toISOString()).run();
-  if (!applied.meta?.changes) return { already: true };
+  const paid = await env.DB.prepare("SELECT status FROM shipsite_orders WHERE id=? LIMIT 1").bind(order.id).first();
+  if (paid?.status === "paid") return { already: true };
   await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO shipsite_applied_events (event_id, kind, created_at) VALUES (?, 'grant', ?)"
+    ).bind(eventId, new Date().toISOString()),
     env.DB.prepare("UPDATE shipsite_orders SET status='paid', provider_order_id=?, granted_at=? WHERE id=? AND status='pending'")
       .bind(order.provider_order_id || eventId, new Date().toISOString(), order.id),
     env.DB.prepare(
-      "INSERT INTO shipsite_plans (client_ref, tier, status, current_period_end, created_at) VALUES (?, ?, 'active', NULL, ?)"
-    ).bind(order.session_id, order.tier_id, new Date().toISOString()),
+      "INSERT INTO shipsite_plans (client_ref, tier, status, current_period_end, order_id, created_at) VALUES (?, ?, 'active', NULL, ?, ?)"
+    ).bind(order.session_id, order.tier_id, order.id, new Date().toISOString()),
   ]);
   return { already: false };
 }
@@ -170,9 +173,9 @@ async function handlePay(request, env, url) {
       client_reference_id: orderId,
       success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/pricing/?canceled=1`,
-      "metadata[project]": env.SHIPSITE_PROJECT_ID ?? "",
-      "metadata[tier]": tier,
-      "metadata[order_id]": orderId,
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+      "metadata[shipsite_tier_id]": tier,
+      "metadata[shipsite_order_id]": orderId,
     });
     const { ok, status, data } = await stripe(env, "checkout/sessions", { method: "POST", body: form.toString() });
     if (!ok || !data.url) return json({ error: "checkout_failed", detail: data?.error?.message ?? `stripe_${status}` }, 502);
@@ -188,10 +191,10 @@ async function handlePay(request, env, url) {
     const { ok, data } = await stripe(env, `checkout/sessions/${encodeURIComponent(sessionId)}`, { method: "GET" });
     if (!ok) return Response.redirect(`${url.origin}/pricing/?canceled=1`, 303);
     if (data.payment_status !== "paid") return Response.redirect(`${url.origin}/pricing/?pending=1`, 303);
-    if ((data.metadata?.project ?? "") !== (env.SHIPSITE_PROJECT_ID ?? "")) return Response.redirect(`${url.origin}/pricing/?error=1`, 303);
-    const orderId = data.client_reference_id || data.metadata?.order_id;
+    if ((data.metadata?.shipsite_project_id ?? "") !== (env.SHIPSITE_PROJECT_ID ?? "")) return Response.redirect(`${url.origin}/pricing/?error=1`, 303);
+    const orderId = data.client_reference_id || data.metadata?.shipsite_order_id;
     const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=? LIMIT 1").bind(orderId).first();
-    if (!order || order.tier_id !== data.metadata?.tier) return Response.redirect(`${url.origin}/pricing/?error=1`, 303);
+    if (!order || order.tier_id !== data.metadata?.shipsite_tier_id) return Response.redirect(`${url.origin}/pricing/?error=1`, 303);
     // Remember the buyer email on the order so a later sign-in on any device can
     // match the verified identity to this purchase server-side (restore).
     const paidEmail = data.customer_details?.email ?? data.customer_email ?? null;
@@ -222,10 +225,10 @@ async function handlePay(request, env, url) {
     if (!dedupe.meta?.changes) return json({ received: true, duplicate: true });
     if (event.type === "checkout.session.completed") {
       const session = event.data?.object ?? {};
-      if (session.payment_status === "paid" && (session.metadata?.project ?? "") === (env.SHIPSITE_PROJECT_ID ?? "")) {
+      if (session.payment_status === "paid" && (session.metadata?.shipsite_project_id ?? "") === (env.SHIPSITE_PROJECT_ID ?? "")) {
         const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=? LIMIT 1")
-          .bind(session.client_reference_id || session.metadata?.order_id).first();
-        if (order && order.tier_id === session.metadata?.tier) {
+          .bind(session.client_reference_id || session.metadata?.shipsite_order_id).first();
+        if (order && order.tier_id === session.metadata?.shipsite_tier_id) {
           const paidEmail = session.customer_details?.email ?? session.customer_email ?? null;
           if (paidEmail) await env.DB.prepare("UPDATE shipsite_orders SET email=? WHERE id=? AND (email IS NULL OR email='')").bind(paidEmail, order.id).run();
           await grantOrder(env, order, `cs:${session.id}`);
