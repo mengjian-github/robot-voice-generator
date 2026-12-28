@@ -2,6 +2,8 @@
   "title": "Robot Voice Generator – Free Robot Text to Speech, No Sign-Up",
   "description": "Robot Voice Generator is a free browser-based studio: type English text, shape it with numbered robot presets, and download a WAV that matches the preview.",
   "h1": "Free Robot Voice Generator",
+  "show_last_updated": true,
+  "lastChecked": "2026-12-24",
   "heroText": "A robot voice generator turns typed English text into synthetic speech on your device, applies metallic, ring-modulation-style robot processing with selectable numbered presets, and exports a WAV that matches the preview — no sign-up required. Type a line, pick a preset, and download a WAV that matches what you just heard. This robot voice generator is browser-based: speech synthesis and the voice effect both run on your device, so your script is never uploaded. Personal-use renders are free, and the [privacy policy](/privacy/) explains what stays on your machine.",
   "ctas": [
     {

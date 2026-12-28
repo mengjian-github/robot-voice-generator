@@ -41,7 +41,16 @@
           "title": "Pass boundaries",
           "body": "Character ceilings and batch allowances apply per pass as described on our [pricing page](/pricing/). Attempting to bypass limits, disrupt the service or resell access to the site itself is not permitted."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Allowed and not allowed",
+        "columns": ["Use", "Allowed", "Not allowed"],
+        "rows": [
+          { "cells": ["Voice identity", "Your own voice and original synthetic characters", "Cloning a real person's identity, impersonating someone for fraud, or misleading listeners that a synthetic clip is a real statement"] },
+          { "cells": ["Publishing", "Your own scripts and recordings within the commercial-use scope of your tier, with synthetic speech disclosed where a platform or law requires it", "Unlawful threats, harassment, infringement or prohibited deceptive content"] },
+          { "cells": ["Pass use", "The character ceilings and batch allowances described on the pricing page", "Bypassing limits, disrupting the service or reselling access to the site itself"] }
+        ]
+      }
     },
     {
       "id": "liability-and-changes",

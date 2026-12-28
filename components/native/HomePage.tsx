@@ -81,6 +81,7 @@ export default function HomePage({ config }: NativeRouteProps) {
   const cfg = config as SiteConfig;
   const closing = content.sections[content.sections.length - 1];
   const sections = content.sections.slice(0, -1);
+  const lastChecked = (content as { lastChecked?: string }).lastChecked;
 
   return (
     <>
@@ -101,6 +102,12 @@ export default function HomePage({ config }: NativeRouteProps) {
         {/* The page's own sign-in: one working Google control when the Worker has it
             configured (data-shipsite-google-login); it leaves the page on sign-in. */}
         <div className="home-signin"><AccountActions /></div>
+
+        {lastChecked ? (
+          <p className="page-updated">
+            <time dateTime={lastChecked}>Last checked {lastChecked}.</time>
+          </p>
+        ) : null}
 
         {sections.map((section) => (
           <Section key={section.id} id={section.id === "tool" ? "studio-console" : section.id} title={section.title}>

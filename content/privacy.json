@@ -42,7 +42,16 @@
           "title": "Payments",
           "body": "Stripe processes card details at checkout. We receive payment confirmation, order references and the pass purchased so we can grant the right entitlement; we never receive your full card number."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What we receive and why",
+        "columns": ["Channel", "What we receive", "What we never receive"],
+        "rows": [
+          { "cells": ["Contact form", "Your message and the return details you provide, stored so the owner can answer and keep support records", "Nothing from your browser tool session"] },
+          { "cells": ["Google sign-in (optional)", "Basic account identifiers needed to recognize your account and its pass entitlements", "Your Google password"] },
+          { "cells": ["Checkout (Stripe)", "Payment confirmation, order references and the pass purchased", "Your full card number"] }
+        ]
+      }
     },
     {
       "id": "cookies-rights",
