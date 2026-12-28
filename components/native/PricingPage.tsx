@@ -97,7 +97,7 @@ export default function PricingPage() {
             </p>
           ) : null}
 
-          <section id={plans?.id ?? "plans"}>
+          <section id={plans?.id ?? "plans"} className="page-section">
           {plans?.title ? <h2>{plans.title}</h2> : null}
           <div className="pricing-grid">
             {tiers.map((t) => (

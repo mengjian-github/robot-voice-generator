@@ -67,6 +67,7 @@
 .pricing-grid .tier{display:flex;flex-direction:column;min-width:0;gap:14px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .pricing-grid .tier-featured{border-color:var(--accent)}
 .tier .tier-btn{margin-top:auto;min-height:44px}
+.pricing-grid .tier h2{margin-top:0}
 .tier-amount{font:650 30px/1.2 system-ui,sans-serif}
 @media(max-width:860px){.doc-layout,.pricing-grid{grid-template-columns:minmax(0,1fr);gap:22px}.doc-rail{padding-bottom:14px;border-bottom:1px solid var(--line)}}
 
