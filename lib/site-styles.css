@@ -157,6 +157,12 @@ main p > a, main li > a {
 /* Inner-page rhythm and reading measure */
 .page-shell > .page-narrow > .page-section { margin-top: 56px; }
 
+/* One section rhythm across the site: every content section keeps the same
+   room above its heading — 56px, as .page-section already does on narrow
+   pages — wherever it renders (legal .doc-section, guide .guide-section). */
+.doc-layout .doc-section:not(:first-of-type),
+.guide-content .guide-section:not(:first-of-type) { margin-top: 56px; }
+
 /* ---------- chrome (SiteChrome.tsx classes) ---------- */
 
 .site-header-inner {
@@ -1538,6 +1544,40 @@ a.btn--ghost, a.btn--ghost:hover { text-decoration: none; }
   line-height: 1.65;
   color: var(--color-pop-text, #14181f);
 }
+/* Guide data tables and figures: real tool facts sit where the text explains
+   them, using the shared .compare-table / .table-scroll kit. */
+.guide-figure {
+  margin: 8px 0 24px;
+}
+.guide-table { min-width: 560px; }
+.guide-table caption {
+  caption-side: bottom;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-text-dim, #5c6672);
+  text-align: left;
+  padding: 10px 2px 0;
+}
+.guide-table tbody th { width: auto; }
+.guide-preset-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.guide-preset-icon { width: 32px; height: 32px; flex: none; display: block; }
+.guide-flow {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+}
+.guide-flow-box { fill: var(--color-surface, #f4f5f7); stroke: var(--color-line, #d8dce2); }
+.guide-flow-box--out { fill: var(--color-accent, #f0a128); stroke: none; }
+.guide-flow-text { fill: var(--color-text, #14181f); font-size: 15px; font-weight: 600; }
+.guide-flow-sub { fill: var(--color-text-dim, #5c6672); font-size: 12.5px; }
+.guide-flow-text--ink { fill: var(--color-accent-ink, #13161b); }
+.guide-flow-arrow { stroke: var(--color-text-dim, #5c6672); stroke-width: 2; fill: none; marker-end: url(#guide-flow-head); }
 .guide-inline-cta {
   margin-top: 24px;
 }
