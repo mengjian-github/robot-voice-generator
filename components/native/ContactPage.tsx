@@ -51,6 +51,14 @@ export default function ContactPage({ content, config }: Props) {
         <div className="page-narrow">
           <h1>{content.h1}</h1>
           <p className="page-lede"><Copy text={content.heroText ?? ""} /></p>
+          {(content as { show_last_updated?: boolean; lastChecked?: string }).show_last_updated === true
+            && (content as { lastChecked?: string }).lastChecked ? (
+            <p className="page-updated">
+              <time dateTime={(content as { lastChecked?: string }).lastChecked}>
+                {`Last checked ${(content as { lastChecked?: string }).lastChecked}.`}
+              </time>
+            </p>
+          ) : null}
 
           <form data-shipsite-contact onSubmit={onSubmit} className="contact-form">
             <div className="field">

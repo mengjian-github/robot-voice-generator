@@ -4,6 +4,8 @@
   "h1": "Contact & Support",
   "heroText": "Send Robot Voice Generator a message through the form on this page. Tell us what you were making and what happened, and include enough detail for us to reproduce the problem without sharing sensitive private material.",
   "ctas": [],
+  "show_last_updated": true,
+  "lastChecked": "2026-12-24",
   "sections": [
     {
       "id": "what-to-write",

@@ -36,6 +36,15 @@ export const RELAY_EVENT_KINDS = [
  * @returns {Promise<{ grantId: string | null, refunded: boolean }>}
  */
 export async function fulfillStripeEvent(event, envOrContext) {
+  // The relay kit (lib/shipsite-relay.mjs) only acknowledges a result shaped
+  // like { received: true }, true or a 2xx Response; a bare { grantId } shape
+  // is rejected with fulfillment_unconfirmed. The business effects above are
+  // durable (ship_grants / ship_refunds writes) before we acknowledge here.
+  await fulfillStripeEventInner(event, envOrContext);
+  return { received: true };
+}
+
+async function fulfillStripeEventInner(event, envOrContext) {
   const isWrapped = Boolean(envOrContext && envOrContext.env);
   const env = isWrapped ? envOrContext.env : envOrContext || {};
   const type = event && typeof event.type === "string" ? event.type : "";
