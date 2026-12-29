@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "../SiteEvents";
+import { AnalyticsLoader } from "./AnalyticsLoader";
 
 export type SiteChromeProps = {
   /** What each page passes: site_config.json. */
@@ -62,6 +63,7 @@ export function SiteHeader({
         Skip to content
       </a>
       <SiteEvents />
+      <AnalyticsLoader />
       <header className="site-header" data-site-header>
       <div className="site-header-inner">
         <a className="site-brand" href="/" aria-label={`${config.brandName} home`}>
@@ -140,6 +142,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <>
       <SiteEvents />
+      <AnalyticsLoader />
       <footer className="site-footer" data-site-footer>
       <div className="site-footer-inner">
         <div className="site-footer-brand">

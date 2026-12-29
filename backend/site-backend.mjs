@@ -116,6 +116,8 @@ async function passOrder(env,session) {
   return o;
 }
 
+import { recordTrialTask } from "./trial-task.mjs";
+
 async function recordPass(env,session) {
   const o=await passOrder(env,session);
   const db=env.DB, now=new Date().toISOString(), intent="pass:"+o.mode+":"+session.payment_intent;
@@ -133,7 +135,11 @@ async function recordPass(env,session) {
   }
   const row=await db.prepare("SELECT o.status, EXISTS(SELECT 1 FROM shipsite_plans p WHERE p.order_id=o.id AND p.tier=o.tier_id AND p.client_ref=o.session_id AND p.status='active') allowed FROM shipsite_orders o JOIN shipsite_applied_events a ON a.kind=o.id WHERE a.event_id=? AND o.id=? AND o.provider_order_id=?").bind(intent,o.id,session.id).first();
   if (row?.status === "refunded" && !row.allowed) return {received:true,active:false};
-  if (row?.status !== "paid" || !row.allowed) throw Error("access_not_committed");
+  if (row?.status !== "paid" || !row.allowed) {
+    await recordTrialTask(env,{stableJobId:session.id,access:null,outcome:"error",costMicros:session.amount_total*10000,createdAt:now,path:"/api/pay"});
+    throw Error("access_not_committed");
+  }
+  await recordTrialTask(env,{stableJobId:session.id,access:"paid",outcome:"ok",costMicros:session.amount_total*10000,allowance:LIMITS[o.tier_id]??null,createdAt:now,path:"/api/pay"});
   return {received:true,active:true};
 }
 
@@ -351,6 +357,7 @@ async function handleEvents(request, env) {
   try { body = await request.json(); } catch { return json({ error: "invalid_body" }, 400); }
   const name = String(body?.name ?? "").slice(0, 80);
   if (!name) return json({ error: "missing_name" }, 400);
+  if (name === "trial_task") return json({ error: "reserved_name" }, 403);
   if (env.DB) {
     try {
       await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
