@@ -3,7 +3,7 @@
   "description": "Robot Voice Generator is a free browser-based studio: type English text, shape it with numbered robot presets, and download a WAV that matches the preview.",
   "h1": "Free Robot Voice Generator",
   "show_last_updated": true,
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2026-12-29",
   "heroText": "A robot voice generator turns typed English text into synthetic speech on your device, applies metallic, ring-modulation-style robot processing with selectable numbered presets, and exports a WAV that matches the preview — no sign-up required. Type a line, pick a preset, and download a WAV that matches what you just heard. This robot voice generator is browser-based: speech synthesis and the voice effect both run on your device, so your script is never uploaded. Personal-use renders are free, and the [privacy policy](/privacy/) explains what stays on your machine.",
   "ctas": [
     {
@@ -32,6 +32,11 @@
           "body": "Your download is an uncompressed WAV exported from the exact audio buffer you previewed, at full quality and without an account — ready to drop into a video editor, podcast project, or game engine."
         }
       ]
+    },
+    {
+      "id": "what-it-does",
+      "title": "What this robot voice text to speech tool does",
+      "body": "This page is a browser-based robot text generator: it synthesizes typed English text into speech on your device, applies a ring-modulation-style robot effect to that synthesized speech, and exports a WAV that matches the preview. A verified original example: type the line 'Cold rain fell at noon.' with Preset 1 Classic Metallic at carrier 58 Hz and modulation depth 55%, and the console renders a firm, metallic droid line suited to short video narration. Anyone searching for a robot voice text to speech tool can reproduce that result with any English script up to 1,000 characters on the free tier — the tool speaks typed text only and does not alter recorded audio."
     },
     {
       "id": "how-it-works",
@@ -243,7 +248,7 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any modern web browser",
         "url": "https://robot-voice-generator.com/",
-        "description": "Free browser-based robot voice generator: type English text, apply numbered robot presets with carrier and depth controls, and download a WAV identical to the preview. No sign-up.",
+        "description": "Free browser-based robot voice generator and robot text generator: it synthesizes typed English text into robot speech on your device, applies numbered presets with carrier and depth controls (verified example: 'Cold rain fell at noon.' with Preset 1 Classic Metallic, carrier 58 Hz, modulation depth 55%), and downloads a WAV identical to the preview. No sign-up.",
         "offers": {
           "@type": "Offer",
           "price": "0",
