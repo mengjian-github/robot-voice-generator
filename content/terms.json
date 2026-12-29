@@ -4,6 +4,8 @@
   "h1": "Terms of Service",
   "heroText": "By using Robot Voice Generator, you agree to these terms. They cover the free in-browser voice tool, one-time paid passes and the rules for material you create and publish.",
   "ctas": [],
+  "show_last_updated": true,
+  "lastChecked": "2026-12-28",
   "sections": [
     {
       "id": "service",
