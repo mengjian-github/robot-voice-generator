@@ -119,7 +119,9 @@ async function fulfillRefund(event, refundOrCharge, env, projectId) {
   // charge belongs to no row of this project is acknowledged without touching
   // anyone's entitlement.
   const orderId = await orderIdForRefund(env, projectId, { refundId, chargeId, subscriptionId });
-  if (!orderId) return { grantId: null, refunded: false };
+  // Pass purchases use the locally recorded payment intent, not a legacy
+  // subscription order. An unmatched refund must be retryable.
+  if (!orderId) return settlePassEvent(event, env);
 
   const receipt = await recordRefundOnce(env, {
     projectId,

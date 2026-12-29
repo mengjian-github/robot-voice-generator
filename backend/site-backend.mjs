@@ -150,27 +150,39 @@ export async function settlePassEvent(event,env) {
     if (obj.payment_status === "unpaid" && event.type === "checkout.session.completed") return {received:true,pending:true};
     return recordPass(env,obj);
   }
-  if (event.type !== "charge.refunded") throw Error("pass_event_unconfirmed");
+  const single = event.type === "refund.created" || event.type === "refund.updated";
+  if (!single && event.type !== "charge.refunded") throw Error("pass_event_unconfirmed");
   const intent=obj.payment_intent, m=obj.metadata;
-  if (obj.object !== "charge" || typeof intent !== "string" || !intent.startsWith("pi_") ||
-      obj.paid !== true || obj.currency !== "usd" || !Number.isSafeInteger(obj.amount_refunded) ||
+  if (typeof intent !== "string" || !intent.startsWith("pi_") || obj.currency !== "usd" ||
+      !Number.isSafeInteger(obj.amount) || obj.amount <= 0) throw Error("refund_unconfirmed");
+  if (single) {
+    // Individual notices carry one refund, not a charge's cumulative total.
+    // Wait for the signed cumulative charge event for multiple partial refunds.
+    if (obj.object !== "refund" || typeof obj.id !== "string" || !obj.id.startsWith("re_") ||
+        typeof obj.charge !== "string" || !obj.charge.startsWith("ch_")) throw Error("refund_unconfirmed");
+    if (["pending","failed","canceled","requires_action"].includes(obj.status)) return {received:true};
+    if (obj.status !== "succeeded") throw Error("refund_status_unconfirmed");
+  } else if (obj.object !== "charge" || obj.paid !== true || !Number.isSafeInteger(obj.amount_refunded) ||
       obj.amount_refunded <= 0 || obj.amount_refunded > obj.amount) throw Error("refund_unconfirmed");
   const db=env.DB;
   const receipt=await db.prepare("SELECT kind FROM shipsite_applied_events WHERE event_id=?").bind("pass:"+mode+":"+intent).first();
   // An early full refund may be tied to an existing order by the exact pass
   // metadata set at checkout. Never bind by address, customer or price alone.
-  const early = !receipt && obj.refunded === true && obj.amount_refunded === obj.amount &&
+  const early = !single && !receipt && obj.refunded === true && obj.amount_refunded === obj.amount &&
     m?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && typeof m.shipsite_order_id === "string" &&
     m.shipsite_order_id && Object.hasOwn(TIERS,m.shipsite_tier_id);
   const o = receipt ? await orderFor(db,receipt.kind) :
     early ? await orderFor(db,m.shipsite_order_id) : null;
   if (early && (o?.status !== "pending" || !o.provider_order_id || !o.session_id)) throw Error("refund_order_unverified");
+  const paid = o && storedAmount(o);
   if (!o || o.provider !== "stripe" || o.period !== "one_time" || o.mode !== mode ||
-      !["pending","paid","refunded"].includes(o.status) || o.currency !== obj.currency || storedAmount(o)!==obj.amount ||
+      !["pending","paid","refunded"].includes(o.status) || o.currency !== obj.currency ||
+      (single ? (!receipt || !o.provider_order_id || !o.session_id || !Object.hasOwn(TIERS,o.tier_id) ||
+        !["paid","refunded"].includes(o.status) || !Number.isSafeInteger(paid) || obj.amount > paid) : paid !== obj.amount) ||
       (m?.shipsite_project_id && m.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) ||
       (m?.shipsite_order_id && m.shipsite_order_id !== o.id) ||
       (m?.shipsite_tier_id && m.shipsite_tier_id !== o.tier_id)) throw Error("refund_order_mismatch");
-  if (obj.amount_refunded === obj.amount && obj.refunded === true) {
+  if (single ? obj.amount === paid : obj.amount_refunded === obj.amount && obj.refunded === true) {
     const now = new Date().toISOString();
     // The paid and early-refund paths share one unique intent. In a race the
     // losing transaction rolls back and retries against the committed state.
@@ -183,7 +195,7 @@ export async function settlePassEvent(event,env) {
       db.prepare("UPDATE shipsite_plans SET status='refunded' WHERE order_id=? AND status='active'").bind(o.id)
     ]);
     if ((await orderFor(db,o.id))?.status !== "refunded") throw Error("refund_not_committed");
-  } else if (obj.amount_refunded === obj.amount || obj.refunded) throw Error("refund_amount_unconfirmed");
+  } else if (!single && (obj.amount_refunded === obj.amount || obj.refunded)) throw Error("refund_amount_unconfirmed");
   return {received:true};
 }
 
@@ -319,7 +331,7 @@ async function handlePay(request, env, url) {
     if (!await verifyRelaySignature(header,raw,secret)) return json({error:"invalid_signature"},400);
     try {
       const event=JSON.parse(raw);
-      if (!["checkout.session.completed","checkout.session.async_payment_succeeded","charge.refunded"].includes(event.type)) return json({received:true});
+      if (!["checkout.session.completed","checkout.session.async_payment_succeeded","charge.refunded","refund.created","refund.updated"].includes(event.type)) return json({received:true});
       return json(await settlePassEvent(event,env));
     } catch { return json({error:"payment_unconfirmed"},503); }
   }
