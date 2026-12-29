@@ -4,7 +4,7 @@
   "h1": "Free Robot Voice Generator",
   "show_last_updated": true,
   "lastChecked": "2026-12-29",
-  "heroText": "A robot voice generator turns typed English text into synthetic speech on your device, applies metallic, ring-modulation-style robot processing with selectable numbered presets, and exports a WAV that matches the preview — no sign-up required. Type a line, pick a preset, and download a WAV that matches what you just heard. This robot voice generator is browser-based: speech synthesis and the voice effect both run on your device, so your script is never uploaded. Personal-use renders are free, and the [privacy policy](/privacy/) explains what stays on your machine.",
+  "heroText": "Type an English line, choose Render robot voice and play your result. This free robot voice generator gives you three starting sounds, two controls and a downloadable WAV. Your text stays in the browser. Try one sentence before you write a whole scene.",
   "ctas": [
     {
       "label": "Generate robot speech",
@@ -20,51 +20,51 @@
   "sections": [
     {
       "id": "tool",
-      "title": "The studio console",
-      "body": "The console turns a typed English line into intelligible robotic text to speech, then lets you play, stop, compare, and download WAV output. Each free render accepts up to 1,000 characters under a personal-use license.",
+      "title": "Hear your line, then keep the take",
+      "body": "What should the listener do when the machine speaks? A game character can afford a little mystery. A lift announcement needs a floor number you can catch the first time. Give the robot voice generator a line that reveals the difference, such as “Level nine. Doors opening.” Listen once without looking at the words. If you can name the floor and tell what happens next, you have a useful starting point.",
       "items": [
         {
-          "title": "Visible character count",
-          "body": "A live counter shows how much of the free allowance your script uses before you render, so a long paste never fails silently."
+          "title": "Write for the ear",
+          "body": "The counter beside Your line lets you check the 1,000 character limit for one render. Try the words that appear at a change of shot or just before someone presses a button. This lets you hear the part of the script where timing matters most. Type the important word near the start and leave a natural stop after it. Replace an abbreviation with the sounds you want to hear, especially when a single letter changes the instruction."
         },
         {
-          "title": "One processed file, no watermark",
-          "body": "Your download is an uncompressed WAV exported from the exact audio buffer you previewed, at full quality and without an account — ready to drop into a video editor, podcast project, or game engine."
+          "title": "Save before adjusting",
+          "body": "The robot voice generator keeps one current take in the player. Download the WAV when you like a version. A change to the text or sound settings clears that preview so the next render can replace it. Give the saved file a short scene name and take number. Two versions can have the same suggested filename even when they sound different."
         }
       ]
     },
     {
       "id": "what-it-does",
-      "title": "What this robot voice text to speech tool does",
-      "body": "This page is a browser-based robot text generator: it synthesizes typed English text into speech on your device, applies a ring-modulation-style robot effect to that synthesized speech, and exports a WAV that matches the preview. A verified original example: type the line 'Cold rain fell at noon.' with Preset 1 Classic Metallic at carrier 58 Hz and modulation depth 55%, and the console renders a firm, metallic droid line suited to short video narration. Anyone searching for a robot voice text to speech tool can reproduce that result with any English script up to 1,000 characters on the free tier — the tool speaks typed text only and does not alter recorded audio."
+      "title": "Start from words or start from a recording",
+      "body": "This robot voice generator reads English text in a synthetic voice and gives it a mechanical character. You can write a station call, a line of game dialogue or a short cue for an animation without speaking into a microphone. If the important part is your friend's pause before a punchline, keep the recording and use an audio editor with a voice effect. Typing the words again gives you a new performance. The browser tool has no recording input or control for matching a particular person's voice."
     },
     {
       "id": "how-it-works",
-      "title": "How the local speech chain works",
-      "body": "Nothing travels to a rendering server. Your browser synthesizes the words into raw audio first, then passes that signal through the same robot DSP chain every time.",
+      "title": "From the text box to a WAV on your device",
+      "body": "The first time you choose Render robot voice, the browser needs the local speech engine. The voice asset is about 21.5 MB, which can make a first render feel slow on a mobile connection. Leave the tab open and give it time. A later run can reuse a cached asset if your browser has kept it. The robot voice generator does the speech and effect work on your device.",
       "steps": [
         {
-          "title": "Write for a machine mouth",
-          "body": "Start with short sentences and put punctuation where a speaker would pause. A comma gives the synthesizer a clean break, while an unbroken string of syllables tends to rush. Spell out abbreviations if you want them read as words: writing 'robot unit seven' instead of a cluster of letters usually gives steadier phrasing. Numbers, names with unusual spelling, and made-up sci-fi terms are worth testing in a short line before you commit to a full paragraph."
+          "title": "Prepare a line",
+          "body": "Replace the starter sentence or choose Try a sample line to hear a reference. That button replaces your text and restores the second preset at 92 Hz and 38%. Copy any wording you want to keep first. For dialogue, type only what the character should say. Put notes about camera movement, sound effects and who is speaking in your project file. Words in the input can become part of the performance."
         },
         {
-          "title": "Synthesize speech on your device",
-          "body": "The bundled speech engine turns letters into vocal sounds locally rather than borrowing your operating system's built-in screen voice. The first render downloads the voice model and stores it in browser cache, which is why an early run shows loading progress; later runs reuse that cached copy. An [open-source browser speech demo](https://github.com/clowerweb/piper-tts-web-demo) documents this kind of local model execution. Because the source is real synthesized speech, two different prompts produce two different, intelligible takes rather than one looping clip."
+          "title": "Choose the character",
+          "body": "Open More options to see the three numbered presets. Each one sets several sound choices together. Let the robot voice generator play one unchanged setting first. Decide what needs to change while you can still remember the exact word where the performance lost you."
         },
         {
-          "title": "Apply the numbered robot effect",
-          "body": "Once clean speech exists, the selected preset processes those samples. Ring modulation, bit reduction, or carrier filtering changes the timbre without rewriting the words, which is why consonants remain recognizable underneath the metal. Moving the carrier frequency or modulation depth changes the processed waveform itself. Press reset after experimenting if you want to hear the preset's original balance again before judging a line."
+          "title": "Adjust one control",
+          "body": "Carrier frequency sets the pulse used to give the speech its metallic color. Modulation depth sets the strength of that motion. Keep the carrier still and lower depth if the line has plenty of character but the last syllable feels fuzzy. Render again to compare the change."
         },
         {
-          "title": "Preview, compare, and export",
-          "body": "Listen once without touching anything, then compare against the untreated speech to check that the robot processing added character instead of swallowing the words. Stop playback whenever you like; it never restarts a render. When the take sounds right, download WAV and import it wherever you edit. The saved file comes from the same processed samples you monitored, so there is no second, different render happening at export time."
+          "title": "Listen through the ending",
+          "body": "Use the player to hear the last word and the space after it. Download the file and open it outside the browser. On a short test you can compare both plays in moments. Confirm the line, its duration and the final sound before dropping it into an edit."
         }
       ]
     },
     {
       "id": "presets",
-      "title": "Presets, carrier frequency, and depth",
-      "body": "Three numbered starting points share one voice effect engine. Each preset sets its own balance of carrier frequency and modulation depth; after choosing one, tune by ear rather than chasing a magic number — the [full method guide](/guides/how-to-make-a-robot-voice/#presets-and-controls) explains carrier and depth tuning in depth.",
+      "title": "Three starting sounds for different scenes",
+      "body": "Preset 1 opens at 58 Hz and 55% depth. Try it on a calm announcement. For a brisk terminal response, choose 2 at 92 Hz and 38%. For a transmission with a longer delivery, try 3 at 132 Hz and 70%. The preset changes the pace and tone as well as the numbers you see. The robot voice generator lets you move the carrier between 20 and 240 Hz and depth between zero and 100%. If you adjusted either slider, those values can carry over when you switch presets. Copy your script before using Clear to restore the first preset and its defaults. Clear empties the input too.",
       "table": {
         "caption": "Preset starting points and typical scenes",
         "columns": [
@@ -111,100 +111,100 @@
     },
     {
       "id": "worked-example",
-      "title": "A worked line you can steal",
-      "body": "Use this sample as a concrete starting point, or replace every word with your own script in the box above. Notice how punctuation and preset choice change the job the line does.",
+      "title": "Fit a gate announcement into a short cut",
+      "body": "Suppose a shot of a loading dock lasts two and a half seconds. You need the audience to understand a location and an action before the picture changes. Use the robot voice generator to compare the same line across three takes. The measurements below come from local browser renders with the exact text shown. Other wording and punctuation can change the timing.",
       "steps": [
         {
-          "title": "Sample input A: ship warning",
-          "body": "Try the line: 'Attention, crew. The outer hatch is sealed. Pressure check begins in ten seconds.' Render it with preset 1 at its default balance first. The two full stops create three separate phrases, giving the listener room to register the warning. If 'pressure' blurs against 'check', insert a comma between them or shorten the last sentence. You can paste this directly into an empty input box and edit it freely."
+          "title": "Use a fixed script",
+          "body": "Type “Dock seven is ready. Close the gate.” Keep the period between the two ideas. That gives you an announcement followed by an instruction, with a short break where a listener can absorb the location. Leave the punctuation alone while you compare presets."
         },
         {
-          "title": "Sample input B: retro prompt",
-          "body": "Now try a different sentence on the same preset: 'Insert cartridge two and press start to continue.' The words, syllable count, and rhythm differ from the hatch warning, so the resulting speech is a distinct utterance rather than the previous audio with new effects. Switch to preset 2 on this line and compare: the bit-reduced edge turns a calm sentence into something that sounds like an old console screen."
+          "title": "Time the first version",
+          "body": "Choose 1 Classic Metallic with both controls at their starting values. In our test the robot voice generator returned about 2.62 seconds of audio. A cut at 2.50 seconds would catch the tail. Keep that take in case the picture can run a little longer."
         },
         {
-          "title": "A fresh line to try: docking call",
-          "body": "Render this original exchange: 'Docking clamps engaged. Request permission to open the airlock.' It does not appear anywhere else on this page, so nothing in it is borrowed. Start with preset 1, carrier at its default and modulation depth lowered slightly toward the mid position, then listen for three things you can verify: the two spoken sentences are each distinct and intelligible compared with sample A's hatch warning, no word of this line appears in the earlier samples' audio, and the exported WAV sounds identical to the preview you just heard."
+          "title": "Compare the other two",
+          "body": "Preset 2 Retro Computer produced about 2.27 seconds. Preset 3 Sci-Fi Radio produced about 2.98 seconds. The second preset leaves about 0.23 seconds in this particular shot. Listen to the number seven on the intended speaker before you decide the quicker take is the right one."
         },
         {
-          "title": "What a checked render confirms",
-          "body": "Before release, each build is checked so that two different prompts yield two different, intelligible speech outputs and changing the effect parameters changes the rendered samples. The export check compares the saved audio buffer with the playback source. You can repeat a version of that test yourself: render sample A and B, download both files, and confirm their durations and spoken words differ."
+          "title": "Change the texture alone",
+          "body": "Return to 2. Keep the carrier at 92 Hz and take depth from 38% to 30%. Both versions had 36,378 samples in the test. They took the same time and contained different audio. This is a good way to compare how clear the words sound without moving your picture edit."
         },
         {
-          "title": "Matching delivery to the edit",
-          "body": "For a subtitle-style cut, keep the exported line slightly shorter than the shot so you can place a beat of silence before and after it. For a game trigger or table-top role-playing prompt, trim nothing from the consonants and avoid stacking extreme modulation on top of an already breathless sentence. If you need a dry version for later mixing, turn modulation depth down rather than trying to reverse the effect in your editor afterwards."
+          "title": "Check the saved file",
+          "body": "At 92 Hz and 38%, the robot voice generator made a 72,800-byte WAV with one channel, 16-bit samples and a 16 kHz sample rate. The file we downloaded matched the preview byte for byte. Put your own choice under the picture and play across both cuts before sending the scene on."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "When a take sounds off",
-      "body": "Most odd results come from input spelling, extreme parameter settings, or browser cache state rather than a broken download. Work through these checks in order.",
+      "title": "Fix the word that went missing",
+      "body": "Start with the smallest piece of text that still shows the problem. If one word is hard to catch in every preset, try a change in spelling or rhythm first. If it disappears only at a stronger setting, leave the words alone and adjust the effect. A short comparison in the robot voice generator can save several edits later.",
       "items": [
         {
-          "title": "Words sound garbled",
-          "body": "Reduce modulation depth and return the carrier toward the preset default. Very heavy processing hides unstressed vowels, and English function words suffer first."
+          "title": "A name sounds wrong",
+          "body": "Keep the correct spelling in your captions. In the speech input, try the name by itself and then in the sentence. Break an unfamiliar name into sounds that an English reader might use. Save the spelling that works in your notes so the same character says it consistently in later scenes."
         },
         {
-          "title": "A name is mispronounced",
-          "body": "Spell the name phonetically, using hyphens between syllables if needed. Test the respelling inside a short sentence so you hear it in natural context."
+          "title": "Two numbers run together",
+          "body": "Decide whether you mean a quantity or a code. “One hundred and six” gives a different instruction from “one, zero, six.” Use separate words and commas when the listener must remember each digit. Check the middle digit without reading along. If you miss it, shorten the words around the number."
         },
         {
-          "title": "First render takes a while",
-          "body": "The browser is fetching and caching the speech model locally. Keep the tab open until progress finishes; subsequent renders on the same browser reuse that cache."
+          "title": "The voice sounds too busy",
+          "body": "Bring the depth down a few points while keeping the carrier fixed. If the roughness remains, try a different preset. The robot voice generator also shapes the tone and grain of the speech, so zero depth alone can still leave a processed sound. Use your ears to decide how far to go."
         },
         {
-          "title": "An error stops the render",
-          "body": "Read the on-screen message, check that your script is neither empty nor over the allowed length, and press retry. Your typed input is preserved for the next attempt."
+          "title": "The render has not finished",
+          "body": "Check that the input has words in it and fits the counter. A line with 1,001 characters is over the limit. Split it at a sentence boundary, then render one half. If a short sample also fails, check the connection for the initial voice download and try an up to date browser with audio support."
         },
         {
-          "title": "Browser audio is silent",
-          "body": "Check tab mute, system output volume, and whether another tab paused audio. Re-press play on the finished take; playback is separate from synthesis and never re-renders the line."
+          "title": "The result plays silently",
+          "body": "Check the player, tab mute setting and device output before changing the script. Bluetooth headphones may still be receiving the sound from another room. Open the saved WAV in a second player. If that works, keep the file and investigate the browser playback settings before making another version."
         }
       ]
     },
     {
       "id": "original-material",
-      "title": "Original voices and clean material",
-      "body": "The studio makes original robot performances from the words you write rather than replaying snippets of someone else's recording. The same care with source material should carry over into the dialogue you put into it.",
+      "title": "Give a machine a consistent voice",
+      "body": "A memorable character often has a rule about language. One machine reports everything in pairs. Another uses formal sentences for routine tasks and single words when something goes wrong. Write three original lines that follow the same rule and try them in the robot voice generator at the same setting. If you recognize the speaker from the words alone, the tone can support the performance without drowning it out.",
       "items": [
         {
-          "title": "Write your own dialogue",
-          "body": "Your own lines give you clean creative footing and avoid lifting a recognizable film quote or another performer's signature bit into a project you plan to publish."
+          "title": "For a game",
+          "body": "Write a success response and a failure response of roughly the same length. Give them different first words so the player can act quickly. Compare “Route open. Proceed.” with “Blocked. Find another route.” Test each line with the other sounds that will play at the same moment."
         },
         {
-          "title": "No borrowed voice samples",
-          "body": "Nothing in the preset library is a chopped-up celebrity clip or a recording of a real actor. The metallic character comes from mathematics applied to freshly synthesized speech."
+          "title": "For an animation",
+          "body": "Start with the frame where the character reacts. Leave enough room before the line for that reaction to register. Use the robot voice generator to try a short version and a longer one. Place each at the same starting frame and see which one leaves room for the next expression."
         },
         {
-          "title": "Skip imitation prompts",
-          "body": "Because the output is synthetic and preset-driven, write characters of your own instead of asking the page to pass a take off as a particular public figure or actor."
+          "title": "For a short video",
+          "body": "Use captions for a product name or an unusual term. In the voice track, put the action first and keep the detail that explains it close by. Listen once through a phone speaker at a normal volume. If the point is hard to follow, take a clause out before adding another effect."
         },
         {
-          "title": "Keep track of permissions",
-          "body": "A script written for a client, game jam, or collaborative video belongs in the release terms that project agreed on; the tool never claims ownership of your words."
+          "title": "For a shared project",
+          "body": "Keep the approved script, the version used for speech and the names of the people who approved it together. Use dialogue you wrote or have permission to adapt. The presets supply a synthetic sound. They do not provide permission to reuse a borrowed script or a character's original performance."
         }
       ]
     },
     {
       "id": "project-limits",
-      "title": "Planning a multi-line project",
-      "body": "A single-page console works best as a line-by-line booth rather than a full audiobook production house. A small naming habit keeps a handful of takes from turning into a folder of mystery files.",
+      "title": "Build several lines without losing a good take",
+      "body": "For a longer project, plan one file for each place where you might change the timing. A line for a game button might need three variations. A narrated scene may need a separate file for each speaker change. Make a quick list before opening the robot voice generator and keep one row for every take you intend to keep.",
       "steps": [
         {
-          "title": "Break scenes into playable beats",
-          "body": "Render one dramatic beat at a time instead of pasting an entire monologue and hoping every sentence lands. Short beats are easier to reword when one phrase stumbles, and they give your video edit natural cut points. Save the version you liked before experimenting with a harsher carrier setting, so a bolder experiment never costs you the good take you already had."
+          "title": "Keep a take sheet",
+          "body": "Record a short cue name, the exact input, preset number, carrier, depth and final duration. For a set of alternate takes, keep the same line number in each name. A later editor can then replace the sound of a single response without wondering where the other takes belong. The default filename includes the preset and carrier. Add the depth and a cue name when you save a comparison. That makes two deliveries at 92 Hz easy to tell apart in a shared folder."
         },
         {
-          "title": "Name exports with preset and take",
-          "body": "A filename pattern such as hatch-warning-p1-take2.wav tells you at a glance which script, which numbered preset, and which attempt produced the file. Keep a plain text note of any carrier or depth changes beside it. When you return to a project three weeks later, that tiny log saves you from guessing how you got a particular metallic color."
+          "title": "Check the sequence in your editor",
+          "body": "Join the WAV files in story order and set the gaps where the picture needs them. The robot voice generator renders a single line at a time. Leave the originals in a separate folder so you can replace one cue without remaking the others. If a character's tone changes halfway through, check the saved settings before rewriting the line."
         }
       ]
     },
     {
       "id": "start",
-      "title": "Make your next line metallic",
-      "body": "Scroll back to the console and render your first take.",
+      "title": "Hear one line in the scene",
+      "body": "Choose the words your listener needs to catch, then use the robot voice generator to try a first take. Save the WAV before you change the setting.",
       "items": [
         {
           "title": "Generate robot speech",
@@ -215,28 +215,28 @@
   ],
   "faq": [
     {
-      "question": "Can this robot voice generator change my own recorded voice?",
-      "answer": "Not on this build. It synthesizes speech from typed text and applies the robot processing to that synthesized signal. It does not yet process a microphone recording or an uploaded audio file, and it is not a live voice changer for calls or games. If you came searching for a voice changer that alters your own voice, that recording-based input is planned separately rather than hidden inside this page."
+      "question": "Can I make a robot voice without recording myself?",
+      "answer": "Yes. Type an English line into the box and render it. The speech comes from a synthetic voice and can be downloaded as a WAV."
     },
     {
-      "question": "Why download WAV instead of MP3?",
-      "answer": "WAV stores uncompressed audio samples, which keeps the exported file faithful to the preview with no extra lossy compression step. Video editors, audio workstations, and game engines all import it cleanly. MP3 can be convenient for sharing a small file, but encoding a compressed copy afterwards would add a second conversion between what you approved and what you publish."
+      "question": "Is there a sign-up step for a short line?",
+      "answer": "A line within the character limit can be rendered and downloaded without an account. You need a browser that supports the local speech engine."
     },
     {
-      "question": "Can I use free renders in monetized content?",
-      "answer": "The free tier is licensed for personal use. Commercial use in monetized videos, client work, paid campaigns, or sponsored streams is included with Starter Pass and Studio Pass instead. Both passes are one-time purchases with no subscription renewal, and you can review the license wording alongside current terms on the [pricing page](/pricing/) and in the [terms of service](/terms/)."
+      "question": "Can I use an audio file instead of typing?",
+      "answer": "This form takes text. To preserve the timing and expression of a recording, apply a voice effect to that recording in an audio editor."
     },
     {
-      "question": "How do I render scripts longer than the free character allowance?",
-      "answer": "Either split a script at sentence boundaries and stitch the exports in your editor, or unlock a longer render limit. Starter Pass raises a single render to 20,000 characters for $4.99 once. Studio Pass raises it to 100,000 characters and renders 10 scripts per batch session for $19.99 once. By comparison, [SpeechGen.io's pricing page](https://speechgen.io/en/pricing/) (read 2 December 2026) sells credit packs with a 1,000-character free tier, whereas passes here are bought once."
+      "question": "How do I compare two versions?",
+      "answer": "Download the first take, rename it and then make one change. Download the next render and play them in the same player at the same volume."
     },
     {
-      "question": "Does the speech engine support languages other than English?",
-      "answer": "The bundled engine is set up for English text, so English scripts give the most reliable pronunciation and rhythm. Typing another language often produces English-style letter readings, skipped sounds, or awkward stress. For non-English names or invented sci-fi words inside an English line, write them the way an English speaker should sound them out."
+      "question": "Why does a different preset change the duration?",
+      "answer": "The presets change how the base speech plays as well as the effect around it. Measure the saved take against the scene whenever you switch presets."
     },
     {
-      "question": "How do I report a bad pronunciation or a technical problem?",
-      "answer": "Send a note through the [contact page](/contact/) using its message form. For a pronunciation issue, include the exact word or sentence and how you expected it to sound; for a render failure, include your browser and device type plus the preset you selected. Messages go to the site's owner, an independent operator with no affiliation to the brands mentioned on this page."
+      "question": "Can I get an MP3?",
+      "answer": "The studio saves a WAV. If a destination requires another format, keep the original and convert a copy in an editor that supports the requested format."
     }
   ],
   "schema": {
