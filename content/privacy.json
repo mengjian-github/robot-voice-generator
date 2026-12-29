@@ -4,6 +4,8 @@
   "h1": "Privacy Policy",
   "heroText": "Robot Voice Generator processes your scripts and voice audio locally in your browser. Your text and audio are not uploaded for processing, and we do not track or build advertising profiles from them.",
   "ctas": [],
+  "show_last_updated": true,
+  "lastChecked": "2026-12-29",
   "sections": [
     {
       "id": "local-processing",
