@@ -38,16 +38,50 @@ export function fakeDB() {
         _args: [],
         bind(...args) { stmt._args = args; return stmt; },
         async first() {
+          const [event, id, session] = stmt._args;
+          if (sql.includes("JOIN shipsite_applied_events")) {
+            const order = tables.shipsite_orders.get(id);
+            if (order?.provider_order_id !== session || tables.shipsite_applied_events.get(event)?.kind !== id) return null;
+            const pass = tables.shipsite_plans.get(order.session_id);
+            return {status:order.status, allowed:Number(pass?.order_id === id && pass.tier === order.tier_id && pass.status === "active")};
+          }
+          if (sql.startsWith("SELECT 1 FROM shipsite_plans WHERE order_id")) {
+            const pass = tables.shipsite_plans.get(id);
+            return pass?.order_id === event && pass.tier === session && pass.status === "active" ? pass : null;
+          }
           const sel = sql.match(/SELECT .* FROM (\w+) WHERE (\w+)\s*=\s*\?/i);
           if (sel && tables[sel[1]]) return tables[sel[1]].get(stmt._args[0]) ?? null;
           return null;
         },
         async run() {
+          const [a,b,c,d,e] = stmt._args;
+          const result = count => ({success:true,meta:{changes:count}});
+          if (sql.startsWith("UPDATE shipsite_orders SET provider_order_id")) {
+            const order = tables.shipsite_orders.get(b);
+            if (order?.status !== "pending" || order.provider_order_id != null) return result(0);
+            order.provider_order_id = a;
+            return result(1);
+          }
+          if (sql.startsWith("UPDATE shipsite_orders SET status='paid'")) {
+            const order = tables.shipsite_orders.get(d);
+            if (order?.status !== "pending" || order.provider_order_id !== e) return result(0);
+            Object.assign(order,{status:"paid", granted_at:a, updated_at:b, email:order.email || c});
+            return result(1);
+          }
+          if (sql.startsWith("INSERT INTO shipsite_plans") && sql.includes("SELECT session_id")) {
+            const order = tables.shipsite_orders.get(b);
+            if (order?.status !== "paid" || order.provider_order_id !== c ||
+                [...tables.shipsite_plans.values()].some(pass => pass.order_id === d)) return result(0);
+            const ref = order.session_id;
+            tables.shipsite_plans.set(ref,{client_ref:ref,tier:order.tier_id,status:"active",order_id:b,created_at:a});
+            return result(1);
+          }
+          if (sql.startsWith("INSERT INTO shipsite_applied_events") && tables.shipsite_applied_events.has(a)) throw Error("duplicate event");
           const ins = parseCols(sql);
           if (ins && tables[ins.table]) {
             const vals = sql.match(/VALUES\s*\(([^)]*)\)/i)?.[1] ?? "";
             const entries = vals.match(/'(?:[^']|'')*'|\?|NULL|[^,]+/g) ?? [];
-            const row = {};
+            const row = ins.table === "shipsite_orders" ? {period:"one_time",currency:"usd"} : {};
             let ai = 0;
             ins.cols.forEach((c, i) => {
               const v = entries[i]?.trim();
@@ -81,7 +115,17 @@ export function fakeDB() {
       };
       return stmt;
     },
-    async batch(stmts) { for (const s of stmts) await s.run(); return stmts.map(() => ({ success: true })); },
+    async batch(stmts) {
+      const before = structuredClone(tables);
+      const results = [];
+      try {
+        for (const s of stmts) results.push(await s.run());
+        return results;
+      } catch (error) {
+        Object.assign(tables,before);
+        throw error;
+      }
+    },
   };
 }
 
@@ -100,7 +144,7 @@ export function mockStripe({ catalog, session }) {
       return json({ id: "cs_test_mock001", url: "https://checkout.stripe.com/c/pay/cs_test_mock001", object: "checkout.session" });
     }
     if (u.pathname === "/v1/checkout/sessions/cs_test_mock001") {
-      return json(session);
+      return json({ object:"checkout.session", mode:"payment", livemode:false, status:"complete", payment_intent:"pi_fixture", ...session });
     }
     return { ok: false, status: 404, json: async () => ({}) };
   };
@@ -205,6 +249,7 @@ await test("checkout: catalog price found, pending order persisted, redirect to 
     assert.equal(order.tier_id, "starter-pass");
     assert.equal(order.amount_usd, 4.99, "D1 stores the REAL amount");
     assert.equal(order.mode, "test");
+    assert.equal(order.provider_order_id, "cs_test_mock001");
     assert.equal(order.status, "pending");
   } finally { globalThis.fetch = realFetch; }
 });
@@ -318,5 +363,27 @@ await test("pay/plan reports the granted pass (paid lane visible to the buyer)",
   } finally { globalThis.fetch = realFetch; }
 });
 
+
+for (const plan of Object.keys(APPROVED)) {
+  await test(plan + " blocks new purchases until the tool can deliver", async () => {
+    const db = fakeDB();
+    const env = { ...testEnv(db), SHIPSITE_ENVIRONMENT:"production" };
+    const original = globalThis.fetch;
+    let requests = 0;
+    globalThis.fetch = async () => {requests++; throw new Error("unexpected provider request")};
+    try {
+      const status = await handleApi(req("/api/pay/status"), env);
+      assert.equal((await status.json()).ready,false);
+      const res = await handleApi(req("/api/pay/checkout?plan=" + plan), env);
+      assert.equal(res.status,503);
+      assert.equal((await res.json()).error,"checkout_not_available");
+      const page = await handleApi(req("/api/pay/checkout?plan=" + plan,{headers:{Accept:"text/html"}}), env);
+      assert.equal(page.status,503);
+      assert.match(await page.text(),/Return to the free voice tool/);
+      assert.equal(requests,0);
+      assert.equal(db._tables.shipsite_orders.size,0);
+    } finally {globalThis.fetch = original}
+  });
+}
 console.log(`\n${passed} passed, exit=${process.exitCode ?? 0}`);
 if (process.exitCode) process.exit(1);

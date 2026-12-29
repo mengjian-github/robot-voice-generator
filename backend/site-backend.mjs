@@ -3,7 +3,8 @@
 // Mounted from worker.mjs before the static asset layer; /api/* never reaches
 // the static export.
 import { handleShipsiteAuth } from "../lib/shipsite-auth.mjs";
-import { handleRestore } from "./restore.mjs";
+import { verifyRelaySignature } from "../lib/shipsite-relay.mjs";
+import { handleRestore, sessionOf } from "./restore.mjs";
 import { buildCheckoutRequest, stripeCheckout } from "./checkout.mjs";
 
 // Price lookup: the exact catalog price this tier charges with, found by the
@@ -51,12 +52,16 @@ async function stripe(env, path, init) {
   const { key } = stripeKey(env);
   const response = await fetch(`https://api.stripe.com/v1/${path}`, {
     ...init,
+    redirect: "manual",
     headers: {
       Authorization: `Bearer ${key}`,
       ...(init?.headers ?? {}),
       ...(init?.body && typeof init.body === "string" ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
     },
   });
+  if (response.redirected || (response.status >= 300 && response.status < 400)) {
+    return {ok:false, status:502, data:null};
+  }
   const data = await response.json().catch(() => ({}));
   return { ok: response.ok, status: response.status, data };
 }
@@ -74,17 +79,8 @@ function cookies(request) {
 // else the guest pass cookie set at checkout.
 async function buyerRef(request, env) {
   const jar = cookies(request);
-  const token = jar.shipsite_session;
-  if (token && env.DB) {
-    try {
-      const { sha256Hex } = await import("../lib/shipsite-auth-internal.mjs").catch(() => ({}));
-      const hash = sha256Hex ? await sha256Hex(token) : null;
-      const row = hash
-        ? await env.DB.prepare("SELECT id FROM shipsite_sessions WHERE token_hash=? LIMIT 1").bind(hash).first()
-        : null;
-      if (row?.id) return { ref: row.id, signedIn: true };
-    } catch { /* fall through to guest ref */ }
-  }
+  const session = env.DB && jar.shipsite_session ? await sessionOf(request,env) : null;
+  if (session?.id) return {ref:session.id,signedIn:true};
   const guest = jar.rvv_pass;
   return { ref: guest && /^rvv-[0-9a-f-]{8,}$/.test(guest) ? guest : null, signedIn: false };
 }
@@ -92,25 +88,103 @@ async function buyerRef(request, env) {
 const GUEST_COOKIE = (ref, maxAge) =>
   `rvv_pass=${ref}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 
-// Grants are atomic and idempotent: the receipt row and the order/access
-// writes commit in one D1 batch, so a failed grant never burns the receipt —
-// the retry of the same signed event replays the whole grant.
-async function grantOrder(env, order, eventId) {
-  const paid = await env.DB.prepare("SELECT status FROM shipsite_orders WHERE id=? LIMIT 1").bind(order.id).first();
-  if (paid?.status === "paid") return { already: true };
-  await env.DB.batch([
-    env.DB.prepare(
-      "INSERT INTO shipsite_applied_events (event_id, kind, created_at) VALUES (?, 'grant', ?)"
-    ).bind(eventId, new Date().toISOString()),
-    env.DB.prepare("UPDATE shipsite_orders SET status='paid', provider_order_id=?, granted_at=? WHERE id=? AND status='pending'")
-      .bind(order.provider_order_id || eventId, new Date().toISOString(), order.id),
-    env.DB.prepare(
-      "INSERT INTO shipsite_plans (client_ref, tier, status, current_period_end, order_id, created_at) VALUES (?, ?, 'active', NULL, ?, ?)"
-    ).bind(order.session_id, order.tier_id, order.id, new Date().toISOString()),
-  ]);
-  return { already: false };
+// One-off passes only. Use the local order recorded before redirect and the
+// immutable checkout ID, never an email, the current browser or a tier alone.
+function liveMode(env) {
+  const mode = stripeKey(env)?.mode;
+  if (!mode || !env.SHIPSITE_PROJECT_ID || !env.DB ||
+      (env.SHIPSITE_ENVIRONMENT === "production" && mode !== "live") ||
+      (env.SHIPSITE_ENVIRONMENT !== "production" && mode === "live")) throw Error("payment_environment_unconfirmed");
+  return mode;
+}
+const storedAmount = o => Math.round(Number(o.amount_usd) * 100);
+const orderFor = (db,id) => db.prepare("SELECT * FROM shipsite_orders WHERE id=?").bind(id).first();
+
+async function passOrder(env,session) {
+  const mode = liveMode(env), m=session?.metadata;
+  if (session?.object !== "checkout.session" || session.mode !== "payment" || session.subscription ||
+      session.livemode !== (mode === "live") || session.status !== "complete" || session.payment_status !== "paid" ||
+      m?.shipsite_project_id !== env.SHIPSITE_PROJECT_ID || !m.shipsite_order_id ||
+      session.client_reference_id !== m.shipsite_order_id || !Object.hasOwn(TIERS,m.shipsite_tier_id) ||
+      typeof session.id !== "string" || !session.id.startsWith("cs_") ||
+      typeof session.payment_intent !== "string" || !session.payment_intent.startsWith("pi_")) throw Error("pass_unconfirmed");
+  const o=await orderFor(env.DB,m.shipsite_order_id);
+  if (!o || !o.session_id || o.mode !== mode || o.provider !== "stripe" || o.period !== "one_time" ||
+      o.tier_id !== m.shipsite_tier_id || o.provider_order_id !== session.id || session.currency !== "usd" ||
+      o.currency !== session.currency || !Number.isSafeInteger(session.amount_total) ||
+      session.amount_total <= 0 || session.amount_total !== storedAmount(o)) throw Error("pass_order_mismatch");
+  return o;
 }
 
+async function recordPass(env,session) {
+  const o=await passOrder(env,session);
+  const db=env.DB, now=new Date().toISOString(), intent="pass:"+o.mode+":"+session.payment_intent;
+  const email=session.customer_details?.email ?? session.customer_email;
+  if (o.status === "pending") {
+    // The intent marker is unique. Any failed statement rolls back all three
+    // writes. A concurrent callback can retry against the committed order.
+    await db.batch([
+      db.prepare("INSERT INTO shipsite_applied_events(event_id,kind,created_at) VALUES (?,?,?)").bind(intent,o.id,now),
+      db.prepare("UPDATE shipsite_orders SET status='paid',granted_at=?,updated_at=?,email=coalesce(nullif(email,''),?) WHERE id=? AND status='pending' AND provider_order_id=?")
+        .bind(now,now,typeof email === "string" ? email.trim().toLowerCase() : null,o.id,session.id),
+      db.prepare("INSERT INTO shipsite_plans (client_ref,tier,status,current_period_end,order_id,created_at) SELECT session_id,tier_id,'active',NULL,id,? FROM shipsite_orders WHERE id=? AND status='paid' AND provider_order_id=? AND NOT EXISTS (SELECT 1 FROM shipsite_plans WHERE order_id=?)")
+        .bind(now,o.id,session.id,o.id)
+    ]);
+  }
+  const row=await db.prepare("SELECT o.status, EXISTS(SELECT 1 FROM shipsite_plans p WHERE p.order_id=o.id AND p.tier=o.tier_id AND p.client_ref=o.session_id AND p.status='active') allowed FROM shipsite_orders o JOIN shipsite_applied_events a ON a.kind=o.id WHERE a.event_id=? AND o.id=? AND o.provider_order_id=?").bind(intent,o.id,session.id).first();
+  if (row?.status === "refunded" && !row.allowed) return {received:true,active:false};
+  if (row?.status !== "paid" || !row.allowed) throw Error("access_not_committed");
+  return {received:true,active:true};
+}
+
+export async function settlePassEvent(event,env) {
+  const obj=event.data?.object, mode=liveMode(env);
+  if (!event.id || event.livemode !== (mode === "live") || obj?.livemode !== event.livemode) throw Error("pass_environment");
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+    if (obj.payment_status === "unpaid" && event.type === "checkout.session.completed") return {received:true,pending:true};
+    return recordPass(env,obj);
+  }
+  if (event.type !== "charge.refunded") throw Error("pass_event_unconfirmed");
+  const intent=obj.payment_intent, m=obj.metadata;
+  if (obj.object !== "charge" || typeof intent !== "string" || !intent.startsWith("pi_") ||
+      obj.paid !== true || obj.currency !== "usd" || !Number.isSafeInteger(obj.amount_refunded) ||
+      obj.amount_refunded <= 0 || obj.amount_refunded > obj.amount) throw Error("refund_unconfirmed");
+  const db=env.DB;
+  const receipt=await db.prepare("SELECT kind FROM shipsite_applied_events WHERE event_id=?").bind("pass:"+mode+":"+intent).first();
+  // An early full refund may be tied to an existing order by the exact pass
+  // metadata set at checkout. Never bind by address, customer or price alone.
+  const early = !receipt && obj.refunded === true && obj.amount_refunded === obj.amount &&
+    m?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && typeof m.shipsite_order_id === "string" &&
+    m.shipsite_order_id && Object.hasOwn(TIERS,m.shipsite_tier_id);
+  const o = receipt ? await orderFor(db,receipt.kind) :
+    early ? await orderFor(db,m.shipsite_order_id) : null;
+  if (early && (o?.status !== "pending" || !o.provider_order_id || !o.session_id)) throw Error("refund_order_unverified");
+  if (!o || o.provider !== "stripe" || o.period !== "one_time" || o.mode !== mode ||
+      !["pending","paid","refunded"].includes(o.status) || o.currency !== obj.currency || storedAmount(o)!==obj.amount ||
+      (m?.shipsite_project_id && m.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) ||
+      (m?.shipsite_order_id && m.shipsite_order_id !== o.id) ||
+      (m?.shipsite_tier_id && m.shipsite_tier_id !== o.tier_id)) throw Error("refund_order_mismatch");
+  if (obj.amount_refunded === obj.amount && obj.refunded === true) {
+    const now = new Date().toISOString();
+    // The paid and early-refund paths share one unique intent. In a race the
+    // losing transaction rolls back and retries against the committed state.
+    const changes = early ? [
+      db.prepare("INSERT INTO shipsite_applied_events(event_id,kind,created_at) VALUES (?,?,?)").bind("pass:"+mode+":"+intent,o.id,now)
+    ] : [];
+    await db.batch([
+      ...changes,
+      db.prepare("UPDATE shipsite_orders SET status='refunded',updated_at=? WHERE id=? AND status=?").bind(now,o.id,early?"pending":"paid"),
+      db.prepare("UPDATE shipsite_plans SET status='refunded' WHERE order_id=? AND status='active'").bind(o.id)
+    ]);
+    if ((await orderFor(db,o.id))?.status !== "refunded") throw Error("refund_not_committed");
+  } else if (obj.amount_refunded === obj.amount || obj.refunded) throw Error("refund_amount_unconfirmed");
+  return {received:true};
+}
+
+// The local renderer currently implements the free 1,000 character limit only.
+// Keep the existing pass catalog, returns, refunds and restoration independent
+// from whether new paid renders can actually be delivered.
+const renderPassesAvailable = false;
 async function handlePay(request, env, url) {
   const { method } = request;
   const stripeInfo = stripeKey(env);
@@ -118,7 +192,8 @@ async function handlePay(request, env, url) {
 
   if (path === "/api/pay/status") {
     return json({
-      ready: Boolean(stripeInfo),
+      ready: Boolean(stripeInfo) && renderPassesAvailable,
+      checkoutAvailable: Boolean(stripeInfo) && renderPassesAvailable,
       keysBound: Boolean(stripeInfo),
       mode: stripeInfo?.mode ?? "setup",
       project: env.SHIPSITE_PROJECT_ID ?? null,
@@ -133,9 +208,12 @@ async function handlePay(request, env, url) {
     if (sessionParam && stripeInfo) {
       const { ok, data } = await stripe(env, `checkout/sessions/${encodeURIComponent(sessionParam)}`, { method: "GET" });
       if (!ok) return json({ error: "session_not_found" }, 404);
-      status = data.payment_status === "paid" ? "active" : data.status === "expired" ? "canceled" : "pending";
-      const tier = data.metadata?.tier && TIERS[data.metadata.tier] ? data.metadata.tier : null;
-      return json({ paid: status === "active", plan: tier, status, limits: tier ? LIMITS[tier] : LIMITS.free, plans });
+      const owner=await buyerRef(request,env);
+      const order = data.id === sessionParam ? await passOrder(env,data).catch(()=>null) : null;
+      const active = !!(order && order.session_id === owner.ref && order.status === "paid" &&
+        await env.DB.prepare("SELECT 1 FROM shipsite_plans WHERE order_id=? AND client_ref=? AND tier=? AND status='active'").bind(order.id,owner.ref,order.tier_id).first());
+      const tier=active ? order.tier_id : null;
+      return json({paid:active,plan:tier,status:active?"active":"pending",limits:tier?LIMITS[tier]:LIMITS.free,plans});
     }
     const buyer = await buyerRef(request, env);
     let plan = null;
@@ -170,7 +248,14 @@ async function handlePay(request, env, url) {
     if (!env.DB) return json({ error: "store_unavailable" }, 503);
     if (method !== "GET") return json({ error: "method_not_allowed" }, 405);
     const tier = url.searchParams.get("plan");
-    if (!tier || !TIERS[tier]) return json({ error: "unknown_plan" }, 400);
+    if (!tier || !Object.hasOwn(TIERS,tier)) return json({ error: "unknown_plan" }, 400);
+    const sandbox = stripeInfo.mode === "test" && env.SHIPSITE_ENVIRONMENT !== "production";
+    if (!renderPassesAvailable && !sandbox) {
+      if ((request.headers.get("Accept") || "").includes("text/html")) {
+        return new Response("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>Paid passes unavailable</title><main><h1>Paid passes are unavailable</h1><p>No payment was started. You can still render up to 1,000 characters at a time for free.</p><a href=\"/#tool-workbench\">Return to the free voice tool</a></main></html>",{status:503,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});
+      }
+      return json({error:"checkout_not_available", detail:"Paid renders are unavailable. You can still render up to 1,000 characters for free."},503);
+    }
     const origin = url.origin;
     const orderId = `rvv-${crypto.randomUUID()}`;
     const priceId = await lookupCatalogPrice(env, tier);
@@ -189,9 +274,15 @@ async function handlePay(request, env, url) {
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
       "metadata[shipsite_tier_id]": tier,
       "metadata[shipsite_order_id]": orderId,
+      "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
+      "payment_intent_data[metadata][shipsite_tier_id]": tier,
+      "payment_intent_data[metadata][shipsite_order_id]": orderId,
     });
     const { ok, status, data } = await stripe(env, "checkout/sessions", { method: "POST", body: form.toString() });
     if (!ok || !data.url) return json({ error: "checkout_failed", detail: data?.error?.message ?? `stripe_${status}` }, 502);
+    if (typeof data.id !== "string" || !data.id.startsWith("cs_")) return json({error:"session_missing"},503);
+    const saved=await env.DB.prepare("UPDATE shipsite_orders SET provider_order_id=? WHERE id=? AND status='pending' AND provider_order_id IS NULL").bind(data.id,orderId).run();
+    if (saved.meta?.changes!==1) return json({error:"order_not_saved"},503);
     return new Response(null, {
       status: 303,
       headers: { Location: data.url, "Cache-Control": "no-store", "Set-Cookie": GUEST_COOKIE(buyer.ref || orderId, 60 * 60 * 24 * 365) },
@@ -208,12 +299,10 @@ async function handlePay(request, env, url) {
     const orderId = data.client_reference_id || data.metadata?.shipsite_order_id;
     const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=? LIMIT 1").bind(orderId).first();
     if (!order || order.tier_id !== data.metadata?.shipsite_tier_id) return Response.redirect(`${url.origin}/pricing/?error=1`, 303);
-    // Remember the buyer email on the order so a later sign-in on any device can
-    // match the verified identity to this purchase server-side (restore).
-    const paidEmail = data.customer_details?.email ?? data.customer_email ?? null;
-    if (paidEmail) await env.DB.prepare("UPDATE shipsite_orders SET email=? WHERE id=? AND (email IS NULL OR email='')").bind(paidEmail, order.id).run();
-    await grantOrder(env, order, `cs:${data.id}`);
-    return Response.redirect(`${url.origin}/?paid=1#tool`, 303);
+    if (sessionId !== data.id) return Response.redirect(url.origin+"/pricing/?error=1",303);
+    const grant=await recordPass(env,data).catch(()=>null);
+    const buyer=await buyerRef(request,env);
+    return Response.redirect(url.origin+(grant?.active && buyer.ref===order.session_id?"/?paid=1#tool":"/pricing/?pending=1"),303);
   }
 
   if (path === "/api/pay/webhook") {
@@ -221,42 +310,12 @@ async function handlePay(request, env, url) {
     const secret = env.STRIPE_WEBHOOK_SECRET;
     const raw = await request.text();
     const header = request.headers.get("stripe-signature") || "";
-    let verified = false;
-    if (secret && header) {
-      const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
-      const expected = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-      const mac = await crypto.subtle.sign("HMAC", expected, new TextEncoder().encode(`${parts.t}.${raw}`));
-      const hex = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
-      verified = hex === parts.v1;
-    }
-    if (!verified) return json({ error: "invalid_signature" }, 400);
-    const event = JSON.parse(raw);
-    if (!env.DB) return json({ received: true });
-    const dedupe = await env.DB.prepare(
-      "INSERT INTO shipsite_applied_events (event_id, kind, created_at) VALUES (?, ?, ?)"
-    ).bind(event.id, event.type, new Date().toISOString()).run();
-    if (!dedupe.meta?.changes) return json({ received: true, duplicate: true });
-    if (event.type === "checkout.session.completed") {
-      const session = event.data?.object ?? {};
-      if (session.payment_status === "paid" && (session.metadata?.shipsite_project_id ?? "") === (env.SHIPSITE_PROJECT_ID ?? "")) {
-        const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=? LIMIT 1")
-          .bind(session.client_reference_id || session.metadata?.shipsite_order_id).first();
-        if (order && order.tier_id === session.metadata?.shipsite_tier_id) {
-          const paidEmail = session.customer_details?.email ?? session.customer_email ?? null;
-          if (paidEmail) await env.DB.prepare("UPDATE shipsite_orders SET email=? WHERE id=? AND (email IS NULL OR email='')").bind(paidEmail, order.id).run();
-          await grantOrder(env, order, `cs:${session.id}`);
-        }
-      }
-    } else if (event.type === "charge.refunded") {
-      const charge = event.data?.object ?? {};
-      await env.DB.prepare(
-        "UPDATE shipsite_orders SET status='refunded' WHERE provider_order_id IN (SELECT id FROM shipsite_orders WHERE provider_order_id=?)"
-      ).bind(charge.payment_intent).run();
-      await env.DB.prepare(
-        "UPDATE shipsite_orders SET status='refunded' WHERE id IN (SELECT order_id FROM shipsite_orders WHERE provider_order_id=?)"
-      ).bind(charge.payment_intent).run();
-    }
-    return json({ received: true });
+    if (!await verifyRelaySignature(header,raw,secret)) return json({error:"invalid_signature"},400);
+    try {
+      const event=JSON.parse(raw);
+      if (!["checkout.session.completed","checkout.session.async_payment_succeeded","charge.refunded"].includes(event.type)) return json({received:true});
+      return json(await settlePassEvent(event,env));
+    } catch { return json({error:"payment_unconfirmed"},503); }
   }
 
   return null;

@@ -1,3 +1,4 @@
+import { settlePassEvent } from "./site-backend.mjs";
 // Durable, retry-safe fulfillment for the events the owner's shared Stripe
 // relay (owner-payments-*.workers.dev) delivers to POST /api/pay/relay.
 //
@@ -36,10 +37,7 @@ export const RELAY_EVENT_KINDS = [
  * @returns {Promise<{ grantId: string | null, refunded: boolean }>}
  */
 export async function fulfillStripeEvent(event, envOrContext) {
-  // The relay kit (lib/shipsite-relay.mjs) only acknowledges a result shaped
-  // like { received: true }, true or a 2xx Response; a bare { grantId } shape
-  // is rejected with fulfillment_unconfirmed. The business effects above are
-  // durable (ship_grants / ship_refunds writes) before we acknowledge here.
+  // Preserve acknowledgement only after the handler commits successfully.
   await fulfillStripeEventInner(event, envOrContext);
   return { received: true };
 }
@@ -56,51 +54,14 @@ async function fulfillStripeEventInner(event, envOrContext) {
     throw new Error("relay_project_mismatch");
   }
 
-  if (type === "checkout.session.completed") return fulfillCheckoutCompleted(event, obj, env, projectId);
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded" ||
+      type === "charge.refunded") return settlePassEvent(event,env);
   if (type === "customer.subscription.updated" || type === "customer.subscription.deleted") {
     return fulfillSubscriptionChange(event, obj, env, projectId);
   }
-  if (type === "charge.refunded") return fulfillRefund(event, obj, env, projectId);
   if (type === "refund.created" || type === "refund.updated") return fulfillRefund(event, obj, env, projectId);
   // Acknowledge any other kind the relay is allowed to send without a side effect.
   return { grantId: null, refunded: false };
-}
-
-async function fulfillCheckoutCompleted(event, session, env, projectId) {
-  if (session.payment_status !== "paid" && session.status !== "complete") {
-    return { grantId: null, refunded: false };
-  }
-  const tier = tierOf(session);
-  if (!tier) return { grantId: null, refunded: false };
-  const orderId = orderIdOf(session);
-  if (!orderId) return { grantId: null, refunded: false };
-
-  const amountUsd = amountOf(session.amount_total);
-  const subscriptionId = session.subscription || null;
-  // An unpaid subscription checkout is not a paid grant: the customer's first
-  // invoice (invoice.paid via the relay) or a later paid period grants it.
-  if (subscriptionId && session.payment_status !== "paid") return { grantId: null, refunded: false };
-
-  const email = session.customer_details && session.customer_details.email
-    ? String(session.customer_details.email).trim().toLowerCase()
-    : null;
-  const expires = subscriptionId ? null : oneYearFromNow();
-
-  const grant = await grantOnce(env, {
-    projectId,
-    orderId,
-    eventId: event.id,
-    eventType: event.type,
-    tierId: tier,
-    provider: "stripe",
-    customerId: session.customer || null,
-    subscriptionId,
-    amountUsd,
-    currency: (session.currency || "usd").toLowerCase(),
-    email,
-    expiresAt: expires,
-  });
-  return { grantId: grant.grantId, refunded: false };
 }
 
 async function fulfillSubscriptionChange(event, sub, env, projectId) {
