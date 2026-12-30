@@ -94,7 +94,27 @@ export default function ContactPage({ content, config }: Props) {
             <section key={s.id} id={s.id} className="page-section">
               <h2>{s.title}</h2>
               {s.body ? <p><Copy text={s.body} /></p> : null}
-              {s.items ? (
+              {s.items && s.id === "what-to-write" ? (
+                <div className="ss-scroll">
+                  <table>
+                    <caption>Each kind of report and the details that let us reproduce it</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Report type</th>
+                        <th scope="col">What to include</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.items.map((it) => (
+                        <tr key={it.title}>
+                          <th scope="row" className="cell-title"><Copy text={it.title} /></th>
+                          <td><Copy text={it.body} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : s.items ? (
                 <ul className="doc-list">
                   {s.items.map((it) => (
                     <li key={it.title}>

@@ -196,6 +196,40 @@ function RoutesTable() {
   );
 }
 
+/** The measured timings from section 3, side by side so a reader can compare takes at a glance. */
+function StationTakesTable() {
+  return (
+    <GuideDataTable
+      caption="Takes measured in this worked example on the station line, with the exact preset or slider change behind each result."
+      head={["Take and setting", "Result", "What it tells you"]}
+      rows={[
+        ["Preset 2 (92 Hz, 38% depth)", "2.849 s WAV", "Started at 0.10 s, ends near 2.949 s — about five hundredths of a second before the 3 s cut"],
+        ["Preset 1 (58 Hz, 55% depth)", "About 3.28 s", "Runs past the three-second cut"],
+        ["Preset 3 (132 Hz, 70% depth)", "About 3.74 s", "Runs past the cut"],
+        ["Preset 3 adjusted to 110 Hz and 50% depth", "59,773 samples (unchanged count)", "Audio changed while sample count stayed the same"],
+        ["Preset 2 after manual values", "45,585 samples", "Manual values stayed visible; preset change alters delivery"],
+        ["Preset 2 at 92 Hz, 31% vs 38% depth", "Both 91,214 bytes", "Byte count matched while the sound data differed; compare by listening"],
+      ]}
+    />
+  );
+}
+
+function WorkedExampleBody({ body, routes }: { body: string; routes: Set<string> }) {
+  const paras = body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const first = paras.slice(0, 2).join("\n\n");
+  const middle = paras.slice(2, 5).join("\n\n");
+  const last = paras.slice(5).join("\n\n");
+  return (
+    <>
+      {first ? <BodyBlocks body={first} routes={routes} /> : null}
+      <FlowFigure />
+      {middle ? <BodyBlocks body={middle} routes={routes} /> : null}
+      <StationTakesTable />
+      {last ? <BodyBlocks body={last} routes={routes} /> : null}
+    </>
+  );
+}
+
 function FlowFigure() {
   return (
     <figure className="guide-figure">
@@ -279,9 +313,12 @@ export default function RobotVoiceGuidePage({ config }: NativeRouteProps) {
             {guide.sections.map((section) => (
               <section key={section.id} id={section.id} className="page-section guide-section" aria-labelledby={`${section.id}-title`}>
                 <h2 id={`${section.id}-title`}>{section.title}</h2>
-                <BodyBlocks body={section.body} routes={routes} />
+                {section.id === "worked-example" ? (
+                  <WorkedExampleBody body={section.body} routes={routes} />
+                ) : (
+                  <BodyBlocks body={section.body} routes={routes} />
+                )}
                 {section.id === "presets-and-controls" ? <PresetTable /> : null}
-                {section.id === "worked-example" ? <FlowFigure /> : null}
                 {section.id === "clarity-fixes" ? <ClarityTable /> : null}
                 {section.id === "render-your-own-line" ? <RenderCheckTable /> : null}
                 {section.id === "other-routes" ? <RoutesTable /> : null}

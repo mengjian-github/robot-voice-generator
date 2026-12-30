@@ -144,6 +144,43 @@ main p > a, main li > a {
   color: var(--color-muted, #8a919c);
 }
 
+/* Home: hero and the first content section share the same 72px rhythm as every
+   other adjacent pair of sections on the page. */
+main > .ss-hero + .ss-section:not(.ss-band) {
+  padding-block-start: 0;
+}
+
+.home-signin {
+  margin-block-start: 24px;
+}
+
+/* Scannable sentence and step lists (preset notes, worked-example steps). */
+.step-list {
+  list-style: decimal;
+  margin: 0 0 20px;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 0.55em;
+}
+.step-list--bullets {
+  list-style: disc;
+  padding-left: 1.35em;
+}
+.step-list > li {
+  margin: 0;
+  padding-left: 4px;
+}
+.ss-scroll th.cell-title {
+  white-space: normal;
+  vertical-align: top;
+  width: 11em;
+}
+.guide-flow-arrow {
+  fill: none;
+  stroke: var(--color-text-dim, #5c6672);
+  stroke-width: 2;
+}
+
 /* Prose links: amber underline so links read as links inside text blocks */
 .copy-link,
 :is(.page-section, .doc-layout, .page-narrow p, .lede, .page-lede, .faq dd, .ss-table-note) a:not(.btn, .ss-primary, .ss-secondary) {
