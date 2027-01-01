@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dropzone, PrimaryAction } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
+import { trackFunnel } from "../../lib/shipsite-events";
 
 // Local Flite speech PCM feeds the same robot effects, preview and download.
 export type RobotVoiceToolProps = {
@@ -195,6 +196,21 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
   const chars = script.length;
   const trimmed = script.trim();
   const ready = trimmed.length > 0 && chars <= MAX_CHARS && status !== "rendering";
+
+  // Conversion funnel: the free length-limit card appears when the text
+  // exceeds the 1,000-character free render limit. Report the existing
+  // platform paywall_shown event exactly once for that appearance.
+  const paywallShown = useRef(false);
+  useEffect(() => {
+    if (paywallShown.current || chars <= MAX_CHARS) return;
+    paywallShown.current = true;
+    const rendered = document.querySelector<HTMLElement>("[data-variant]:not([hidden])");
+    trackFunnel("paywall_shown", {
+      moment: "length",
+      offer_id: "starter-pass",
+      variant: rendered?.dataset.variant ?? "",
+    });
+  }, [chars]);
   const discardTake = useCallback(() => {
     job.current?.abort();
     job.current = null;
