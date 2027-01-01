@@ -100,3 +100,21 @@
     grid-column: 2;
   }
 }
+
+/* Keep the original table structure and allow scrolling on very small screens. */
+#data-we-hold .ss-scroll > table {
+  width: 100%;
+  min-width: 21.5rem;
+  table-layout: fixed;
+}
+#data-we-hold .ss-scroll > table :is(th, td) {
+  text-align: left;
+  white-space: normal;
+  vertical-align: top;
+  padding: .625rem clamp(.25rem, 1.25vw, .75rem);
+}
+@media (max-width: 480px) {
+  #data-we-hold .ss-scroll > table :is(th, td) {
+    font-size: .9375rem;
+  }
+}
