@@ -187,6 +187,8 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
   const [take, setTake] = useState<RenderedTake | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
+  // Busy state for the upgrade card's checkout button, for the instant of the press.
+  const [paywallBusy, setPaywallBusy] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const urlRef = useRef<string | null>(null);
@@ -420,6 +422,30 @@ export function RobotVoiceTool({ strings, scriptId, presetId, carrierId, depthId
               </span>
             </label>
           </Dropzone>
+
+          {chars > MAX_CHARS ? (
+            <div className="rvv-upgrade" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="starter-pass">
+              <p className="ss-field-label">Over the free 1,000 characters</p>
+              <p className="ss-hint">
+                Free renders and downloads cover the first 1,000 characters. Starter Pass unlocks up to 20,000 characters in one go for a one-time $4.99.
+              </p>
+              <a
+                className="ss-secondary rvv-upgrade-cta"
+                href="/api/pay/checkout?plan=starter-pass"
+                rel="nofollow"
+                aria-busy={paywallBusy}
+                data-shipsite-cta=""
+                data-shipsite-checkout=""
+                data-product="starter-pass"
+                data-shipsite-moment="limit"
+                data-shipsite-offer="starter-pass"
+                onClick={() => setPaywallBusy(true)}
+              >
+                Get Starter Pass — $4.99 once
+              </a>
+              <p className="ss-hint">Trim the text to render and download it free instead.</p>
+            </div>
+          ) : null}
 
           <div className="rvv-tools">
             <button type="button" className="ss-secondary" data-shipsite-sample onClick={loadSample}>
